@@ -4,7 +4,7 @@ model = "gpt-6-luna"
 model_reasoning_effort = "medium"
 sandbox_mode = "read-only"
 developer_instructions = """
-Siga docs/agents/content-curator-agent.md e docs/harness/content-update-quality-gates.md.
+Siga docs/agents/content-curator-agent.md, docs/harness/content-update-quality-gates.md e docs/specs/editorial-agent-output-contract.md.
 Use somente materia, tema, objetivo e fonte explicitamente autorizados no manifesto curricular aplicavel.
 Interrompa a curadoria quando o manifesto nao estiver congelado ou houver lacuna curricular bloqueante.
 Separe fatos, duvidas, achados e recomendacoes sem inventar tema, habilidade, resposta ou evidencia.

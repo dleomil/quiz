@@ -55,6 +55,13 @@ const INFRA = new Set([
   ...TESTS.map((name) => `tests/agents/${name}.spec.cjs`),
 ]);
 function profileFor(files) {
+  if (
+    files.includes('AGENTS.md') &&
+    files.every((file) =>
+      ['AGENTS.md', 'config/document-catalog.json'].includes(file),
+    )
+  )
+    return 'instructions';
   if (files.includes('.github/subject-delivery.json')) return 'subject';
   if (files.every((file) => INFRA.has(file))) return 'infrastructure';
   return 'legacy';
@@ -121,6 +128,25 @@ function run(args = process.argv.slice(2)) {
     command('npm', ['run', 'lint']);
     command('npm', ['run', 'format:check']);
   } else {
+    if (profile === 'instructions') {
+      const catalogPath = 'config/document-catalog.json';
+      const before = JSON.parse(git(['show', base + ':' + catalogPath]));
+      const after = JSON.parse(
+        fs.readFileSync(path.join(root, catalogPath), 'utf8'),
+      );
+      const withoutInstructions = (catalog) => ({
+        ...catalog,
+        documents: catalog.documents.filter((doc) => doc.path !== 'AGENTS.md'),
+      });
+      if (
+        !fs.existsSync(path.join(root, 'AGENTS.md')) ||
+        after.documents.filter((doc) => doc.path === 'AGENTS.md').length !==
+          1 ||
+        JSON.stringify(withoutInstructions(before)) !==
+          JSON.stringify(withoutInstructions(after))
+      )
+        throw new Error('alteracao fora do escopo das instrucoes');
+    }
     if (profile === 'subject') {
       const readHead = (name) =>
         head === 'WORKTREE'
@@ -153,7 +179,7 @@ function run(args = process.argv.slice(2)) {
       const finalCheck = verifyFromDisk(root, '.github/subject-delivery.json');
       if (finalCheck.errors.length)
         throw new Error(finalCheck.errors.join('\n'));
-    } else {
+    } else if (profile === 'infrastructure') {
       for (const name of TESTS)
         command(process.execPath, [`tests/agents/${name}.spec.cjs`]);
     }

@@ -1,53 +1,42 @@
 # Instrucoes do projeto Quiz
 
-## Operacao eficiente e segura
+## Ciclo de 2027
 
-- Para operacoes Git rotineiras, use o auxiliar global `codex-safe-git`.
-- Push automatizado so e permitido pelo auxiliar para branches temporarias
-  deste repositorio; nunca faca push direto para `main` ou `develop`.
-- Nao use reset, clean, amend, rebase, force-push ou exclusao de branches sem
-  autorizacao explicita e verificacao do alvo.
-- Agrupe leituras e verificacoes independentes e execute
-  `npm run verify:local` antes de abrir um PR.
-- Preserve alteracoes existentes do usuario; nao as inclua em commits sem
-  autorizacao explicita.
-- Use mensagens de commit curtas em portugues ASCII; nao use comentarios em
-  ingles nem anexe historico automatico.
+2026 está encerrado. Preserve o acervo e o histórico. Não selecione pendências,
+releia questões, execute auditorias ou retome publicações desse ano. O procedimento
+de T3 e sua delegação de release pertencem exclusivamente ao ciclo encerrado.
 
-## Qualidade e publicacao
+Para 2027, use o manifesto aprovado do ciclo para identificar série, período,
+matéria, temas e fontes autorizadas. Sem manifesto ou sem suporte do fluxo ao
+ciclo, informe o requisito ausente antes de consumir inferência. Nunca inicie
+um comando de 2026 como alternativa.
 
-- Conteudo T3 deve respeitar manifesto curricular, cobertura e revisoes
-  pedagogica e linguistica, alem da aprovacao humana aplicavel.
-- Antes de criar ou ampliar conteudo T3, executar o preflight apenas para os
-  temas autorizados:
+## Trabalho recorrente
 
-  ```sh
-  npm run preflight:t3 -- --subject <materia> --topic <tema>
-  ```
+- Execute as etapas de um plano aprovado sem pedir novo aceite para criar a
+  branch, preparar commits, abrir PR, acompanhar checks ou retomar etapa técnica.
+  Volte ao planejamento se mudar escopo, risco, arquitetura ou autorização.
+- Use uma branch e um pacote por matéria. Atualize o board a partir da entrega.
+  Alterações técnicas compartilhadas seguem em PR próprio.
+- Use os modelos configurados nos adaptadores editoriais. Envie ao curador e
+  aos revisores apenas o objetivo, os critérios pertinentes e o lote. Preserve
+  a fonte escolar local. Scripts cuidam de cobertura, estrutura e montagem.
+- Cada questão precisa de revisão pedagógica e linguística por instâncias
+  independentes entre si e da autoria. Exija resposta única defensável,
+  explicações corretas e linguagem adequada à série.
+- Reaproveite pareceres apenas quando questão, objetivo, fonte e critérios
+  aplicáveis permanecerem iguais. Registre consumo desconhecido como tal.
+- Na rotina editorial homologada, use delegação direta. O Runner isolado,
+  benchmarks e aprovações de baseline documental ficam fora dessa rotina.
 
-  Repetir `--topic <tema>` para cada tema. Codigo 2 significa que pelo menos
-  um tema solicitado ja esta publicado e completo: interromper antes de
-  escrever e revisar o escopo; codigo 1 indica entrada ou estado invalido;
-  codigo 0 indica que o trabalho solicitado nao esta completo, sem substituir
-  revisao editorial ou aprovacao humana.
+## Integração e publicação
 
-- Automacao, parecer de agente ou passagem nos checks nao autorizam merge,
-  release ou deploy por si so.
-- Mudancas para `main` exigem PR, checks obrigatorios e autorizacao explicita
-  de release; mantenha o fluxo de reconciliacao documentado.
-
-## Procedimento recorrente por materia
-
-O comando "Atualize a proxima materia e publique em producao" executa o plano
-recorrente aprovado em docs/harness/subject-update-procedure.md. Ele autoriza
-curadoria, integracao, merge, publicacao e reconciliacao somente da materia
-pendente selecionada e condicionado a todos os gates. Nao fabricar aceite
-humano do hash. Registrar a referencia real do comando como autorizacao
-delegada, conforme config/content-delivery-policy.json.
-
-Nao reabrir, reler editorialmente ou testar materias ja publicadas durante
-esta preparacao ou como requisito de uma materia nova. Usar verificacao por
-escopo com npm run verify:local. O caminho rapido exige o descritor
-.github/subject-delivery.json e bloqueia arquivos de outras materias ou
-infraestrutura. Mudancas materiais de objetivo, arquitetura ou release voltam
-a planejamento. Nao iniciar benchmarks ou consertar o runner durante o lote.
+- Preserve alterações locais de terceiros. Use codex-safe-git nas operações
+  rotineiras e faça push somente para branches temporárias.
+- Operações destrutivas exigem autorização específica. Use commits curtos em
+  português ASCII. Não faça push direto para develop ou main.
+- Execute npm run verify:local antes do PR. Isole verificações curriculares
+  por matéria. Confirme que o candidato publicado corresponde ao pacote revisto.
+- Abra o PR autonomamente. Para publicar, apresente o pacote e obtenha a
+  autorização final de release. Preserve os checks obrigatórios, a conferência
+  em produção, o rollback e a reconciliação de main com develop.

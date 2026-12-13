@@ -6,11 +6,11 @@
       "path": "AGENTS.md",
       "kind": "instructions",
       "owner": "architecture",
-      "revision": 2,
-      "version": "1.0.1",
+      "revision": 3,
+      "version": "1.1.0",
       "normative": true,
       "status": "draft",
-      "sha256": "ec51ff28067fc0a182bc8911ea0483af59c9f5b3ca9ca1523a0b61bb7b21779c"
+      "sha256": "6c0508d5ac0f3cd4855bda91728f04df6286ab3a96ef0331cf75ceeb091d4f51"
     },
     {
       "id": "readme",
