@@ -95,6 +95,7 @@
     "verifier:loop": "node scripts/agent-verifier-loop.cjs",
     "evaluation:verifiers:recover": "node scripts/agent-verifier-recovery.cjs",
     "verify:subject": "node scripts/subject-verification.cjs",
+    "quiz:update": "node scripts/curriculum-update.cjs",
     "quiz:prepare": "node scripts/curriculum-prepare.cjs",
     "quiz:status": "node scripts/curriculum-status.cjs",
     "subject:run": "node scripts/subject-run.cjs"

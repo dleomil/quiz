@@ -1,8 +1,7 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { selectNext } = require('./curriculum-status.cjs');
-const { loadContentCatalog } = require('./validate-content.cjs');
+const { selectNext, localCatalog } = require('./curriculum-status.cjs');
 const criteria = require('../config/editorial-criteria.json');
 function prepare(manifest, catalog) {
   const selected = selectNext(manifest, catalog);
@@ -31,6 +30,7 @@ function prepare(manifest, catalog) {
   );
   return { ...selected, batches, plannedCalls: 3 * lots, maxCalls: 6 * lots };
 }
+module.exports = { prepare };
 if (require.main === module) {
   try {
     const root = path.resolve(__dirname, '..');
@@ -38,18 +38,10 @@ if (require.main === module) {
       fs.readFileSync(path.join(root, 'curriculum/active.json'), 'utf8'),
     );
     console.log(
-      JSON.stringify(
-        prepare(
-          manifest,
-          manifest.status === 'draft' ? [] : loadContentCatalog(root),
-        ),
-        null,
-        2,
-      ),
+      JSON.stringify(prepare(manifest, localCatalog(root, manifest)), null, 2),
     );
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
   }
 }
-module.exports = { prepare };

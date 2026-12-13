@@ -1,6 +1,15 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { loadContentCatalog } = require('./validate-content.cjs');
+function localCatalog(root, manifest) {
+  if (manifest.status === 'draft') return [];
+  const dir = path.join(root, 'curriculum/releases');
+  const paths = fs.existsSync(dir)
+    ? fs.readdirSync(dir).map((f) => 'curriculum/releases/' + f)
+    : [];
+  return require('./curriculum-update.cjs')
+    .catalogAt(paths)
+    .map((s) => ({ ...s, grade: manifest.grade }));
+}
 
 function requireValue(value, message) {
   if (!value) throw new Error(message);
@@ -101,9 +110,10 @@ function run() {
   const manifest = JSON.parse(
     fs.readFileSync(path.join(root, 'curriculum/active.json'), 'utf8'),
   );
-  const catalog = manifest.status === 'draft' ? [] : loadContentCatalog(root);
+  const catalog = localCatalog(root, manifest);
   console.log(JSON.stringify(selectNext(manifest, catalog)));
 }
+module.exports = { selectNext, localCatalog };
 if (require.main === module) {
   try {
     run();
@@ -112,4 +122,3 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-module.exports = { selectNext };

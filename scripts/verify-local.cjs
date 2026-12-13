@@ -5,6 +5,7 @@ const { checkScope } = require('./subject-scope.cjs');
 const { verifyFromDisk } = require('./subject-verification.cjs');
 
 const TESTS = [
+  'curriculum-delivery',
   'curriculum-status',
   'subject-run',
   'auth-status',
@@ -27,6 +28,11 @@ const INFRA = new Set([
   'AGENTS.md',
   'package.json',
   'scripts/curriculum-status.cjs',
+  'scripts/curriculum-release.cjs',
+  'scripts/curriculum-preview.cjs',
+  'scripts/curriculum-delivery.cjs',
+  'scripts/curriculum-update.cjs',
+  'js/data/curriculum-registry.js',
   'scripts/curriculum-prepare.cjs',
   'config/editorial-criteria.json',
   'curriculum/active.json',
@@ -69,6 +75,8 @@ function profileFor(files) {
     return 'instructions';
   if (files.length && files.every((file) => file === 'curriculum/active.json'))
     return 'curriculum';
+  if (files.some((f) => f.startsWith('curriculum/releases/')))
+    return 'publication';
   if (files.includes('.github/subject-delivery.json')) return 'subject';
   if (files.every((file) => INFRA.has(file))) return 'infrastructure';
   return 'legacy';
@@ -118,7 +126,28 @@ function run(args = process.argv.slice(2)) {
     git(['status', '--porcelain', '--untracked-files=no']).trim()
   )
     throw new Error('workspace alterado fora do head validado');
-  const profile = profileFor(files);
+  const wiring = {
+    'index.html': [
+      '    <script defer src="js/data/content-catalog.js',
+      '    <script defer src="js/data/curriculum-registry.js"></script>\n',
+    ],
+    'js/data/content-catalog.js': [
+      '  function getPublished()',
+      "  if (typeof window !== 'undefined' && Array.isArray(window.quizCurricula)) {\n    contentSets.unshift(...window.quizCurricula.slice().reverse());\n  }\n\n",
+    ],
+  };
+  const scoped =
+    files.includes('js/data/curriculum-registry.js') &&
+    files.every((f) => INFRA.has(f) || Object.hasOwn(wiring, f)) &&
+    Object.entries(wiring).every(([f, [anchor, addition]]) => {
+      const before = git(['show', base + ':' + f]);
+      return (
+        before.split(anchor).length === 2 &&
+        fs.readFileSync(path.join(root, f), 'utf8') ===
+          before.replace(anchor, addition + anchor)
+      );
+    });
+  const profile = scoped ? 'infrastructure' : profileFor(files);
   console.log(`verify:local: ${profile} (${files.length} arquivos)`);
   const command = (bin, values, env = {}) => {
     const result = spawnSync(bin, values, {
@@ -130,6 +159,20 @@ function run(args = process.argv.slice(2)) {
     if (result.error || result.status !== 0)
       throw new Error(`verificacao falhou: ${bin} ${values.join(' ')}`);
   };
+  if (profile === 'publication') {
+    require('./curriculum-release.cjs').verify(
+      root,
+      files,
+      base,
+      (ref, name) => git(['show', ref + ':' + name]),
+      (ref) =>
+        git(['ls-tree', '-r', '--name-only', ref, 'curriculum/releases'])
+          .trim()
+          .split('\n'),
+    );
+    command('git', ['diff', '--check']);
+    return;
+  }
   if (profile === 'legacy') {
     command('npm', ['test']);
     command('npm', ['run', 'lint']);

@@ -16,6 +16,13 @@ para consultar a próxima matéria e `npm run quiz:prepare` para obter o context
 e a estimativa de chamadas. Ambos funcionam localmente, sem inferência.
 Enquanto o manifesto estiver em rascunho, aguarde o material escolar.
 
+Para atualizar a próxima matéria, use `npm run quiz:update` num checkout limpo
+da develop com a CLI Codex e o GitHub autenticados. O comando mantém os
+resultados editoriais no diretório Git comum. Repita-o após interrupção no
+mesmo clone. Tentativas sem confirmação de conclusão bloqueiam nova cobrança
+automática. Aprove o commit indicado no PR final para main. O comando acompanha o aceite,
+faz o merge, confere o arquivo publicado e reconcilia develop. Use a referência da fonte com versão no manifesto.
+
 ## Trabalho recorrente
 
 - Execute as etapas de um plano aprovado sem pedir novo aceite para criar a
