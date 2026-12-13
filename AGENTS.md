@@ -11,6 +11,11 @@ matéria, temas e fontes autorizadas. Sem manifesto ou sem suporte do fluxo ao
 ciclo, informe o requisito ausente antes de consumir inferência. Nunca inicie
 um comando de 2026 como alternativa.
 
+O manifesto ativo fica em `curriculum/active.json`. Use `npm run quiz:status`
+para consultar a próxima matéria e `npm run quiz:prepare` para obter o contexto
+e a estimativa de chamadas. Ambos funcionam localmente, sem inferência.
+Enquanto o manifesto estiver em rascunho, aguarde o material escolar.
+
 ## Trabalho recorrente
 
 - Execute as etapas de um plano aprovado sem pedir novo aceite para criar a

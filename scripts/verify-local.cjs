@@ -5,6 +5,7 @@ const { checkScope } = require('./subject-scope.cjs');
 const { verifyFromDisk } = require('./subject-verification.cjs');
 
 const TESTS = [
+  'curriculum-status',
   'subject-run',
   'auth-status',
   'editorial-agent-runner',
@@ -25,6 +26,10 @@ const TESTS = [
 const INFRA = new Set([
   'AGENTS.md',
   'package.json',
+  'scripts/curriculum-status.cjs',
+  'scripts/curriculum-prepare.cjs',
+  'config/editorial-criteria.json',
+  'curriculum/active.json',
   '.github/workflows/pr-governance.yml',
   'config/content-delivery-policy.json',
   'config/document-catalog.json',
@@ -62,6 +67,8 @@ function profileFor(files) {
     )
   )
     return 'instructions';
+  if (files.length && files.every((file) => file === 'curriculum/active.json'))
+    return 'curriculum';
   if (files.includes('.github/subject-delivery.json')) return 'subject';
   if (files.every((file) => INFRA.has(file))) return 'infrastructure';
   return 'legacy';
@@ -128,6 +135,11 @@ function run(args = process.argv.slice(2)) {
     command('npm', ['run', 'lint']);
     command('npm', ['run', 'format:check']);
   } else {
+    if (files.includes('curriculum/active.json') && profile !== 'subject') {
+      command(process.execPath, ['scripts/curriculum-status.cjs']);
+    }
+    if (profile === 'curriculum')
+      command(process.execPath, ['tests/agents/curriculum-status.spec.cjs']);
     if (profile === 'instructions') {
       const catalogPath = 'config/document-catalog.json';
       const before = JSON.parse(git(['show', base + ':' + catalogPath]));
