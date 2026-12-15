@@ -42,6 +42,33 @@ function verify(root, files, base, show, list) {
   }
   return output;
 }
+async function isDeployed(expectedFile, expectedBytes) {
+  const options = () => ({
+    signal: global.AbortSignal.timeout(10000),
+    redirect: 'error',
+    headers: { 'Cache-Control': 'no-cache' },
+  });
+  // O checkpoint local serve apenas para comparação. A rede recebe só URLs públicas.
+  const page = await fetch(
+    'https://quiz-lilac-theta.vercel.app/index.html',
+    options(),
+  );
+  if (!page.ok) return false;
+  const html = await page.text();
+  const scripts = html.matchAll(
+    /<script\b[^>]*\ssrc="(js\/data\/curriculum\/\d{4}-t[123]-v[1-9]\d*--[a-z][a-z0-9-]*\.js)"[^>]*>\s*<\/script>/g,
+  );
+  for (const match of scripts) {
+    const publicFile = match[1];
+    if (publicFile !== expectedFile) continue;
+    const response = await fetch(
+      'https://quiz-lilac-theta.vercel.app/' + publicFile,
+      options(),
+    );
+    return response.ok && (await response.text()).trimEnd() === expectedBytes;
+  }
+  return false;
+}
 function execute({ root, plan, run, build }) {
   const git = (...args) => run('git', args);
   const gh = (...args) => run('gh', [...args, '--repo', repo]);
@@ -164,11 +191,7 @@ function execute({ root, plan, run, build }) {
       'Main diverge do pacote aprovado.',
     );
     for (let attempt = 0; attempt < 40; attempt++) {
-      const response = await fetch(
-        'https://quiz-lilac-theta.vercel.app/' + file + '?revision=' + headSha,
-        { signal: global.AbortSignal.timeout(10000) },
-      ).catch(() => null);
-      if (response?.ok && (await response.text()).trimEnd() === deployedBytes) {
+      if (await isDeployed(file, deployedBytes).catch(() => false)) {
         reconcile(headSha);
         console.log('Publicação confirmada em produção: ' + prefix);
         return;
@@ -413,4 +436,4 @@ function execute({ root, plan, run, build }) {
   );
   return promote(sha);
 }
-module.exports = { verify, execute };
+module.exports = { verify, execute, isDeployed };

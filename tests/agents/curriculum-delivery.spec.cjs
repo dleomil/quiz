@@ -282,7 +282,20 @@ async function publicationFixture() {
     throw new Error('Chamada inesperada ' + s);
   };
   try {
-    global.fetch = async () => ({ ok: true, text: async () => 'teste' });
+    const requests = [];
+    global.fetch = async (url, options) => {
+      requests.push(url);
+      assert.equal(options.redirect, 'error');
+      const index = url === 'https://quiz-lilac-theta.vercel.app/index.html';
+      assert.ok(
+        index || url === 'https://quiz-lilac-theta.vercel.app/' + files[2],
+      );
+      return {
+        ok: true,
+        text: async () =>
+          index ? '<script defer src="' + files[2] + '"></script>' : 'teste',
+      };
+    };
     await require('../../scripts/curriculum-release.cjs').execute({
       root: common,
       plan,
@@ -292,6 +305,8 @@ async function publicationFixture() {
       },
     });
     assert.equal(merges, 1);
+    assert.equal(requests.length, 2);
+    assert.ok(requests.every((url) => !url.includes(sha)));
     assert.equal(
       fs.existsSync(path.join(common, 'quiz-pending-deploy.json')),
       false,
@@ -301,7 +316,41 @@ async function publicationFixture() {
     fs.rmSync(common, { recursive: true, force: true });
   }
 }
-publicationFixture().catch((e) => {
+async function deploymentFixture() {
+  const { isDeployed } = require('../../scripts/curriculum-release.cjs');
+  const oldFetch = global.fetch;
+  const file = 'js/data/curriculum/2027-t1-v1--historia.js';
+  let html = '<script src="https://outro.invalid/segredo"></script>',
+    bytes = 'pacote';
+  let urls = [];
+  try {
+    global.fetch = async (url) => {
+      urls.push(url);
+      assert.ok(url.startsWith('https://quiz-lilac-theta.vercel.app/'));
+      return {
+        ok: true,
+        text: async () => (url.endsWith('index.html') ? html : bytes),
+      };
+    };
+    assert.equal(await isDeployed(file, bytes), false);
+    assert.equal(urls.length, 1);
+    html = '<script data-src="' + file + '"></script>';
+    assert.equal(await isDeployed(file, bytes), false);
+    html = '<script defer src="' + file + '"></script>';
+    urls = [];
+    assert.equal(await isDeployed('../privado?segredo=local', bytes), false);
+    assert.deepEqual(urls, ['https://quiz-lilac-theta.vercel.app/index.html']);
+    assert.equal(await isDeployed(file, 'pacote divergente'), false);
+    assert.equal(await isDeployed(file, bytes), true);
+  } finally {
+    global.fetch = oldFetch;
+  }
+}
+async function publicationChecks() {
+  await publicationFixture();
+  await deploymentFixture();
+}
+publicationChecks().catch((e) => {
   console.error(e);
   process.exitCode = 1;
 });
