@@ -20,6 +20,11 @@ const topics = [
     id: 'tema',
     objective: 'Objetivo fictício',
     sourceRef: 'fonte-sintetica',
+    source: {
+      path: '/fonte-local.txt',
+      version: 'fixture-v1',
+      sha256: 'a'.repeat(64),
+    },
     questionCount: 20,
   },
 ];

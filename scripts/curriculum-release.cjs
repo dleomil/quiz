@@ -157,7 +157,12 @@ function execute({ root, plan, run, build }) {
       'Checkpoint de publicação inválido.',
     );
     const pause = () => new Promise((resolve) => setTimeout(resolve, 15000));
+    git('merge-base', '--is-ancestor', headSha, 'origin/main');
     const deployedBytes = git('show', headSha + ':' + file);
+    check(
+      git('show', 'origin/main:' + file) === deployedBytes,
+      'Main diverge do pacote aprovado.',
+    );
     for (let attempt = 0; attempt < 40; attempt++) {
       const response = await fetch(
         'https://quiz-lilac-theta.vercel.app/' + file + '?revision=' + headSha,
@@ -320,6 +325,10 @@ function execute({ root, plan, run, build }) {
       'Entrega anterior fechada. Verifique o PR antes de iniciar outra execução.',
     );
     const dirty = git('status', '--porcelain');
+    check(
+      !dirty,
+      'Checkout alterado. Preserve as mudanças e retome numa cópia limpa antes de gastar tokens.',
+    );
     git('fetch', 'origin', 'develop');
     check(
       git('diff', '--name-only', 'origin/main', 'origin/develop') === '',
@@ -338,21 +347,6 @@ function execute({ root, plan, run, build }) {
     const changes = git('diff', '--name-only', 'origin/develop', 'HEAD');
     if (!changes) {
       const output = build();
-      if (dirty) {
-        const paths = [
-          ...git('diff', '--name-only', 'HEAD').split('\n'),
-          ...git('ls-files', '--others', '--exclude-standard').split('\n'),
-        ].filter(Boolean);
-        check(
-          paths.every(
-            (f) =>
-              Object.hasOwn(output, f) &&
-              fs.existsSync(path.join(root, f)) &&
-              fs.readFileSync(path.join(root, f), 'utf8') === output[f],
-          ),
-          'Checkout contém alterações independentes.',
-        );
-      }
       for (const [name, bytes] of Object.entries(output)) {
         const file = path.join(root, name);
         fs.mkdirSync(path.dirname(file), { recursive: true });

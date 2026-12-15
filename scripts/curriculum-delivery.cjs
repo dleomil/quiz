@@ -23,7 +23,7 @@ function modelFor(role) {
   };
 }
 function task(role, input) {
-  return { protocol: 1, role, ...modelFor(role), input };
+  return { protocol: 2, role, ...modelFor(role), input };
 }
 function jobs(plan) {
   return plan.batches.flatMap(({ input }) =>
@@ -93,7 +93,10 @@ function processPlan(plan, get) {
       const issues = [];
       for (const pass of passes) {
         const j = task(pass, {
-          curriculum: job.input,
+          curriculum: {
+            ...job.input,
+            criteria: { [pass]: job.input.criteria[pass] },
+          },
           questions: edited,
           round,
         });

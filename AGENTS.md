@@ -21,7 +21,23 @@ da develop com a CLI Codex e o GitHub autenticados. O comando mantém os
 resultados editoriais no diretório Git comum. Repita-o após interrupção no
 mesmo clone. Tentativas sem confirmação de conclusão bloqueiam nova cobrança
 automática. Aprove o commit indicado no PR final para main. O comando acompanha o aceite,
-faz o merge, confere o arquivo publicado e reconcilia develop. Use a referência da fonte com versão no manifesto.
+faz o merge, confere o arquivo publicado e reconcilia develop. Cada tema do manifesto deve incluir `source` com `path` absoluto para um
+trecho UTF-8 local fora do repositório, `version` e `sha256` dos bytes aprovados.
+O preparo inclui só versão e hash; o texto segue apenas na chamada editorial.
+Os recibos reaproveitados dependem também desse hash e da versão do protocolo.
+
+## Economia com qualidade
+
+- Antes de retomar, confira o checkpoint deste arquivo, o commit local e o PR.
+  Consulte o histórico só quando esses registros não resolverem a dúvida.
+- Agrupe leituras independentes, limite as saídas aos trechos necessários e
+  mantenha cada etapa pequena. Rode os testes pertinentes após concluir a etapa;
+  repita somente após mudança, falha ou dúvida concreta.
+- Não crie subagentes sem solicitação explícita. Preserve as duas revisões
+  editoriais independentes autorizadas para cada questão.
+- Ao notar aceleração do consumo, conclua o checkpoint antes de iniciar outra
+  etapa. O limite do app não é um orçamento de horas garantidas.
+- Ao encerrar, registre objetivo, último commit, PR, verificações e próxima ação.
 
 ## Trabalho recorrente
 
@@ -52,3 +68,14 @@ faz o merge, confere o arquivo publicado e reconcilia develop. Use a referência
 - Abra o PR autonomamente. Para publicar, apresente o pacote e obtenha a
   autorização final de release. Preserve os checks obrigatórios, a conferência
   em produção, o rollback e a reconciliação de main com develop.
+
+## Checkpoint de 2027
+
+- Objetivo aprovado: atualização retomável por matéria, com qualidade editorial
+  e um aceite final para publicação. Ciclo 2026 encerrado.
+- PR: https://github.com/dleomil/quiz/pull/470, destino develop.
+- Base conferida: 48ed419. Entrega de ontem: 040f908, ainda local.
+- Retomada: revisar o último commit desta branch e o estado do PR antes de
+  qualquer inferência. O manifesto real permanece em rascunho.
+- Publicação real e inferência editorial dependem do currículo e das fontes
+  aprovadas. Testes desta reformulação usam somente dados sintéticos.

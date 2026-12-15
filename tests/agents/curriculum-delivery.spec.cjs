@@ -10,7 +10,11 @@ const {
   render,
   id,
 } = require('../../scripts/curriculum-delivery.cjs');
-const { cached, select } = require('../../scripts/curriculum-update.cjs');
+const {
+  cached,
+  select,
+  sourcesFor,
+} = require('../../scripts/curriculum-update.cjs');
 const { verify } = require('../../scripts/curriculum-release.cjs');
 const manifest = {
   schemaVersion: 1,
@@ -28,6 +32,11 @@ const manifest = {
           id: 'tema',
           objective: 'objetivo',
           sourceRef: 'ref',
+          source: {
+            path: '/fonte-local.txt',
+            version: 'fixture-v1',
+            sha256: 'a'.repeat(64),
+          },
           questionCount: 1,
         },
       ],
@@ -132,6 +141,100 @@ const corrected = processPlan(plan, (j) => {
 });
 assert.equal(calls.length, 6);
 assert.equal(corrected.questions.length, 1);
+
+// Dados sintéticos comprovam invalidação da fonte e retomada sem nova chamada.
+const crypto = require('node:crypto');
+const sourceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-fonte-'));
+try {
+  const sourceFile = path.join(sourceDir, 'trecho.txt');
+  fs.writeFileSync(sourceFile, 'Trecho escolar sintético.');
+  const source = {
+    path: sourceFile,
+    version: 'fixture-v2',
+    sha256: crypto
+      .createHash('sha256')
+      .update(fs.readFileSync(sourceFile))
+      .digest('hex'),
+  };
+  const topic = { ...manifest.subjects[0].topics[0], source };
+  const scopedManifest = {
+    ...manifest,
+    subjects: [{ id: 'historia', topics: [topic] }],
+  };
+  const scopedPlan = select(scopedManifest, []);
+  assert.equal(
+    sourcesFor(scopedPlan, scopedManifest).get('tema'),
+    'Trecho escolar sintético.',
+  );
+  assert.notEqual(
+    jobs(scopedPlan)[0].input.source.sha256,
+    job.input.source.sha256,
+  );
+  assert.ok(!JSON.stringify(scopedPlan).includes(sourceFile));
+  assert.throws(
+    () => sourcesFor(scopedPlan, scopedManifest, sourceDir),
+    /fora do repositório/,
+  );
+  fs.writeFileSync(sourceFile, 'Fonte alterada.');
+  assert.throws(
+    () => sourcesFor(scopedPlan, scopedManifest),
+    /alterada após aprovação/,
+  );
+  const withoutSource = {
+    ...manifest,
+    subjects: [{ id: 'historia', topics: [{ ...topic, source: undefined }] }],
+  };
+  assert.throws(() => select(withoutSource, []), /fonte local versionada/);
+  const interrupted = path.join(sourceDir, hash(job) + '.events');
+  fs.writeFileSync(
+    interrupted,
+    JSON.stringify({ type: 'thread.started', thread_id: 'interrompida' }) +
+      '\n',
+  );
+  assert.throws(() => cached(sourceDir, job, 0), /conclusao/);
+  assert.equal(fs.existsSync(interrupted), true);
+  fs.unlinkSync(interrupted);
+  assert.throws(() => cached(sourceDir, job, 0), /Orçamento de tempo/);
+  assert.equal(fs.existsSync(interrupted), false);
+  assert.throws(() => cached(sourceDir, job), /Fonte escolar ausente/);
+  assert.equal(fs.existsSync(interrupted), false);
+} finally {
+  fs.rmSync(sourceDir, { recursive: true, force: true });
+}
+
+const mixedPlan = { ...plan, batches: [{ input: { ...i, questionCount: 2 } }] };
+const q2 = { ...q, id: id(i, 2), question: 'Outra pergunta?' };
+const amended = { ...q, question: 'Pergunta corrigida?' };
+let mixedCalls = 0;
+const mixed = processPlan(mixedPlan, (j) => {
+  mixedCalls++;
+  if (mixedCalls > 3) {
+    if (j.role === 'author') assert.deepEqual(j.input.ids, [q.id]);
+    else
+      assert.deepEqual(
+        j.input.questions.map((x) => x.id),
+        [q.id],
+      );
+  }
+  const value =
+    j.role === 'author'
+      ? { questions: mixedCalls === 1 ? [q, q2] : [amended] }
+      : {
+          results: j.input.questions.map((x) => ({
+            id: x.id,
+            approved: !(mixedCalls === 2 && x.id === q.id),
+            reason: 'fixture',
+          })),
+        };
+  const key = hash(j),
+    actor = 'mixed-' + mixedCalls;
+  return { key, actor, value, digest: hash([key, actor, value]) };
+});
+assert.equal(mixedCalls, 6);
+assert.deepEqual(
+  mixed.questions.map((x) => x.question),
+  [amended.question, q2.question],
+);
 
 async function publicationFixture() {
   const common = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-release-'));
