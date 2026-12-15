@@ -22,6 +22,11 @@ assert.equal(
   ]),
   'subject',
 );
+assert.equal(
+  profileFor(['AGENTS.md', 'config/document-catalog.json']),
+  'instructions',
+);
+assert.equal(profileFor(['AGENTS.md', 'js/app.js']), 'legacy');
 assert.equal(profileFor(['js/app.js']), 'legacy');
 assert.equal(profileFor(['scripts/nao-cadastrado.cjs']), 'legacy');
 console.log('verify-selection: ok');
