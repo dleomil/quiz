@@ -1,8 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
-const { checkScope } = require('./subject-scope.cjs');
-const { verifyFromDisk } = require('./subject-verification.cjs');
 
 const TESTS = [
   'curriculum-delivery',
@@ -67,6 +65,28 @@ const INFRA = new Set([
   'tests/ui/content-delivery.spec.cjs',
   ...TESTS.map((name) => `tests/agents/${name}.spec.cjs`),
 ]);
+const CURRICULUM_TESTS = [
+  'curriculum-delivery',
+  'curriculum-status',
+  'verify-selection',
+];
+const CURRICULUM_TOOLS = new Set([
+  'scripts/curriculum-status.cjs',
+  'scripts/curriculum-release.cjs',
+  'scripts/curriculum-preview.cjs',
+  'scripts/curriculum-delivery.cjs',
+  'scripts/curriculum-update.cjs',
+  'scripts/curriculum-prepare.cjs',
+  'scripts/document-catalog.cjs',
+  'tests/governance/document-catalog.spec.cjs',
+  'scripts/verify-local.cjs',
+  'config/editorial-criteria.json',
+  'config/document-catalog.json',
+  'curriculum/active.json',
+  'AGENTS.md',
+  'docs/specs/agent-workflow-evolution.md',
+  ...CURRICULUM_TESTS.map((name) => `tests/agents/${name}.spec.cjs`),
+]);
 const DOCUMENTATION_SUPPORT = new Set([
   'config/document-catalog.json',
   'scripts/verify-local.cjs',
@@ -99,6 +119,11 @@ function profileFor(files) {
     return 'documentation';
   if (files.length && files.every((file) => file === 'curriculum/active.json'))
     return 'curriculum';
+  if (
+    files.length &&
+    files.every((file) => CURRICULUM_TOOLS.has(file) || isSkill(file))
+  )
+    return 'curriculum-tooling';
   if (files.some((f) => f.startsWith('curriculum/releases/')))
     return 'publication';
   if (files.includes('.github/subject-delivery.json')) return 'subject';
@@ -106,6 +131,7 @@ function profileFor(files) {
     files.every(
       (file) =>
         INFRA.has(file) ||
+        CURRICULUM_TOOLS.has(file) ||
         isSkill(file) ||
         (files.some(isSkill) &&
           file === 'docs/specs/agent-workflow-evolution.md'),
@@ -242,7 +268,20 @@ function run(args = process.argv.slice(2)) {
       )
         command(process.execPath, ['tests/agents/verify-selection.spec.cjs']);
     }
+    if (profile === 'curriculum-tooling') {
+      for (const name of CURRICULUM_TESTS)
+        command(process.execPath, [`tests/agents/${name}.spec.cjs`]);
+      command(process.execPath, [
+        'scripts/document-catalog.cjs',
+        'validate',
+        '--base-ref',
+        base,
+      ]);
+      command(process.execPath, ['tests/governance/document-catalog.spec.cjs']);
+    }
     if (profile === 'subject') {
+      const { checkScope } = require('./subject-scope.cjs');
+      const { verifyFromDisk } = require('./subject-verification.cjs');
       const readHead = (name) =>
         head === 'WORKTREE'
           ? fs.readFileSync(path.join(root, name), 'utf8')

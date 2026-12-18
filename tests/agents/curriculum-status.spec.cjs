@@ -1,3 +1,10 @@
+const Module = require('node:module');
+const originalLoad = Module._load;
+Module._load = function (request, ...args) {
+  if (/\/(?:agent-auth|subject-scope|subject-verification)\.cjs$/.test(request))
+    throw new Error(`infraestrutura experimental bloqueada: ${request}`);
+  return originalLoad.call(this, request, ...args);
+};
 const assert = require('node:assert/strict');
 const { selectNext } = require('../../scripts/curriculum-status.cjs');
 const draft = {
@@ -64,3 +71,5 @@ assert.notEqual(
   plan.batches[0].inputDigest,
   prepare({ ...approved, grade: 'outra-serie' }, []).batches[0].inputDigest,
 );
+
+Module._load = originalLoad;

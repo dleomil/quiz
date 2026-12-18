@@ -73,7 +73,13 @@ ou parecer editorial não substitui aprovação humana.
 - Ciclo 2027: PR [#470](https://github.com/dleomil/quiz/pull/470) integrado em
   develop no commit `c016ffd` em 14/12/2026 (horário de Brasília). Manifesto em
   rascunho, aguardando currículo e fontes aprovadas.
-- Simplificação do processo: etapa 1 integrada pelo PR
-  [#471](https://github.com/dleomil/quiz/pull/471) em develop `904e1e8`.
-  Etapa 2, skills de projeto e integração editorial, parte dessa base. Consulte
-  o PR e seus checks antes de iniciar a etapa 3, simplificação das automações.
+- Simplificação: etapa 2 integrada pelo PR
+  [#472](https://github.com/dleomil/quiz/pull/472), base `f32d5d2`.
+  Entrega 3A desacopla a rotina curricular da autenticação experimental e
+  seleciona testes por escopo no PR
+  [#473](https://github.com/dleomil/quiz/pull/473) para develop.
+  Próxima ação: acompanhar os checks e a revisão humana do candidato.
+  Entrega 3B tratará a automação do board.
+  Evidências 3A: status, preparo e entrega simulada com infraestrutura
+  experimental bloqueada; seleção de perfis; regressão de eventos e runners;
+  `npm run verify:local` no candidato. Sem merge, release ou deploy automático.

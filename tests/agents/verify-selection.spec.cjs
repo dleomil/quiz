@@ -1,3 +1,10 @@
+const Module = require('node:module');
+const originalLoad = Module._load;
+Module._load = function (request, ...args) {
+  if (/\/(?:agent-auth|subject-scope|subject-verification)\.cjs$/.test(request))
+    throw new Error(`infraestrutura experimental bloqueada: ${request}`);
+  return originalLoad.call(this, request, ...args);
+};
 const assert = require('node:assert/strict');
 const {
   profileFor,
@@ -47,9 +54,12 @@ assert.equal(
   'documentation',
 );
 assert.equal(profileFor([...docs, 'js/data/content-catalog.js']), 'legacy');
-assert.equal(profileFor([...docs, 'config/editorial-criteria.json']), 'legacy');
+assert.equal(
+  profileFor([...docs, 'config/editorial-criteria.json']),
+  'curriculum-tooling',
+);
 const skill = '.agents/skills/quiz-curadoria/SKILL.md';
-assert.equal(profileFor([skill]), 'infrastructure');
+assert.equal(profileFor([skill]), 'curriculum-tooling');
 assert.equal(
   profileFor([
     ...docs,
@@ -58,12 +68,15 @@ assert.equal(
     'scripts/document-catalog.cjs',
     'tests/governance/document-catalog.spec.cjs',
   ]),
-  'infrastructure',
+  'curriculum-tooling',
 );
 assert.equal(profileFor([...docs, skill, 'js/app.js']), 'legacy');
 assert.equal(profileFor(['.agents/skills/quiz-curadoria/script.js']), 'legacy');
 assert.equal(profileFor(['README.md']), 'documentation');
-assert.equal(profileFor(['config/document-catalog.json']), 'infrastructure');
+assert.equal(
+  profileFor(['config/document-catalog.json']),
+  'curriculum-tooling',
+);
 const before = {
   documents: [
     { path: 'AGENTS.md', sha256: 'anterior' },
@@ -85,3 +98,40 @@ assert.throws(
   /fora do escopo/,
 );
 console.log('verify-selection: ok');
+
+Module._load = originalLoad;
+
+assert.equal(
+  profileFor(['scripts/curriculum-update.cjs']),
+  'curriculum-tooling',
+);
+assert.equal(
+  profileFor(['scripts/curriculum-update.cjs', 'scripts/agent-auth.cjs']),
+  'infrastructure',
+);
+assert.equal(
+  profileFor(['scripts/curriculum-update.cjs', 'scripts/agent-cli-events.cjs']),
+  'infrastructure',
+);
+assert.equal(
+  profileFor(['scripts/curriculum-update.cjs', 'scripts/inconnu.cjs']),
+  'legacy',
+);
+
+assert.equal(profileFor(['scripts/run-model-evaluation.cjs']), 'legacy');
+assert.equal(
+  profileFor([
+    'scripts/curriculum-update.cjs',
+    'tests/agents/agent-benchmark-v2.spec.cjs',
+  ]),
+  'legacy',
+);
+assert.equal(profileFor(['curriculum/active.json']), 'curriculum');
+assert.equal(profileFor(['curriculum/releases/fixture.json']), 'publication');
+assert.equal(
+  profileFor([
+    'scripts/curriculum-update.cjs',
+    'scripts/run-editorial-agent.cjs',
+  ]),
+  'infrastructure',
+);
