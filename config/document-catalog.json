@@ -2,15 +2,81 @@
   "schemaVersion": "document-catalog-v1",
   "documents": [
     {
+      "id": "skill-quiz-arquitetura",
+      "path": ".agents/skills/quiz-arquitetura/SKILL.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 1,
+      "version": null,
+      "normative": false,
+      "status": "informative",
+      "sha256": "158f8d430588a729157cbb11f88ed8fa9d93ebe0558d7de4c464cb356cc7369b"
+    },
+    {
+      "id": "skill-quiz-curadoria",
+      "path": ".agents/skills/quiz-curadoria/SKILL.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 2,
+      "version": null,
+      "normative": false,
+      "status": "informative",
+      "sha256": "2096cb7eb9567922c5ca906168a61d2ea9444d6e968872666296066d7bba643d"
+    },
+    {
+      "id": "skill-quiz-descoberta-produto",
+      "path": ".agents/skills/quiz-descoberta-produto/SKILL.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 1,
+      "version": null,
+      "normative": false,
+      "status": "informative",
+      "sha256": "02cb297612e8a3594c2d70386ab34664fb86450072d508f10f425196641f64a1"
+    },
+    {
+      "id": "skill-quiz-revisao-codigo",
+      "path": ".agents/skills/quiz-revisao-codigo/SKILL.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 1,
+      "version": null,
+      "normative": false,
+      "status": "informative",
+      "sha256": "06b55df0eb54dcbfd59721bdd3a6fafa7dca9b544e827a3821e8709174b49026"
+    },
+    {
+      "id": "skill-quiz-revisao-editorial",
+      "path": ".agents/skills/quiz-revisao-editorial/SKILL.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 2,
+      "version": null,
+      "normative": false,
+      "status": "informative",
+      "sha256": "cd1a5c84f16fdb96acad53ed16465a2aae44984ae70e573c902df5abcc479217"
+    },
+    {
+      "id": "skill-quiz-spec",
+      "path": ".agents/skills/quiz-spec/SKILL.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 1,
+      "version": null,
+      "normative": false,
+      "status": "informative",
+      "sha256": "f5e8ae2b3bd288c35bb63fcb059c1003b490acf91d5f01239c357c815509a99c"
+    },
+    {
       "id": "agents",
       "path": "AGENTS.md",
       "kind": "instructions",
       "owner": "architecture",
-      "revision": 4,
-      "version": "1.1.1",
+      "revision": 5,
+      "version": "1.1.2",
       "normative": true,
       "status": "draft",
-      "sha256": "dc2f33fab35a494b79bae266b13667600a2a8c73aafa3a1a073b82e91dff4ed5"
+      "sha256": "01b420d0d44c2efc372a2082fac379bec3a42c9c5606861ce4cdce3ba9600fb4"
     },
     {
       "id": "readme",
@@ -666,11 +732,11 @@
       "path": "docs/specs/agent-workflow-evolution.md",
       "kind": "specification",
       "owner": "architecture",
-      "revision": 2,
-      "version": "1.0.1",
+      "revision": 3,
+      "version": "1.0.2",
       "normative": true,
       "status": "draft",
-      "sha256": "4423c48d8c9c005164324d0450edf541a1bd31a6b282e9309bc56a790e30f9f8"
+      "sha256": "14b32de02ef7fb10402c0b44da3440d8cf4b123618524dadbbc2f5ea306359ba"
     },
     {
       "id": "docs--specs--brace-expansion-security-patch",

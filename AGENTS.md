@@ -24,6 +24,15 @@ editoriais, permissões e gates de publicação aplicáveis continuam obrigatór
   `npm run verify:local` antes do PR e acompanhe os checks obrigatórios.
   Atualize o board conforme as evidências, se houver item correspondente.
 
+## Skills do projeto
+
+As skills versionadas em `.agents/skills/` são selecionadas conforme a tarefa:
+`quiz-spec` para especificações, `quiz-arquitetura` para decisões técnicas,
+`quiz-descoberta-produto` para pesquisa, `quiz-revisao-codigo` para revisão de
+mudanças, `quiz-curadoria` para autoria e `quiz-revisao-editorial` para as duas
+passagens independentes. Consulte a skill pertinente quando o trabalho exigir
+especialização. A sessão principal conduz a implementação e os testes.
+
 ## Conteúdo escolar
 
 O ciclo 2026 está encerrado. Preserve seu acervo e histórico.
@@ -37,7 +46,9 @@ A atualização homologada usa `npm run quiz:update` em checkout limpo da
 develop com CLI Codex e GitHub autenticados. Cada tema ainda exige fonte
 UTF-8 local fora do repositório com caminho absoluto, versão e SHA-256.
 Retome no mesmo clone para reaproveitar resultados válidos. Tentativas sem
-conclusão confirmada bloqueiam nova chamada automática.
+conclusão confirmada bloqueiam nova chamada automática. A rotina carrega as
+skills editoriais diretamente, identifica a versão por SHA-256 e inclui esse
+hash nos recibos.
 
 - Vincule cada questão à série, objetivo e fonte autorizada. Preserve a
   independência entre autoria, revisão pedagógica e revisão linguística, em
@@ -62,6 +73,7 @@ ou parecer editorial não substitui aprovação humana.
 - Ciclo 2027: PR [#470](https://github.com/dleomil/quiz/pull/470) integrado em
   develop no commit `c016ffd` em 14/12/2026 (horário de Brasília). Manifesto em
   rascunho, aguardando currículo e fontes aprovadas.
-- Simplificação do processo: etapa 1, consolidar a revisão e validar a entrega
-  documental a partir de `c016ffd`. Consulte o PR desta entrega e seus checks
-  antes de iniciar a etapa 2, conversão dos agentes em skills.
+- Simplificação do processo: etapa 1 integrada pelo PR
+  [#471](https://github.com/dleomil/quiz/pull/471) em develop `904e1e8`.
+  Etapa 2, skills de projeto e integração editorial, parte dessa base. Consulte
+  o PR e seus checks antes de iniciar a etapa 3, simplificação das automações.
