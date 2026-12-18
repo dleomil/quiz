@@ -122,3 +122,24 @@ O checkpoint de operação está no AGENTS.md. A primeira entrega foi integrada
 pelo PR #471 em `904e1e8`, base da etapa 2. Após a integração da conversão dos
 agentes em skills, a próxima etapa é simplificar as automações mantendo as
 garantias editoriais e de publicação.
+
+## Divisão da etapa 3
+
+A entrega 3A parte de develop `f32d5d2` (PR #472). A autenticação experimental
+é carregada apenas para conferir o contexto específico dos runners históricos.
+Os validadores do procedimento antigo são carregados dentro do perfil subject.
+O perfil `curriculum-tooling` executa entrega curricular, status e preparo,
+seleção de verificações e catálogo documental, além de lint e formatação dos
+arquivos alterados. Componentes compartilhados seguem na infraestrutura;
+arquivos desconhecidos mantêm a verificação ampla. Os perfis de publicação,
+manifesto e documentação conservam suas verificações específicas.
+
+Os testes usam dados sintéticos e CLI simulada e bloqueiam o carregamento da
+autenticação experimental e dos validadores antigos durante status, preparo e
+entrega editorial. Preservam independência editorial, recibos, interrupção e
+retomada. A validação do candidato inclui `npm run verify:local`, com regressão
+de eventos e runners por alteração compartilhada. A reversão será por PR de
+revert; esta entrega não altera produção. O checkpoint fica no AGENTS.md.
+
+A entrega 3B fará a automação do board em PR separado. Sua implementação e
+homologação continuam pendentes.

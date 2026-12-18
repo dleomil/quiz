@@ -1,5 +1,4 @@
 const path = require('node:path');
-const { DISABLED_FEATURES } = require('./agent-auth.cjs');
 const VERSION = 'codex-0.167.1-events-v4';
 const COMPATIBLE_CLI_VERSIONS = new Set(['0.160.0', '0.167.1']);
 function startupMessages(home) {
@@ -17,7 +16,9 @@ function warningContext(context) {
     proof.auth === 'chatgpt-keyring' &&
     proof.skills === 'disabled-and-context-checked' &&
     proof.features?.skip_host_skill_discovery === true &&
-    DISABLED_FEATURES.every((name) => proof.features[name] === false)
+    require('./agent-auth.cjs').DISABLED_FEATURES.every(
+      (name) => proof.features[name] === false,
+    )
   );
 }
 const TOOLS = new Set([

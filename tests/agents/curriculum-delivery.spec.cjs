@@ -1,3 +1,10 @@
+const Module = require('node:module');
+const originalLoad = Module._load;
+Module._load = function (request, ...args) {
+  if (/\/(?:agent-auth|subject-scope|subject-verification)\.cjs$/.test(request))
+    throw new Error(`infraestrutura experimental bloqueada: ${request}`);
+  return originalLoad.call(this, request, ...args);
+};
 const assert = require('node:assert/strict');
 const fs = require('node:fs'),
   os = require('node:os'),
@@ -560,4 +567,8 @@ async function publicationChecks() {
 publicationChecks().catch((e) => {
   console.error(e);
   process.exitCode = 1;
+});
+
+process.once('exit', () => {
+  Module._load = originalLoad;
 });
