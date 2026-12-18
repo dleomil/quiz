@@ -6,6 +6,8 @@ const fs = require('node:fs'),
 const {
   processPlan,
   jobs,
+  editorialSkill,
+  verifyReceipt,
   hash,
   render,
   id,
@@ -137,7 +139,13 @@ const corrected = processPlan(plan, (j) => {
           ],
         };
   const key = hash(j);
-  return { key, actor, value, digest: hash([key, actor, value]) };
+  return {
+    key,
+    skill: j.skill,
+    actor,
+    value,
+    digest: hash([key, j.skill, actor, value]),
+  };
 });
 assert.equal(calls.length, 6);
 assert.equal(corrected.questions.length, 1);
@@ -202,6 +210,199 @@ try {
   fs.rmSync(sourceDir, { recursive: true, force: true });
 }
 
+const cliDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-skill-cli-'));
+const originalPath = process.env.PATH;
+try {
+  const sourceText = 'Fonte sintética autorizada.';
+  const source = {
+    version: 'fixture-cli',
+    sha256: crypto.createHash('sha256').update(sourceText).digest('hex'),
+  };
+  const cliPlan = { ...plan, batches: [{ input: { ...i, source } }] };
+  const cache = path.join(cliDir, 'cache');
+  const log = path.join(cliDir, 'calls.jsonl');
+  const binary = path.join(cliDir, 'codex');
+  fs.writeFileSync(
+    binary,
+    `#!/usr/bin/env node
+const fs = require('node:fs');
+const request = JSON.parse(fs.readFileSync(0, 'utf8'));
+fs.appendFileSync(${JSON.stringify(log)}, JSON.stringify({ request, args: process.argv.slice(2) }) + '\\n');
+const value = request.task === 'author'
+  ? { questions: [${JSON.stringify(q)}] }
+  : { results: request.context.questions.map(({ id }) => ({ id, approved: true, reason: 'fixture' })) };
+for (const event of [
+  { type: 'thread.started', thread_id: 'cli-' + request.task },
+  { type: 'turn.started' },
+  { type: 'item.completed', item: { type: 'agent_message', text: JSON.stringify(value) } },
+  { type: 'turn.completed' },
+]) console.log(JSON.stringify(event));
+`,
+    { mode: 0o700 },
+  );
+  process.env.PATH = cliDir + path.delimiter + originalPath;
+  const sent = [];
+  const delivery = processPlan(cliPlan, (j) => {
+    sent.push(j);
+    return cached(cache, j, Infinity, sourceText);
+  });
+  const requests = fs
+    .readFileSync(log, 'utf8')
+    .trim()
+    .split('\n')
+    .map((line) => JSON.parse(line));
+  assert.deepEqual(
+    requests.map((entry) => entry.request.task),
+    ['author', 'pedagogical', 'linguistic'],
+  );
+  assert.equal(
+    new Set(delivery.receipts.map((receipt) => receipt.actor)).size,
+    3,
+  );
+  assert.equal(
+    new Set(requests.map(({ args }) => args[args.indexOf('-C') + 1])).size,
+    3,
+  );
+  for (const [index, { request, args }] of requests.entries()) {
+    const j = sent[index];
+    const { skill, instructions } = editorialSkill(j.role);
+    assert.deepEqual(request.skill, skill);
+    assert.equal(request.instructions, instructions);
+    assert.equal(
+      crypto.createHash('sha256').update(instructions).digest('hex'),
+      skill.sha256,
+    );
+    assert.equal(request.sourceText, sourceText);
+    assert.deepEqual(request.context, j.input);
+    assert.deepEqual(delivery.receipts[index].skill, skill);
+    assert.ok(
+      args.includes('--ephemeral') &&
+        args.includes('read-only') &&
+        args.includes(j.model),
+    );
+    assert.ok(!JSON.stringify(delivery.receipts[index]).includes(sourceText));
+  }
+  assert.deepEqual(
+    requests[1].request.context.questions,
+    requests[2].request.context.questions,
+  );
+  assert.deepEqual(
+    Object.keys(requests[1].request.context.curriculum.criteria),
+    ['pedagogical'],
+  );
+  assert.deepEqual(
+    Object.keys(requests[2].request.context.curriculum.criteria),
+    ['linguistic'],
+  );
+  assert.equal(requests[0].request.skill.name, 'quiz-curadoria');
+  assert.equal(requests[1].request.skill.name, 'quiz-revisao-editorial');
+  assert.deepEqual(
+    processPlan(cliPlan, (j) => cached(cache, j)),
+    delivery,
+  );
+  assert.equal(fs.readFileSync(log, 'utf8').trim().split('\n').length, 3);
+
+  const current = sent[0];
+  const fingerprint = { ...current.skill, sha256: 'b'.repeat(64) };
+  const stale = { ...current, skill: fingerprint };
+  const changedReceipt = { ...delivery.receipts[0], skill: fingerprint };
+  changedReceipt.digest = hash([
+    changedReceipt.key,
+    changedReceipt.skill,
+    changedReceipt.actor,
+    changedReceipt.value,
+  ]);
+  assert.throws(
+    () => verifyReceipt(current, changedReceipt),
+    /Registro ausente ou divergente/,
+  );
+  assert.throws(
+    () => cached(cache, stale, Infinity, sourceText),
+    /Skill editorial alterada/,
+  );
+
+  // A chave anterior e a reserva de outra versão não permitem repetir uma tentativa interrompida.
+  const pendingCache = path.join(cliDir, 'pending');
+  fs.mkdirSync(pendingCache);
+  const { role, model, effort, input } = current;
+  const previous = hash({ protocol: 2, role, model, effort, input });
+  const pendingEvent = JSON.stringify({
+    type: 'thread.started',
+    thread_id: 'interrompido',
+  });
+  fs.writeFileSync(path.join(pendingCache, previous + '.events'), pendingEvent);
+  assert.throws(
+    () => cached(pendingCache, current, Infinity, sourceText),
+    /Tentativa editorial anterior sem conclusão/,
+  );
+  assert.equal(
+    fs.readFileSync(path.join(pendingCache, previous + '.events'), 'utf8'),
+    pendingEvent,
+  );
+  const oldSkillKey = hash(stale);
+  const olderSkillCache = path.join(cliDir, 'older-skill');
+  fs.mkdirSync(olderSkillCache);
+  fs.writeFileSync(
+    path.join(olderSkillCache, previous + '.attempt'),
+    oldSkillKey,
+  );
+  fs.writeFileSync(
+    path.join(olderSkillCache, oldSkillKey + '.events'),
+    pendingEvent,
+  );
+  assert.throws(
+    () => cached(olderSkillCache, current, Infinity, sourceText),
+    /Tentativa editorial anterior sem conclusão/,
+  );
+  assert.equal(
+    fs.existsSync(path.join(olderSkillCache, hash(current) + '.events')),
+    false,
+  );
+  assert.equal(fs.readFileSync(log, 'utf8').trim().split('\n').length, 3);
+  const completedPriorEvents = [
+    { type: 'thread.started', thread_id: 'anterior' },
+    { type: 'turn.started' },
+    {
+      type: 'item.completed',
+      item: { type: 'agent_message', text: JSON.stringify({ questions: [q] }) },
+    },
+    { type: 'turn.completed' },
+  ]
+    .map((event) => JSON.stringify(event))
+    .join('\n');
+  fs.writeFileSync(
+    path.join(olderSkillCache, oldSkillKey + '.events'),
+    completedPriorEvents,
+  );
+  const newerReceipt = cached(olderSkillCache, current, Infinity, sourceText);
+  assert.deepEqual(newerReceipt.skill, current.skill);
+  assert.equal(
+    fs.readFileSync(
+      path.join(olderSkillCache, oldSkillKey + '.events'),
+      'utf8',
+    ),
+    completedPriorEvents,
+  );
+  assert.deepEqual(cached(olderSkillCache, current), newerReceipt);
+  assert.equal(fs.readFileSync(log, 'utf8').trim().split('\n').length, 4);
+  assert.throws(
+    () =>
+      processPlan(cliPlan, (j) => {
+        const receipt = delivery.receipts.find((r) => r.key === hash(j));
+        const actor = 'mesma-instancia';
+        return {
+          ...receipt,
+          actor,
+          digest: hash([receipt.key, receipt.skill, actor, receipt.value]),
+        };
+      }),
+    /instâncias independentes/,
+  );
+} finally {
+  process.env.PATH = originalPath;
+  fs.rmSync(cliDir, { recursive: true, force: true });
+}
+
 const mixedPlan = { ...plan, batches: [{ input: { ...i, questionCount: 2 } }] };
 const q2 = { ...q, id: id(i, 2), question: 'Outra pergunta?' };
 const amended = { ...q, question: 'Pergunta corrigida?' };
@@ -228,7 +429,13 @@ const mixed = processPlan(mixedPlan, (j) => {
         };
   const key = hash(j),
     actor = 'mixed-' + mixedCalls;
-  return { key, actor, value, digest: hash([key, actor, value]) };
+  return {
+    key,
+    skill: j.skill,
+    actor,
+    value,
+    digest: hash([key, j.skill, actor, value]),
+  };
 });
 assert.equal(mixedCalls, 6);
 assert.deepEqual(

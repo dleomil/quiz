@@ -55,9 +55,22 @@ existentes permanecem disponíveis conforme seus contratos.
 | Reviewer            | Skill de revisão de código                 |
 | Verifier            | Testes automatizados e diagnóstico pontual |
 
-As skills serão construídas na etapa 2. A automação de board e demais mudanças
-de infraestrutura serão tratadas na etapa 3. A aplicação da skill editorial
-deve manter instâncias distintas para autoria e para cada passagem de revisão.
+A etapa 2 organiza as seis skills em `.agents/skills/`, com descoberta na
+sessão Codex e uso conforme o objetivo. O modelo de spec integra `quiz-spec`;
+`quiz-arquitetura`, `quiz-descoberta-produto` e `quiz-revisao-codigo` orientam
+especializações sob demanda. A automação de board e demais mudanças de
+infraestrutura serão tratadas na etapa 3.
+
+O comando `quiz:update` carrega a skill `quiz-curadoria` para autoria e
+`quiz-revisao-editorial` para cada passagem, enviando seu conteúdo com o lote
+na chamada isolada. A identificação e o SHA-256 da skill fazem parte do
+protocolo editorial 3 e de cada recibo. Uma alteração nas instruções invalida
+os recibos da tarefa correspondente. A reserva local de tentativa conserva a
+proteção contra nova chamada quando uma versão anterior possui execução sem
+conclusão confirmada. Os perfis de modelo e os critérios editoriais vigentes
+continuam determinando as chamadas, e cada passagem recebe sua própria
+instância, o mesmo lote e apenas os critérios aplicáveis. Os testes da etapa
+usam dados sintéticos e simulação da CLI.
 
 ## Procedimentos históricos
 
@@ -105,6 +118,7 @@ restrinja o contexto aos arquivos pertinentes e rode verificações proporcionai
 de homologação, acompanhe consumo por questão aprovada, retrabalho e tempo
 até o primeiro quiz utilizável. Registre medições indisponíveis como tal.
 
-O checkpoint de operação está no AGENTS.md. Após a integração da primeira
-entrega, a próxima etapa é converter os agentes em skills, mantendo as
+O checkpoint de operação está no AGENTS.md. A primeira entrega foi integrada
+pelo PR #471 em `904e1e8`, base da etapa 2. Após a integração da conversão dos
+agentes em skills, a próxima etapa é simplificar as automações mantendo as
 garantias editoriais e de publicação.

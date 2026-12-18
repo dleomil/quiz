@@ -8,6 +8,29 @@ function check(ok, msg) {
   if (!ok) throw new Error(msg);
 }
 const passes = ['pedagogical', 'linguistic'];
+function editorialSkill(role) {
+  check(
+    role === 'author' || passes.includes(role),
+    'Papel editorial inválido.',
+  );
+  const name = role === 'author' ? 'quiz-curadoria' : 'quiz-revisao-editorial';
+  const bytes = fs.readFileSync(
+    path.join(__dirname, '../.agents/skills', name, 'SKILL.md'),
+  );
+  const instructions = bytes.toString('utf8');
+  check(
+    Buffer.from(instructions, 'utf8').equals(bytes) &&
+      instructions.startsWith(`---\nname: ${name}\n`),
+    'Skill editorial inválida: ' + name,
+  );
+  return {
+    skill: {
+      name,
+      sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
+    },
+    instructions,
+  };
+}
 function modelFor(role) {
   const profile = fs.readFileSync(
     path.join(
@@ -23,7 +46,13 @@ function modelFor(role) {
   };
 }
 function task(role, input) {
-  return { protocol: 2, role, ...modelFor(role), input };
+  return {
+    protocol: 3,
+    role,
+    ...modelFor(role),
+    skill: editorialSkill(role).skill,
+    input,
+  };
 }
 function jobs(plan) {
   return plan.batches.flatMap(({ input }) =>
@@ -65,11 +94,15 @@ function validateAuthor(job, record) {
 }
 function verifyReceipt(job, r) {
   check(
-    r &&
+    job.protocol === 3 &&
+      job.skill &&
+      r &&
       r.key === hash(job) &&
       typeof r.actor === 'string' &&
       r.actor.trim() &&
-      r.digest === hash([r.key, r.actor, r.value]),
+      r.skill &&
+      hash(r.skill) === hash(job.skill) &&
+      r.digest === hash([r.key, r.skill, r.actor, r.value]),
     'Registro ausente ou divergente.',
   );
 }
@@ -176,6 +209,7 @@ module.exports = {
   hash,
   check,
   task,
+  editorialSkill,
   jobs,
   id,
   validateAuthor,

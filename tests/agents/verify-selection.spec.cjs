@@ -48,6 +48,20 @@ assert.equal(
 );
 assert.equal(profileFor([...docs, 'js/data/content-catalog.js']), 'legacy');
 assert.equal(profileFor([...docs, 'config/editorial-criteria.json']), 'legacy');
+const skill = '.agents/skills/quiz-curadoria/SKILL.md';
+assert.equal(profileFor([skill]), 'infrastructure');
+assert.equal(
+  profileFor([
+    ...docs,
+    skill,
+    'scripts/curriculum-update.cjs',
+    'scripts/document-catalog.cjs',
+    'tests/governance/document-catalog.spec.cjs',
+  ]),
+  'infrastructure',
+);
+assert.equal(profileFor([...docs, skill, 'js/app.js']), 'legacy');
+assert.equal(profileFor(['.agents/skills/quiz-curadoria/script.js']), 'legacy');
 assert.equal(profileFor(['README.md']), 'documentation');
 assert.equal(profileFor(['config/document-catalog.json']), 'infrastructure');
 const before = {

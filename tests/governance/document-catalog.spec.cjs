@@ -47,6 +47,11 @@ try {
   git('config', 'user.email', 'fixture@example.invalid');
   git('config', 'user.name', 'Fixture');
   write('README.md', '# Referencia\n');
+  const skillPath = '.agents/skills/quiz-teste/SKILL.md';
+  write(
+    skillPath,
+    '---\nname: quiz-teste\ndescription: Fixture\n---\nInstrucoes\n',
+  );
   write('docs/specs/policy.md', '# Norma\n');
   write(
     'docs/specs/english-t2-bilingual-question-support.md',
@@ -82,6 +87,13 @@ try {
   const commit = git('rev-parse', 'HEAD').trim();
   assert.deepEqual(validate(root, initial, guidelines), []);
   assert.deepEqual(synchronize(root, initial, guidelines), initial);
+  const skill = initial.documents.find((item) => item.path === skillPath);
+  assert.equal(skill.id, 'skill-quiz-teste');
+  assert.equal(skill.status, 'informative');
+  assert.equal(
+    skill.sha256,
+    sha256(fs.readFileSync(path.join(root, skillPath))),
+  );
   assert.equal(
     initial.documents.find((item) => item.path === 'docs/specs/policy.md')
       .version,

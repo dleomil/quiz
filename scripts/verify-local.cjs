@@ -32,6 +32,8 @@ const INFRA = new Set([
   'scripts/curriculum-preview.cjs',
   'scripts/curriculum-delivery.cjs',
   'scripts/curriculum-update.cjs',
+  'scripts/document-catalog.cjs',
+  'tests/governance/document-catalog.spec.cjs',
   'js/data/curriculum-registry.js',
   'scripts/curriculum-prepare.cjs',
   'config/editorial-criteria.json',
@@ -70,6 +72,11 @@ const DOCUMENTATION_SUPPORT = new Set([
   'scripts/verify-local.cjs',
   'tests/agents/verify-selection.spec.cjs',
 ]);
+function isSkill(file) {
+  return /^\.agents\/skills\/quiz-[a-z0-9]+(?:-[a-z0-9]+)*\/SKILL\.md$/.test(
+    file,
+  );
+}
 function isDocument(file) {
   return (
     file === 'AGENTS.md' || file === 'README.md' || /^docs\/.+\.md$/.test(file)
@@ -95,7 +102,16 @@ function profileFor(files) {
   if (files.some((f) => f.startsWith('curriculum/releases/')))
     return 'publication';
   if (files.includes('.github/subject-delivery.json')) return 'subject';
-  if (files.every((file) => INFRA.has(file))) return 'infrastructure';
+  if (
+    files.every(
+      (file) =>
+        INFRA.has(file) ||
+        isSkill(file) ||
+        (files.some(isSkill) &&
+          file === 'docs/specs/agent-workflow-evolution.md'),
+    )
+  )
+    return 'infrastructure';
   return 'legacy';
 }
 function run(args = process.argv.slice(2)) {
@@ -259,6 +275,27 @@ function run(args = process.argv.slice(2)) {
       if (finalCheck.errors.length)
         throw new Error(finalCheck.errors.join('\n'));
     } else if (profile === 'infrastructure') {
+      if (
+        files.some(
+          (file) =>
+            isSkill(file) ||
+            [
+              'config/document-catalog.json',
+              'scripts/document-catalog.cjs',
+              'tests/governance/document-catalog.spec.cjs',
+            ].includes(file),
+        )
+      ) {
+        command(process.execPath, [
+          'scripts/document-catalog.cjs',
+          'validate',
+          '--base-ref',
+          base,
+        ]);
+        command(process.execPath, [
+          'tests/governance/document-catalog.spec.cjs',
+        ]);
+      }
       for (const name of TESTS)
         command(process.execPath, [`tests/agents/${name}.spec.cjs`]);
     }
