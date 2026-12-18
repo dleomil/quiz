@@ -1,124 +1,110 @@
-# Evolucao dos agentes e execucao economica
+# Simplificação do processo do Quiz
 
-## Objetivo aprovado
+## Diagnóstico e objetivo
 
-Concentrar capacidade na especificacao e verificacao, com execucao economica
-delimitada e documentos rastreaveis. Usar a assinatura Codex atual, perfil de
-autenticacao dedicado e escrita em copia isolada. Nenhuma chave de API ou copia
-de token sera habilitada como alternativa automatica.
+A evolução anterior instituiu papéis especializados, contratos, runners
+isolados, benchmarks, registros e verificações independentes. Essas experiências
+produziram mecanismos de rastreabilidade e proteção editorial, mas acumularam
+instruções concorrentes e etapas obrigatórias mesmo para tarefas pequenas.
+A preparação manual de fontes e a repetição de contexto, chamadas e testes
+aumentam o custo e dificultam a retomada.
 
-A base de planejamento e develop `9add103f4ecc9342019269f3f6d63b47f8709469`.
-Revalidar a base antes de cada implementacao. Preservar alteracoes do usuario,
-questoes, rascunhos e auditorias. A prevencao curricular abrange T3 e proximos
-acervos; T1/T2, promocao para main e deploy ficam fora desta iniciativa.
+A revisão aprovada consolida a operação em uma sessão Codex, com verificações
+proporcionais e especialistas sob demanda. O objetivo é reduzir consumo e
+retrabalho e acelerar a chegada ao primeiro quiz utilizável, mantendo a
+qualidade editorial e as autorizações de publicação.
 
-## Entregas e dependencias
+## Referência operacional
 
-| Ordem | Entrega                                           | Aceite                                                                              |
-| ----- | ------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| 1     | Catalogo documental, ferramentas e baseline       | Inventario completo, hashes conferidos, compatibilidade e pacote de aceite concreto |
-| 2     | Contexto completo, autenticacao isolada e recibos | Contratos efetivamente carregados e falhas de preflight comprovadas                 |
-| 3     | Executor isolado e perfis candidatos              | Escrita restrita, diff integral e preservacao do checkout original                  |
-| 4     | Avaliacao real e selecao de modelos               | Relatorio dentro de 32 execucoes e ativacao somente das categorias aprovadas        |
-| 5     | Integracao e aprendizados                         | Fluxo completo e bloqueios conhecidos comprovados no CI                             |
-| 6     | README e indices                                  | Instrucoes reproduziveis e estado documentado conforme a entrega                    |
+O [AGENTS.md](../../AGENTS.md) é a entrada principal e prevalece sobre os
+procedimentos anteriores de organização e sequência de agentes. Esta spec
+documenta as decisões e a evolução prevista. Os contratos técnicos ativos,
+critérios curriculares e editoriais, limites de permissões e requisitos de
+publicação continuam aplicáveis. Durante a transição, os scripts e perfis
+existentes permanecem disponíveis conforme seus contratos.
 
-Cada entrega tem issue e PR proprio para develop. Os testes do componente
-entram no mesmo PR que o introduz. Nenhum parecer de agente autoriza merge,
-aceite curricular, baseline documental ou publicacao por si so.
+## Processo proporcional
 
-## Contratos do fluxo
+1. Consultas e explicações simples são respondidas diretamente.
+2. Mudanças substantivas começam em Plan mode, com objetivo, escopo, riscos,
+   aceite, testes e rollback proporcionais. O mantenedor aprova o plano.
+3. Na sessão principal, revalide a base e os critérios, implemente o menor
+   passo verificável e utilize revisão especializada quando a complexidade,
+   o risco ou a natureza da entrega justificar. Testes automatizados verificam
+   os requisitos objetivos.
+4. Para conteúdo, obtenha currículo, objetivo e fonte autorizados. Preserve
+   autoria, revisão pedagógica e revisão linguística independentes. As duas
+   revisões devem avaliar a mesma versão da questão e registrar seus próprios
+   pareceres. Scripts verificam estrutura, cobertura, duplicidades, integração
+   e evidências. Corrija apenas o necessário e revalide os itens alterados.
+5. Registre o resultado, PR, testes, pendências e próxima ação. O PR para
+   develop passa pelos checks obrigatórios. O release para main exige
+   autorização explícita do candidato, verificação da publicação e reconciliação.
 
-O pacote de trabalho versionado informa objetivo, commit base, dependencias,
-documentos fixados, requisitos, exemplos validos e invalidos, arquivos
-permitidos, criterios de aceite, comandos e evidencias. Toda ficha identifica
-o verificador independente, as condicoes de interrupcao e o rollback.
+## Destino das nove funções
 
-O bundle de contexto inclui o conteudo dos contratos autorizados e hashes
-conferidos. Referenciar um caminho sem carregar o documento nao satisfaz o
-contrato. Dependencias normativas sao explicitas; links de navegacao nao
-provocam carga indiscriminada da documentacao. Uma mudanca normativa exige
-analise de impacto e nova vinculacao das revisoes afetadas.
+| Função atual        | Destino                                    |
+| ------------------- | ------------------------------------------ |
+| Spec                | Modelo de spec e skill de elaboração       |
+| Architect           | Skill de arquitetura, sob demanda          |
+| Implementer         | Codex na sessão principal                  |
+| Content Curator     | Skill de produção de questões              |
+| Pedagogical Quality | Skill de revisão e critérios em spec       |
+| Product Discovery   | Skill de pesquisa, sob demanda             |
+| Release Board       | Automação                                  |
+| Reviewer            | Skill de revisão de código                 |
+| Verifier            | Testes automatizados e diagnóstico pontual |
 
-O recibo identifica ator, execucao, modelo, esforco, configuracao, contexto,
-artefato, resultado e limitacoes. Registra tokens e uso da assinatura somente
-quando informados pela ferramenta, duracao, tentativas e correcoes. Informacao
-ausente e declarada; preco de API nao e apresentado como cobranca da assinatura.
-Os novos recibos sao evidencias dos registros existentes, sem reescrever ledgers.
+As skills serão construídas na etapa 2. A automação de board e demais mudanças
+de infraestrutura serão tratadas na etapa 3. A aplicação da skill editorial
+deve manter instâncias distintas para autoria e para cada passagem de revisão.
 
-## Permissoes e modelos
+## Procedimentos históricos
 
-Spec e Implementer serao executaveis somente pelo runner protegido. A ampliacao
-do modelo de capacidades exige revisao propria; os outros agentes permanecem
-somente leitura. Autoria, revisao e verificacao usam execucoes independentes.
+Os documentos abaixo registram o processo anterior e servem exclusivamente
+como referência histórica para a condução das tarefas:
 
-O perfil dedicado usa login oficial ChatGPT e chaveiro do sistema, fora do
-repositorio. A ausencia de login, chaveiro, modelo ou isolamento bloqueia a
-execucao. Nao herdar configuracoes pessoais, connectors, plugins, hooks ou
-variaveis com credenciais. Ferramentas externas ficam desabilitadas nos runners
-protegidos; revisores editoriais recebem o contexto autorizado sem shell.
+- `docs/agents/agent-operating-model.md`, `agent-operating-manual.md`,
+  `agent-execution-order.md` e `agent-preflight-application.md` descrevem
+  o modelo, a sequência fixa e o preflight por agente substituídos.
+- `docs/agents/model-evaluation-runbook.md`, `verifier-comparison-runbook.md`,
+  `verifier-bounded-loop.md`, `benchmark-v2-review.md`,
+  `2026-benchmark-v2-failure-review.md` e `production-safe-adoption-plan.md`
+  registram a experimentação, avaliação e adoção anterior.
+- `docs/harness/subject-update-procedure.md` registra a rotina de T3 de
+  2026, incluindo a delegação de publicação daquele ciclo.
 
-Executores recebem copia do commit aprovado, sem .git, credenciais ou arquivos
-nao versionados. Leitura e escrita se limitam a copia e recursos minimos;
-comandos ficam sem rede. O diff integral inclui novos arquivos, exclusoes e
-symlinks. Mudanca fora do escopo bloqueia a entrega. Antes de aplicar o diff,
-conferir hashes atuais; qualquer conflito preserva o checkout e volta ao plano.
+Os documentos específicos dos papéis fornecem material para converter as
+skills. Os esquemas e contratos de componentes ainda em uso continuam
+válidos enquanto esses componentes existirem. A infraestrutura experimental
+será avaliada na etapa 3, com preservação das evidências existentes.
 
-| Papel                                                       | Candidato                                 |
-| ----------------------------------------------------------- | ----------------------------------------- |
-| Spec e planejamento                                         | gpt-6.1-sol high                          |
-| Implementer e propostas curriculares delimitadas            | gpt-6-luna medium                         |
-| Verificacao analitica, revisao de PR, pedagogia e linguagem | gpt-6.1-sol high                          |
-| Execucao de testes e coleta de evidencias                   | Scripts                                   |
-| Arquitetura                                                 | Sob demanda; Astra fora do fluxo padrao   |
-| Product Discovery                                           | Modelo atual nesta rodada                 |
-| Release e board                                             | Sessao principal, com autorizacao vigente |
+## Entregas e aceite
 
-O planejamento forte define objetivos curriculares e resolve duvidas da fonte.
-O curador economico prepara propostas dentro desse mapa, sujeitas a revisoes
-pedagogica e linguistica separadas e aceite humano aplicavel.
+| Etapa | Entrega                        | Critério verificável                                                                                                                            |
+| ----- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | Consolidar a revisão           | As nove funções têm destino, referência principal e precedência definidas, qualidade e release preservados e verificação documental por escopo. |
+| 2     | Converter os agentes           | Skills efetivamente utilizadas no fluxo, com critérios editoriais independentes.                                                                |
+| 3     | Simplificar automações         | Rotina sem dependência da infraestrutura experimental, com checks e rastreabilidade preservados.                                                |
+| 4     | Facilitar o ingresso de fontes | Fotos e PDFs recebidos sem preparação manual de arquivos e hashes.                                                                              |
+| 5     | Homologar o processo           | Quiz fictício completo, revisado e pronto para publicação, com evidências dos gates.                                                            |
 
-## Avaliacao limitada
+Cada etapa é entregue em passos pequenos, com checkpoint de retomada.
+A primeira entrega parte de develop `c016ffd`, que já integra o PR #470.
+O perfil documental do verificador confere o escopo, catálogo e formatação
+sem auditorias curriculares de 2026. A reversão ocorre por PR para develop.
+O ciclo 2026 permanece encerrado e o manifesto de 2027 em rascunho.
+Nenhuma mudança de produção é necessária nesta etapa.
 
-Usar casos ficticios ou copias de teste; nenhum conteudo escolar protegido sera
-enviado. Cada execucao e uma invocacao do runner, sem subdelegacao automatica,
-com limite de cinco minutos. Falhas contam. Limite total: 32 execucoes, sem
-rodada adicional automatica ou fallback para API.
+## Economia e acompanhamento
 
-- 16 editoriais: oito cenarios comparados entre gpt-5.6-sol high e
-  gpt-6.1-sol high, com casos validos e defeitos de idioma, apoio generico,
-  resposta revelada, ambiguidade, resposta incorreta e feedback contraditorio.
-- 12 de autoria: codigo, documentacao e proposta curricular, duas repeticoes
-  por tarefa com Luna medium e duas com Sol medium.
-- 2 de verificacao: verificador atual e Sol high avaliam um caso em que os
-  testes passam mas um requisito esta ausente.
-- 2 reservadas: uma correcao por tentativa escolhida, priorizando falhas de
-  Luna na ordem codigo, documentacao e curadoria.
+Use GPT-6.2 Sol, Medium, Standard para consolidar esta revisão em uma sessão.
+Reserve Astra para problemas complexos. Reaproveite as conclusões anteriores,
+restrinja o contexto aos arquivos pertinentes e rode verificações proporcionais
+à entrega, repetindo-as somente após mudanças ou falhas. Quando houver dados
+de homologação, acompanhe consumo por questão aprovada, retrabalho e tempo
+até o primeiro quiz utilizável. Registre medições indisponíveis como tal.
 
-Revisores devem detectar todos os defeitos criticos e aceitar os controles
-validos; saidas cobrem todos os IDs e respeitam o contrato. Autoria deve passar
-integralmente nos testes independentes. Habilitar Luna por categoria comprovada,
-considerando qualidade, retrabalho e uso observado. Resultado insuficiente
-mantem a categoria desabilitada; nao promove automaticamente o executor a Sol.
-O relatorio distingue medicao, estimativa e limitacoes da amostra.
-
-## Validacao, operacao e reversao
-
-Testar documento ausente, hash divergente, contexto incompleto, aprovacao
-desatualizada, modelo indisponivel e recibo ficticio. Testar escape de escrita,
-acesso ao checkout original, credenciais, rede, concorrencia e mistura de
-autoria com revisao. Manter as regressoes de Historia e Ingles e os caminhos
-reais dos geradores/publicadores. CI usa fixtures; chamadas reais sao manuais.
-
-Executar verify:local antes dos PRs e checks remotos obrigatorios. O aceite do
-baseline usa o pacote concreto, nao a aprovacao generica deste planejamento.
-O login oficial exige participacao do mantenedor; a automacao nao copia cache.
-O PR aberto #385 copia auth.json e nao atende a decisao atual: preservar seu
-historico e registrar a relacao antes de qualquer integracao, sem merge ou
-encerramento automatico desse PR.
-
-Atualizar Status e Workflow segundo as evidencias. O README explicara seis
-materias, acervos, instalacao, testes, agentes e publicacao, distinguindo develop
-da producao. Alinhar metadados do pacote a licenca MIT existente, sem modificar
-seus termos. Reverter cada entrega por PR quando necessario; configuracoes
-pessoais, ledgers e auditorias permanecem preservados.
+O checkpoint de operação está no AGENTS.md. Após a integração da primeira
+entrega, a próxima etapa é converter os agentes em skills, mantendo as
+garantias editoriais e de publicação.

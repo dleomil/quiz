@@ -65,14 +65,31 @@ const INFRA = new Set([
   'tests/ui/content-delivery.spec.cjs',
   ...TESTS.map((name) => `tests/agents/${name}.spec.cjs`),
 ]);
+const DOCUMENTATION_SUPPORT = new Set([
+  'config/document-catalog.json',
+  'scripts/verify-local.cjs',
+  'tests/agents/verify-selection.spec.cjs',
+]);
+function isDocument(file) {
+  return (
+    file === 'AGENTS.md' || file === 'README.md' || /^docs\/.+\.md$/.test(file)
+  );
+}
+function checkDocumentationScope(files, before, after) {
+  const changed = new Set(files.filter(isDocument));
+  const unchanged = (catalog) => ({
+    ...catalog,
+    documents: catalog.documents.filter((doc) => !changed.has(doc.path)),
+  });
+  if (JSON.stringify(unchanged(before)) !== JSON.stringify(unchanged(after)))
+    throw new Error('alteracao fora do escopo documental');
+}
 function profileFor(files) {
   if (
-    files.includes('AGENTS.md') &&
-    files.every((file) =>
-      ['AGENTS.md', 'config/document-catalog.json'].includes(file),
-    )
+    files.some(isDocument) &&
+    files.every((file) => isDocument(file) || DOCUMENTATION_SUPPORT.has(file))
   )
-    return 'instructions';
+    return 'documentation';
   if (files.length && files.every((file) => file === 'curriculum/active.json'))
     return 'curriculum';
   if (files.some((f) => f.startsWith('curriculum/releases/')))
@@ -183,24 +200,31 @@ function run(args = process.argv.slice(2)) {
     }
     if (profile === 'curriculum')
       command(process.execPath, ['tests/agents/curriculum-status.spec.cjs']);
-    if (profile === 'instructions') {
+    if (profile === 'documentation') {
       const catalogPath = 'config/document-catalog.json';
       const before = JSON.parse(git(['show', base + ':' + catalogPath]));
       const after = JSON.parse(
         fs.readFileSync(path.join(root, catalogPath), 'utf8'),
       );
-      const withoutInstructions = (catalog) => ({
-        ...catalog,
-        documents: catalog.documents.filter((doc) => doc.path !== 'AGENTS.md'),
-      });
+      checkDocumentationScope(files, before, after);
+      command('git', [
+        'diff',
+        '--check',
+        base,
+        ...(head === 'WORKTREE' ? [] : [head]),
+      ]);
+      command(process.execPath, [
+        'scripts/document-catalog.cjs',
+        'validate',
+        '--base-ref',
+        base,
+      ]);
       if (
-        !fs.existsSync(path.join(root, 'AGENTS.md')) ||
-        after.documents.filter((doc) => doc.path === 'AGENTS.md').length !==
-          1 ||
-        JSON.stringify(withoutInstructions(before)) !==
-          JSON.stringify(withoutInstructions(after))
+        files.some(
+          (file) => DOCUMENTATION_SUPPORT.has(file) && file !== catalogPath,
+        )
       )
-        throw new Error('alteracao fora do escopo das instrucoes');
+        command(process.execPath, ['tests/agents/verify-selection.spec.cjs']);
     }
     if (profile === 'subject') {
       const readHead = (name) =>
@@ -284,4 +308,4 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-module.exports = { profileFor, run };
+module.exports = { profileFor, checkDocumentationScope, run };

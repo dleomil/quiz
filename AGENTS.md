@@ -1,81 +1,67 @@
 # Instrucoes do projeto Quiz
 
-## Ciclo de 2027
+Este arquivo é a referência operacional principal do projeto. A
+[spec de evolução do fluxo](docs/specs/agent-workflow-evolution.md) registra as
+decisões, o roteiro e os procedimentos substituídos. Em divergências sobre a
+condução do trabalho, prevalece este arquivo. Contratos técnicos, critérios
+editoriais, permissões e gates de publicação aplicáveis continuam obrigatórios.
 
-2026 está encerrado. Preserve o acervo e o histórico. Não selecione pendências,
-releia questões, execute auditorias ou retome publicações desse ano. O procedimento
-de T3 e sua delegação de release pertencem exclusivamente ao ciclo encerrado.
+## Fluxo de trabalho
 
-Para 2027, use o manifesto aprovado do ciclo para identificar série, período,
-matéria, temas e fontes autorizadas. Sem manifesto ou sem suporte do fluxo ao
-ciclo, informe o requisito ausente antes de consumir inferência. Nunca inicie
-um comando de 2026 como alternativa.
+- Comece trabalhos substantivos em Plan mode e obtenha aprovação do plano.
+  Revalide a base e o aceite antes de implementar. Execute o plano aprovado na
+  sessão principal e retorne ao planejamento se houver mudança material.
+- Dimensione o planejamento, a revisão e os testes pelo risco. Consultas
+  factuais são diretas; mudanças pequenas usam verificações direcionadas;
+  arquitetura, pesquisa ou revisão especializada entram sob demanda.
+- Agrupe leituras, consulte apenas documentos pertinentes e reaproveite
+  evidências válidas. Use uma sessão de trabalho e etapas pequenas. Reserve
+  Astra para problemas complexos. Registre objetivo, base, PR, evidências e
+  próxima ação no checkpoint de retomada.
+- Preserve workspace e trabalho de terceiros. Use o auxiliar
+  `codex-safe-git`, branches temporárias e commits curtos em português ASCII.
+  Operações destrutivas exigem autorização específica. Execute
+  `npm run verify:local` antes do PR e acompanhe os checks obrigatórios.
+  Atualize o board conforme as evidências, se houver item correspondente.
 
-O manifesto ativo fica em `curriculum/active.json`. Use `npm run quiz:status`
-para consultar a próxima matéria e `npm run quiz:prepare` para obter o contexto
-e a estimativa de chamadas. Ambos funcionam localmente, sem inferência.
-Enquanto o manifesto estiver em rascunho, aguarde o material escolar.
+## Conteúdo escolar
 
-Para atualizar a próxima matéria, use `npm run quiz:update` num checkout limpo
-da develop com a CLI Codex e o GitHub autenticados. O comando mantém os
-resultados editoriais no diretório Git comum. Repita-o após interrupção no
-mesmo clone. Tentativas sem confirmação de conclusão bloqueiam nova cobrança
-automática. Aprove o commit indicado no PR final para main. O comando acompanha o aceite,
-faz o merge, confere o arquivo publicado e reconcilia develop. Cada tema do manifesto deve incluir `source` com `path` absoluto para um
-trecho UTF-8 local fora do repositório, `version` e `sha256` dos bytes aprovados.
-O preparo inclui só versão e hash; o texto segue apenas na chamada editorial.
-Os recibos reaproveitados dependem também desse hash e da versão do protocolo.
+O ciclo 2026 está encerrado. Preserve seu acervo e histórico.
 
-## Economia com qualidade
+Para 2027, use o manifesto aprovado em `curriculum/active.json`. Enquanto
+estiver em rascunho, aguarde material escolar. Consulte `npm run quiz:status`
+e `npm run quiz:prepare` localmente. Sem manifesto, fontes aprovadas ou suporte
+ao ciclo, interrompa antes de chamar modelos.
 
-- Antes de retomar, confira o checkpoint deste arquivo, o commit local e o PR.
-  Consulte o histórico só quando esses registros não resolverem a dúvida.
-- Agrupe leituras independentes, limite as saídas aos trechos necessários e
-  mantenha cada etapa pequena. Rode os testes pertinentes após concluir a etapa;
-  repita somente após mudança, falha ou dúvida concreta.
-- Não crie subagentes sem solicitação explícita. Preserve as duas revisões
-  editoriais independentes autorizadas para cada questão.
-- Ao notar aceleração do consumo, conclua o checkpoint antes de iniciar outra
-  etapa. O limite do app não é um orçamento de horas garantidas.
-- Ao encerrar, registre objetivo, último commit, PR, verificações e próxima ação.
+A atualização homologada usa `npm run quiz:update` em checkout limpo da
+develop com CLI Codex e GitHub autenticados. Cada tema ainda exige fonte
+UTF-8 local fora do repositório com caminho absoluto, versão e SHA-256.
+Retome no mesmo clone para reaproveitar resultados válidos. Tentativas sem
+conclusão confirmada bloqueiam nova chamada automática.
 
-## Trabalho recorrente
-
-- Execute as etapas de um plano aprovado sem pedir novo aceite para criar a
-  branch, preparar commits, abrir PR, acompanhar checks ou retomar etapa técnica.
-  Volte ao planejamento se mudar escopo, risco, arquitetura ou autorização.
-- Use uma branch e um pacote por matéria. Atualize o board a partir da entrega.
-  Alterações técnicas compartilhadas seguem em PR próprio.
-- Use os modelos configurados nos adaptadores editoriais. Envie ao curador e
-  aos revisores apenas o objetivo, os critérios pertinentes e o lote. Preserve
-  a fonte escolar local. Scripts cuidam de cobertura, estrutura e montagem.
-- Cada questão precisa de revisão pedagógica e linguística por instâncias
-  independentes entre si e da autoria. Exija resposta única defensável,
-  explicações corretas e linguagem adequada à série.
-- Reaproveite pareceres apenas quando questão, objetivo, fonte e critérios
-  aplicáveis permanecerem iguais. Registre consumo desconhecido como tal.
-- Na rotina editorial homologada, use delegação direta. O Runner isolado,
-  benchmarks e aprovações de baseline documental ficam fora dessa rotina.
+- Vincule cada questão à série, objetivo e fonte autorizada. Preserve a
+  independência entre autoria, revisão pedagógica e revisão linguística, em
+  instâncias distintas. Exija resposta única defensável, explicações corretas
+  e linguagem adequada à série, conforme os critérios editoriais vigentes.
+- Scripts verificam cobertura, estrutura, duplicidades e integração. Reuse
+  pareceres apenas se questão, objetivo, fonte e critérios permanecerem iguais.
+- Mantenha fontes escolares locais, use modelos editoriais já configurados
+  e envie apenas o contexto necessário. Registre consumo desconhecido como tal.
 
 ## Integração e publicação
 
-- Preserve alterações locais de terceiros. Use codex-safe-git nas operações
-  rotineiras e faça push somente para branches temporárias.
-- Operações destrutivas exigem autorização específica. Use commits curtos em
-  português ASCII. Não faça push direto para develop ou main.
-- Execute npm run verify:local antes do PR. Isole verificações curriculares
-  por matéria. Confirme que o candidato publicado corresponde ao pacote revisto.
-- Abra o PR autonomamente. Para publicar, apresente o pacote e obtenha a
-  autorização final de release. Preserve os checks obrigatórios, a conferência
-  em produção, o rollback e a reconciliação de main com develop.
+Abra PR para develop com a verificação proporcional à mudança. Use uma branch
+e um pacote por matéria; mudanças compartilhadas seguem em PR próprio.
+Mudanças para main exigem PR, checks obrigatórios e autorização explícita
+de release vinculada ao candidato final. Preserve conferência em produção,
+rollback e reconciliação de main com develop. Passagem em testes, automação
+ou parecer editorial não substitui aprovação humana.
 
-## Checkpoint de 2027
+## Checkpoint
 
-- Objetivo aprovado: atualização retomável por matéria, com qualidade editorial
-  e um aceite final para publicação. Ciclo 2026 encerrado.
-- PR: https://github.com/dleomil/quiz/pull/470, destino develop.
-- Base conferida: 48ed419. Entrega de ontem: 040f908, ainda local.
-- Retomada: revisar o último commit desta branch e o estado do PR antes de
-  qualquer inferência. O manifesto real permanece em rascunho.
-- Publicação real e inferência editorial dependem do currículo e das fontes
-  aprovadas. Testes desta reformulação usam somente dados sintéticos.
+- Ciclo 2027: PR [#470](https://github.com/dleomil/quiz/pull/470) integrado em
+  develop no commit `c016ffd` em 14/12/2026 (horário de Brasília). Manifesto em
+  rascunho, aguardando currículo e fontes aprovadas.
+- Simplificação do processo: etapa 1, consolidar a revisão e validar a entrega
+  documental a partir de `c016ffd`. Consulte o PR desta entrega e seus checks
+  antes de iniciar a etapa 2, conversão dos agentes em skills.
