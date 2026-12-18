@@ -6,11 +6,11 @@
       "path": "AGENTS.md",
       "kind": "instructions",
       "owner": "architecture",
-      "revision": 3,
-      "version": "1.1.0",
+      "revision": 4,
+      "version": "1.1.1",
       "normative": true,
       "status": "draft",
-      "sha256": "31b94e0e568848f46298891c8f8d795fc4217b561908a73a6f4d8e41b3a5577a"
+      "sha256": "dc2f33fab35a494b79bae266b13667600a2a8c73aafa3a1a073b82e91dff4ed5"
     },
     {
       "id": "readme",
@@ -28,11 +28,11 @@
       "path": "docs/README.md",
       "kind": "readme",
       "owner": "architecture",
-      "revision": 4,
+      "revision": 5,
       "version": null,
       "normative": false,
       "status": "informative",
-      "sha256": "3aca49657e283d5407dce58331d206d05aff0dcca93b846e19d67c4dc23849c0"
+      "sha256": "c862c536c1470e9784197986bc8ba2d2e7a03c85b99932647800adc2918751b1"
     },
     {
       "id": "docs--agents--2026-benchmark-v2-failure-review",
@@ -666,11 +666,11 @@
       "path": "docs/specs/agent-workflow-evolution.md",
       "kind": "specification",
       "owner": "architecture",
-      "revision": 1,
-      "version": "1.0.0",
+      "revision": 2,
+      "version": "1.0.1",
       "normative": true,
-      "status": "baseline-pending",
-      "sha256": "40c13cd51899fa835c217e1c5b6f269fb05facc70111ff24c9f3dc9f674bb648"
+      "status": "draft",
+      "sha256": "4423c48d8c9c005164324d0450edf541a1bd31a6b282e9309bc56a790e30f9f8"
     },
     {
       "id": "docs--specs--brace-expansion-security-patch",

@@ -1,5 +1,8 @@
 const assert = require('node:assert/strict');
-const { profileFor } = require('../../scripts/verify-local.cjs');
+const {
+  profileFor,
+  checkDocumentationScope,
+} = require('../../scripts/verify-local.cjs');
 assert.equal(
   profileFor(['scripts/agent-auth.cjs', 'tests/agents/auth-status.spec.cjs']),
   'infrastructure',
@@ -24,9 +27,47 @@ assert.equal(
 );
 assert.equal(
   profileFor(['AGENTS.md', 'config/document-catalog.json']),
-  'instructions',
+  'documentation',
 );
 assert.equal(profileFor(['AGENTS.md', 'js/app.js']), 'legacy');
 assert.equal(profileFor(['js/app.js']), 'legacy');
 assert.equal(profileFor(['scripts/nao-cadastrado.cjs']), 'legacy');
+const docs = [
+  'AGENTS.md',
+  'docs/specs/agent-workflow-evolution.md',
+  'config/document-catalog.json',
+];
+assert.equal(profileFor(docs), 'documentation');
+assert.equal(
+  profileFor([
+    ...docs,
+    'scripts/verify-local.cjs',
+    'tests/agents/verify-selection.spec.cjs',
+  ]),
+  'documentation',
+);
+assert.equal(profileFor([...docs, 'js/data/content-catalog.js']), 'legacy');
+assert.equal(profileFor([...docs, 'config/editorial-criteria.json']), 'legacy');
+assert.equal(profileFor(['README.md']), 'documentation');
+assert.equal(profileFor(['config/document-catalog.json']), 'infrastructure');
+const before = {
+  documents: [
+    { path: 'AGENTS.md', sha256: 'anterior' },
+    { path: 'docs/specs/agent-workflow-evolution.md', sha256: 'anterior' },
+    { path: 'docs/README.md', sha256: 'preservado' },
+  ],
+};
+const after = {
+  documents: before.documents.map((doc) =>
+    docs.includes(doc.path) ? { ...doc, sha256: 'novo' } : doc,
+  ),
+};
+assert.doesNotThrow(() => checkDocumentationScope(docs, before, after));
+assert.throws(
+  () =>
+    checkDocumentationScope(docs, before, {
+      documents: after.documents.slice(0, 2),
+    }),
+  /fora do escopo/,
+);
 console.log('verify-selection: ok');
