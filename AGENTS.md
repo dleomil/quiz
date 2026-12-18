@@ -76,7 +76,10 @@ ou parecer editorial não substitui aprovação humana.
 - Simplificação: etapa 2 integrada pelo PR
   [#472](https://github.com/dleomil/quiz/pull/472), base `f32d5d2`.
   Entrega 3A desacopla a rotina curricular da autenticação experimental e
-  seleciona testes por escopo. Entrega 3B tratará a automação do board.
+  seleciona testes por escopo no PR
+  [#473](https://github.com/dleomil/quiz/pull/473) para develop.
+  Próxima ação: acompanhar os checks e a revisão humana do candidato.
+  Entrega 3B tratará a automação do board.
   Evidências 3A: status, preparo e entrega simulada com infraestrutura
   experimental bloqueada; seleção de perfis; regressão de eventos e runners;
   `npm run verify:local` no candidato. Sem merge, release ou deploy automático.
