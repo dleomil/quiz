@@ -141,5 +141,15 @@ retomada. A validação do candidato inclui `npm run verify:local`, com regress�
 de eventos e runners por alteração compartilhada. A reversão será por PR de
 revert; esta entrega não altera produção. O checkpoint fica no AGENTS.md.
 
-A entrega 3B fará a automação do board em PR separado. Sua implementação e
-homologação continuam pendentes.
+A entrega 3B fornece `node scripts/board-update.cjs --issue <numero>
+--workflow "In Review"`, com simulação por padrão e escrita explícita por
+`--apply`, usando a autenticação existente do GitHub CLI. O comando resolve
+IDs e páginas dinamicamente, exige item existente, revalida a proposta antes
+da escrita e confere os dois campos após aplicar. Falha parcial registra o
+estado observado e permite retomada sem reversão automática.
+
+O perfil `board-tooling` limita-se ao comando, testes e documentos específicos.
+Mudanças no seletor, package.json ou componentes compartilhados mantêm as
+regressões de infraestrutura; arquivos desconhecidos mantêm a suíte ampla.
+Estados terminais são homologados com fixtures. A tarefa específica é #474;
+a revisão humana do PR permanece necessária. Sem impacto em produção.

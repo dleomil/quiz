@@ -72,11 +72,11 @@
       "path": "AGENTS.md",
       "kind": "instructions",
       "owner": "architecture",
-      "revision": 7,
-      "version": "1.1.4",
+      "revision": 8,
+      "version": "1.1.5",
       "normative": true,
       "status": "draft",
-      "sha256": "a797d4baa64e07bfafb63a51a6d30fe85c1b83292dbd43807fb41eb745fe0efd"
+      "sha256": "c964b78c74e829067d311d4722e9baf5e618878eb3ba99b1a7f262002ac844ba"
     },
     {
       "id": "readme",
@@ -413,11 +413,11 @@
       "path": "docs/github/github-project-guide.md",
       "kind": "guide",
       "owner": "architecture",
-      "revision": 1,
+      "revision": 2,
       "version": null,
       "normative": false,
       "status": "unclassified",
-      "sha256": "0b627b744fffa0b8c63a594f690485e3d0175cca8fe8dd8c3825e896b55403cb"
+      "sha256": "fa6ea99bdcda8b8748f01b73dab26b1a6866a82834d597b52cabb444490a73c7"
     },
     {
       "id": "docs--github--github-project-operating-model",
@@ -732,11 +732,11 @@
       "path": "docs/specs/agent-workflow-evolution.md",
       "kind": "specification",
       "owner": "architecture",
-      "revision": 4,
-      "version": "1.0.3",
+      "revision": 5,
+      "version": "1.0.4",
       "normative": true,
       "status": "draft",
-      "sha256": "51568f067ad863b8102362d0940b3486f8e27bf3dfac08b6ef2c2d7f37a6c224"
+      "sha256": "3864299de9a0c6f2025ebfe0decea0f028f708eb746138e6e75b0f2353e0df0d"
     },
     {
       "id": "docs--specs--brace-expansion-security-patch",

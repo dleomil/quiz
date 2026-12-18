@@ -83,3 +83,10 @@ ou parecer editorial não substitui aprovação humana.
   Evidências 3A: status, preparo e entrega simulada com infraestrutura
   experimental bloqueada; seleção de perfis; regressão de eventos e runners;
   `npm run verify:local` no candidato. Sem merge, release ou deploy automático.
+
+- Entrega 3B: base develop `4d5c5b1`, tarefa
+  [#474](https://github.com/dleomil/quiz/issues/474), branch
+  `feature/board-local-3b`, clone `/private/tmp/quiz-board-local-3b`.
+  Comando local de board com simulação, elegibilidade e retomada implementado.
+  Próxima ação: concluir verificações, abrir PR e homologar In Review no card.
+  Estados terminais somente em fixtures; sem merge, release ou deploy.
