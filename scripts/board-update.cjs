@@ -41,7 +41,8 @@ function parse(args) {
 function github(query, variables) {
   const args = ['api', 'graphql', '-f', `query=${query}`];
   for (const [key, value] of Object.entries(variables))
-    if (value !== null) args.push('-F', `${key}=${value}`);
+    if (value !== null)
+      args.push(typeof value === 'string' ? '-f' : '-F', `${key}=${value}`);
   let response;
   try {
     response = JSON.parse(
@@ -140,7 +141,7 @@ function snapshot(options, api) {
   }
   const issue = api(
     'query($number:Int!) { repository(owner:"dleomil",name:"quiz") { issue(number:$number) { id number url state stateReason } } }',
-    { number: options.issue },
+    { number: Number(options.issue) },
   ).repository?.issue;
   check(
     issue?.id &&
@@ -194,7 +195,7 @@ function snapshot(options, api) {
     );
     pr = api(
       'query($number:Int!) { repository(owner:"dleomil",name:"quiz") { pullRequest(number:$number) { id state mergedAt baseRefName repository { nameWithOwner } } } }',
-      { number: options.pr },
+      { number: Number(options.pr) },
     ).repository?.pullRequest;
     check(
       pr?.id &&
@@ -297,4 +298,4 @@ if (require.main === module) {
   process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
   process.exitCode = result.errors.length ? 1 : 0;
 }
-module.exports = { MAPPING, parse, pages, execute };
+module.exports = { MAPPING, parse, pages, execute, github };

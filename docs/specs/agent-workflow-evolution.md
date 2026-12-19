@@ -118,10 +118,11 @@ restrinja o contexto aos arquivos pertinentes e rode verificações proporcionai
 de homologação, acompanhe consumo por questão aprovada, retrabalho e tempo
 até o primeiro quiz utilizável. Registre medições indisponíveis como tal.
 
-O checkpoint de operação está no AGENTS.md. A primeira entrega foi integrada
-pelo PR #471 em `904e1e8`, base da etapa 2. Após a integração da conversão dos
-agentes em skills, a próxima etapa é simplificar as automações mantendo as
-garantias editoriais e de publicação.
+O checkpoint de operação está no AGENTS.md. As entregas 1, 2 e 3A/3B foram
+integradas pelos PRs #471, #472, #473 e #475 e publicadas pelo PR #480.
+As etapas 4 e 5 continuam pendentes. A retomada está na issue #484, com
+correções pequenas, fontes sintéticas e CLI simulada; não autoriza chamadas
+editoriais reais enquanto o manifesto de 2027 estiver em rascunho.
 
 ## Divisão da etapa 3
 
@@ -153,3 +154,13 @@ Mudanças no seletor, package.json ou componentes compartilhados mantêm as
 regressões de infraestrutura; arquivos desconhecidos mantêm a suíte ampla.
 Estados terminais são homologados com fixtures. A tarefa específica é #474;
 a revisão humana do PR permanece necessária. Sem impacto em produção.
+
+Na retomada, o perfil `unchanged` evita a bateria de infraestrutura quando a
+comparação não contém arquivos alterados. A conferência do workspace e do
+diff permanece; arquivos não rastreados entram na seleção de WORKTREE e
+arquivos desconhecidos mantêm o perfil amplo. Os gates de branch,
+ancestralidade, mensagem e segurança da CI continuam obrigatórios. O cliente
+do board preserva IDs de opção como texto, inclusive quando contêm apenas
+dígitos; números de issue e PR continuam inteiros. A medição inicial limita-se
+ao tempo do comando e às verificações evitadas; economia financeira real
+permanece desconhecida.

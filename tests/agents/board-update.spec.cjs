@@ -240,6 +240,9 @@ if (require.main === module) {
         JSON.stringify(path.join(__dirname, 'board-update.spec.cjs')) +
         ');' +
         'const a=process.argv.slice(2),q=a.find(v=>v.startsWith("query=")).slice(6);' +
+        'const vars={}; for(let i=2;i<a.length;i+=2){const entry=a[i+1],split=entry.indexOf("="),key=entry.slice(0,split),raw=entry.slice(split+1);let value=raw;if(a[i]==="-F"){try{value=JSON.parse(raw);}catch{}}vars[key]=value;}' +
+        'if(q==="fixture-types"){require("node:assert/strict").deepEqual(vars,{query:q,number:484,option:"70409832",id:"12345",cursor:"null"});process.stdout.write(JSON.stringify({data:{typed:true}}));process.exit(0);}' +
+        'if(q.includes("issue(number")) require("node:assert/strict").equal(typeof vars.number,"number");' +
         'if(q.startsWith("mutation")) process.exit(99);' +
         'process.stdout.write(JSON.stringify({data:fixture().api(q,{})}));',
     );
@@ -251,6 +254,18 @@ if (require.main === module) {
     );
     assert.equal(dry.status, 0, dry.stdout + dry.stderr);
     assert.equal(JSON.parse(dry.stdout).result, 'dry-run');
+    const typed = spawnSync(
+      process.execPath,
+      [
+        '-e',
+        `const {github}=require('./scripts/board-update.cjs');
+        require('node:assert/strict').deepEqual(github('fixture-types', {
+          number: 484, option: '70409832', id: '12345', cursor: 'null',
+        }), {typed: true});`,
+      ],
+      { encoding: 'utf8', env: { ...process.env, PATH: temporary } },
+    );
+    assert.equal(typed.status, 0, typed.stdout + typed.stderr);
   } finally {
     fs.rmSync(temporary, { recursive: true, force: true });
   }
