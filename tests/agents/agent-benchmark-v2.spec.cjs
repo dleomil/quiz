@@ -33,7 +33,7 @@ try {
     mode = 'startup-warnings',
     env = process.env,
   ) => {
-    const fake = fakeCli(directory, root, mode);
+    const fake = fakeCli(directory, root, mode, home);
     return spawnSync(
       process.execPath,
       [

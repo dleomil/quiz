@@ -21,7 +21,7 @@ percent = total === 0 ? 0 : Math.round(correct * 100 / total)
 Falhas
 Entrada vazia produz zeros. Entrada inválida causa TypeError.
 `;
-function fakeCli(directory, root, mode = 'ok') {
+function fakeCli(directory, root, mode = 'ok', authHome) {
   const target = path.join(directory, `codex-evaluation-${mode}.cjs`);
   const hostPath = path.join(directory, 'codex-code-mode-host');
   if (mode === 'no-host' && fs.existsSync(hostPath)) fs.unlinkSync(hostPath);
@@ -63,7 +63,7 @@ fs.appendFileSync(${JSON.stringify(record)},JSON.stringify({model:args[args.inde
 console.log(JSON.stringify({type:'thread.started',thread_id:'fixture-thread'}));
 if(mode==='startup-warnings'){
  const {startupMessages}=require(${JSON.stringify(path.join(root, 'scripts/agent-cli-events.cjs'))});
- for(const [index,message] of startupMessages(process.env.CODEX_HOME).entries())console.log(JSON.stringify({type:'item.completed',item:{id:'warn_'+index,type:'error',message}}));
+ for(const [index,message] of startupMessages(${JSON.stringify(authHome)}).entries())console.log(JSON.stringify({type:'item.completed',item:{id:'warn_'+index,type:'error',message}}));
 }
 console.log(JSON.stringify({type:'turn.started'}));
 console.log(JSON.stringify({type:'item.updated',item:{id:'plan_0',type:'todo_list',items:[{text:'Conferir fonte.',completed:true}]}}));
