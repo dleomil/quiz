@@ -135,6 +135,17 @@ for (const pass of ['pedagogical', 'linguistic']) {
   const scenario = block.documents[entries[0].evidencePath];
   delete scenario.input.proposal;
   scenario.input.proposals = questions.map(reviewProjection);
+  scenario.output.results = questions.map((question) => ({
+    questionId: question.id,
+    decision: 'approved',
+    findings: [],
+    doubts: [],
+    checks: Object.fromEntries(
+      ['question', 'options', 'answer', 'explanation', 'wrongExplanations'].map(
+        (field) => [field, 'Verified in the synthetic fixture.'],
+      ),
+    ),
+  }));
   scenario.execution.questionSha256s = Object.fromEntries(
     questions.map((q) => [q.id, digest(reviewProjection(q))]),
   );
