@@ -151,3 +151,29 @@ Para uma melhoria de seguranca:
 - `docs/roadmap/` explica a ordem
 - `docs/backlog/` explica o que deve entrar no board
 - este guia explica como publicar e operar tarefas no board
+
+## Comando local de atualização (entrega 3B)
+
+Com `gh` autenticado e acesso ao Project Quiz Product Roadmap #1:
+
+```sh
+node scripts/board-update.cjs --issue 474 --workflow "In Review"
+node scripts/board-update.cjs --issue 474 --workflow "In Review" --apply
+```
+
+Sem `--apply`, apenas consulta e apresenta JSON. O item de `dleomil/quiz`
+deve existir no Project. O comando altera somente campos divergentes e não
+fecha issues. Backlog e Ready mapeiam para Todo; In Progress, In Review e
+Blocked para In Progress; Done e Cancelado para Done.
+
+Done exige `--pr <numero>`, PR integrado em develop no mesmo repositório,
+vínculo por closingIssuesReferences e issue fechada como COMPLETED. Cancelado
+exige issue fechada como NOT_PLANNED. Não há criação implícita de itens.
+
+O JSON registra issue, item, valores anteriores, destino, estado observado,
+resultado e erros. Falhas retornam código não zero. Se houver mudança
+concorrente, o comando interrompe antes de escrever. Falha parcial consulta
+o estado efetivo; se a consulta falhar, observed será null com erro explícito.
+Uma nova execução calcula apenas o restante. Para desfazer uma movimentação,
+confira o estado atual e restaure manualmente os valores anteriores registrados.
+Não há rollback automático nem autorização de merge ou release.

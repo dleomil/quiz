@@ -135,3 +135,15 @@ assert.equal(
   ]),
   'infrastructure',
 );
+
+assert.equal(profileFor(['scripts/board-update.cjs']), 'board-tooling');
+for (const extra of [
+  'package.json',
+  'scripts/verify-local.cjs',
+  'scripts/agent-cli-events.cjs',
+])
+  assert.equal(
+    profileFor(['scripts/board-update.cjs', extra]),
+    'infrastructure',
+  );
+assert.equal(profileFor(['scripts/board-update.cjs', 'unknown.txt']), 'legacy');

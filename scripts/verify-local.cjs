@@ -111,7 +111,24 @@ function checkDocumentationScope(files, before, after) {
   if (JSON.stringify(unchanged(before)) !== JSON.stringify(unchanged(after)))
     throw new Error('alteracao fora do escopo documental');
 }
+const BOARD_FILES = new Set([
+  'scripts/board-update.cjs',
+  'tests/agents/board-update.spec.cjs',
+  'docs/github/github-project-guide.md',
+  'docs/specs/agent-workflow-evolution.md',
+  'AGENTS.md',
+  'config/document-catalog.json',
+]);
 function profileFor(files) {
+  if (
+    files.some(
+      (f) =>
+        f === 'scripts/board-update.cjs' ||
+        f === 'tests/agents/board-update.spec.cjs',
+    ) &&
+    files.every((f) => BOARD_FILES.has(f))
+  )
+    return 'board-tooling';
   if (
     files.some(isDocument) &&
     files.every((file) => isDocument(file) || DOCUMENTATION_SUPPORT.has(file))
@@ -131,6 +148,7 @@ function profileFor(files) {
     files.every(
       (file) =>
         INFRA.has(file) ||
+        BOARD_FILES.has(file) ||
         CURRICULUM_TOOLS.has(file) ||
         isSkill(file) ||
         (files.some(isSkill) &&
@@ -267,6 +285,30 @@ function run(args = process.argv.slice(2)) {
         )
       )
         command(process.execPath, ['tests/agents/verify-selection.spec.cjs']);
+    }
+    if (
+      profile === 'board-tooling' ||
+      (profile === 'infrastructure' && files.some((f) => BOARD_FILES.has(f)))
+    ) {
+      command(process.execPath, ['tests/agents/board-update.spec.cjs']);
+      command(process.execPath, ['tests/agents/verify-selection.spec.cjs']);
+      checkDocumentationScope(
+        files,
+        JSON.parse(git(['show', base + ':config/document-catalog.json'])),
+        JSON.parse(
+          fs.readFileSync(
+            path.join(root, 'config/document-catalog.json'),
+            'utf8',
+          ),
+        ),
+      );
+      command(process.execPath, [
+        'scripts/document-catalog.cjs',
+        'validate',
+        '--base-ref',
+        base,
+      ]);
+      command(process.execPath, ['tests/governance/document-catalog.spec.cjs']);
     }
     if (profile === 'curriculum-tooling') {
       for (const name of CURRICULUM_TESTS)
