@@ -1,0 +1,605 @@
+{
+  "schemaVersion": "editorial-pilot-package-v1",
+  "questions": [
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-001",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "jeito, gelo, jipe",
+        "geito, gelo, jipe",
+        "jeito, jelo, jipe",
+        "jeito, gelo, gipe"
+      ],
+      "correctIndex": 0,
+      "explanation": "A lista correta reúne jeito, gelo, jipe. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "1": "Na opção, “geito” troca a letra J por G em “jeito”. A grafia correta é “jeito”.",
+        "2": "Na opção, “jelo” troca a letra G por J em “gelo”. A grafia correta é “gelo”.",
+        "3": "Na opção, “gipe” troca a letra J por G em “jipe”. A grafia correta é “jipe”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-002",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "gipe, girafa, hoje",
+        "jipe, girafa, hoje",
+        "jipe, jirafa, hoje",
+        "jipe, girafa, hoge"
+      ],
+      "correctIndex": 1,
+      "explanation": "A lista correta reúne jipe, girafa, hoje. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “gipe” troca a letra J por G em “jipe”. A grafia correta é “jipe”.",
+        "2": "Na opção, “jirafa” troca a letra G por J em “girafa”. A grafia correta é “girafa”.",
+        "3": "Na opção, “hoge” troca a letra J por G em “hoje”. A grafia correta é “hoje”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-003",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "hoge, jeito, jiló",
+        "hoje, geito, jiló",
+        "hoje, jeito, jiló",
+        "hoje, jeito, giló"
+      ],
+      "correctIndex": 2,
+      "explanation": "A lista correta reúne hoje, jeito, jiló. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “hoge” troca a letra J por G em “hoje”. A grafia correta é “hoje”.",
+        "1": "Na opção, “geito” troca a letra J por G em “jeito”. A grafia correta é “jeito”.",
+        "3": "Na opção, “giló” troca a letra J por G em “jiló”. A grafia correta é “jiló”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-004",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "giboia, gente, laje",
+        "jiboia, jente, laje",
+        "jiboia, gente, lage",
+        "jiboia, gente, laje"
+      ],
+      "correctIndex": 3,
+      "explanation": "A lista correta reúne jiboia, gente, laje. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “giboia” troca a letra J por G em “jiboia”. A grafia correta é “jiboia”.",
+        "1": "Na opção, “jente” troca a letra G por J em “gente”. A grafia correta é “gente”.",
+        "2": "Na opção, “lage” troca a letra J por G em “laje”. A grafia correta é “laje”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-005",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "sujeira, girafa, jipe",
+        "sugeira, girafa, jipe",
+        "sujeira, jirafa, jipe",
+        "sujeira, girafa, gipe"
+      ],
+      "correctIndex": 0,
+      "explanation": "A lista correta reúne sujeira, girafa, jipe. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "1": "Na opção, “sugeira” troca a letra J por G em “sujeira”. A grafia correta é “sujeira”.",
+        "2": "Na opção, “jirafa” troca a letra G por J em “girafa”. A grafia correta é “girafa”.",
+        "3": "Na opção, “gipe” troca a letra J por G em “jipe”. A grafia correta é “jipe”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-006",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "cangica, gelo, jejum",
+        "canjica, gelo, jejum",
+        "canjica, jelo, jejum",
+        "canjica, gelo, gejum"
+      ],
+      "correctIndex": 1,
+      "explanation": "A lista correta reúne canjica, gelo, jejum. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “cangica” troca a letra J por G em “canjica”. A grafia correta é “canjica”.",
+        "2": "Na opção, “jelo” troca a letra G por J em “gelo”. A grafia correta é “gelo”.",
+        "3": "Na opção, “gejum” troca a letra J por G em “jejum”. A grafia correta é “jejum”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-007",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "lage, girafa, jejum",
+        "laje, jirafa, jejum",
+        "laje, girafa, jejum",
+        "laje, girafa, gejum"
+      ],
+      "correctIndex": 2,
+      "explanation": "A lista correta reúne laje, girafa, jejum. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “lage” troca a letra J por G em “laje”. A grafia correta é “laje”.",
+        "1": "Na opção, “jirafa” troca a letra G por J em “girafa”. A grafia correta é “girafa”.",
+        "3": "Na opção, “gejum” troca a letra J por G em “jejum”. A grafia correta é “jejum”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-008",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "giló, geleia, jejum",
+        "jiló, jeleia, jejum",
+        "jiló, geleia, gejum",
+        "jiló, geleia, jejum"
+      ],
+      "correctIndex": 3,
+      "explanation": "A lista correta reúne jiló, geleia, jejum. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “giló” troca a letra J por G em “jiló”. A grafia correta é “jiló”.",
+        "1": "Na opção, “jeleia” troca a letra G por J em “geleia”. A grafia correta é “geleia”.",
+        "2": "Na opção, “gejum” troca a letra J por G em “jejum”. A grafia correta é “jejum”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-009",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "laranjeira, jipe, girassol",
+        "larangeira, jipe, girassol",
+        "laranjeira, gipe, girassol",
+        "laranjeira, jipe, jirassol"
+      ],
+      "correctIndex": 0,
+      "explanation": "A lista correta reúne laranjeira, jipe, girassol. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "1": "Na opção, “larangeira” troca a letra J por G em “laranjeira”. A grafia correta é “laranjeira”.",
+        "2": "Na opção, “gipe” troca a letra J por G em “jipe”. A grafia correta é “jipe”.",
+        "3": "Na opção, “jirassol” troca a letra G por J em “girassol”. A grafia correta é “girassol”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-010",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "logista, geleia, jiboia",
+        "lojista, geleia, jiboia",
+        "lojista, jeleia, jiboia",
+        "lojista, geleia, giboia"
+      ],
+      "correctIndex": 1,
+      "explanation": "A lista correta reúne lojista, geleia, jiboia. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “logista” troca a letra J por G em “lojista”. A grafia correta é “lojista”.",
+        "2": "Na opção, “jeleia” troca a letra G por J em “geleia”. A grafia correta é “geleia”.",
+        "3": "Na opção, “giboia” troca a letra J por G em “jiboia”. A grafia correta é “jiboia”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-011",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "ceregeira, jipe, girafa",
+        "cerejeira, gipe, girafa",
+        "cerejeira, jipe, girafa",
+        "cerejeira, jipe, jirafa"
+      ],
+      "correctIndex": 2,
+      "explanation": "A lista correta reúne cerejeira, jipe, girafa. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “ceregeira” troca a letra J por G em “cerejeira”. A grafia correta é “cerejeira”.",
+        "1": "Na opção, “gipe” troca a letra J por G em “jipe”. A grafia correta é “jipe”.",
+        "3": "Na opção, “jirafa” troca a letra G por J em “girafa”. A grafia correta é “girafa”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-012",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "cangiquinha, hoje, gelo",
+        "canjiquinha, hoge, gelo",
+        "canjiquinha, hoje, jelo",
+        "canjiquinha, hoje, gelo"
+      ],
+      "correctIndex": 3,
+      "explanation": "A lista correta reúne canjiquinha, hoje, gelo. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “cangiquinha” troca a letra J por G em “canjiquinha”. A grafia correta é “canjiquinha”.",
+        "1": "Na opção, “hoge” troca a letra J por G em “hoje”. A grafia correta é “hoje”.",
+        "2": "Na opção, “jelo” troca a letra G por J em “gelo”. A grafia correta é “gelo”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-013",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "jejum, girafa, jiló",
+        "gejum, girafa, jiló",
+        "jejum, jirafa, jiló",
+        "jejum, girafa, giló"
+      ],
+      "correctIndex": 0,
+      "explanation": "A lista correta reúne jejum, girafa, jiló. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 4,
+      "wrongExplanations": {
+        "1": "Na opção, “gejum” troca a letra J por G em “jejum”. A grafia correta é “jejum”.",
+        "2": "Na opção, “jirafa” troca a letra G por J em “girafa”. A grafia correta é “girafa”.",
+        "3": "Na opção, “giló” troca a letra J por G em “jiló”. A grafia correta é “jiló”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-014",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "giboia, jeito, jipe",
+        "jiboia, jeito, jipe",
+        "jiboia, geito, jipe",
+        "jiboia, jeito, gipe"
+      ],
+      "correctIndex": 1,
+      "explanation": "A lista correta reúne jiboia, jeito, jipe. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “giboia” troca a letra J por G em “jiboia”. A grafia correta é “jiboia”.",
+        "2": "Na opção, “geito” troca a letra J por G em “jeito”. A grafia correta é “jeito”.",
+        "3": "Na opção, “gipe” troca a letra J por G em “jipe”. A grafia correta é “jipe”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-015",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "cangica, girafa, laje",
+        "canjica, jirafa, laje",
+        "canjica, girafa, laje",
+        "canjica, girafa, lage"
+      ],
+      "correctIndex": 2,
+      "explanation": "A lista correta reúne canjica, girafa, laje. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “cangica” troca a letra J por G em “canjica”. A grafia correta é “canjica”.",
+        "1": "Na opção, “jirafa” troca a letra G por J em “girafa”. A grafia correta é “girafa”.",
+        "3": "Na opção, “lage” troca a letra J por G em “laje”. A grafia correta é “laje”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-016",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "gipe, gema, jiló",
+        "jipe, jema, jiló",
+        "jipe, gema, giló",
+        "jipe, gema, jiló"
+      ],
+      "correctIndex": 3,
+      "explanation": "A lista correta reúne jipe, gema, jiló. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “gipe” troca a letra J por G em “jipe”. A grafia correta é “jipe”.",
+        "1": "Na opção, “jema” troca a letra G por J em “gema”. A grafia correta é “gema”.",
+        "2": "Na opção, “giló” troca a letra J por G em “jiló”. A grafia correta é “jiló”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-017",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "gorjeta, jeito, jejum",
+        "gorgeta, jeito, jejum",
+        "gorjeta, geito, jejum",
+        "gorjeta, jeito, gejum"
+      ],
+      "correctIndex": 0,
+      "explanation": "A lista correta reúne gorjeta, jeito, jejum. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "1": "Na opção, “gorgeta” troca a letra J por G em “gorjeta”. A grafia correta é “gorjeta”.",
+        "2": "Na opção, “geito” troca a letra J por G em “jeito”. A grafia correta é “jeito”.",
+        "3": "Na opção, “gejum” troca a letra J por G em “jejum”. A grafia correta é “jejum”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-018",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "cangica, jegue, girafa",
+        "canjica, jegue, girafa",
+        "canjica, gegue, girafa",
+        "canjica, jegue, jirafa"
+      ],
+      "correctIndex": 1,
+      "explanation": "A lista correta reúne canjica, jegue, girafa. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “cangica” troca a letra J por G em “canjica”. A grafia correta é “canjica”.",
+        "2": "Na opção, “gegue” troca a letra J por G em “jegue”. A grafia correta é “jegue”.",
+        "3": "Na opção, “jirafa” troca a letra G por J em “girafa”. A grafia correta é “girafa”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-019",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "geitoso, jipe, geleia",
+        "jeitoso, gipe, geleia",
+        "jeitoso, jipe, geleia",
+        "jeitoso, jipe, jeleia"
+      ],
+      "correctIndex": 2,
+      "explanation": "A lista correta reúne jeitoso, jipe, geleia. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “geitoso” troca a letra J por G em “jeitoso”. A grafia correta é “jeitoso”.",
+        "1": "Na opção, “gipe” troca a letra J por G em “jipe”. A grafia correta é “jipe”.",
+        "3": "Na opção, “jeleia” troca a letra G por J em “geleia”. A grafia correta é “geleia”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-020",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "giló, jejum, jipe",
+        "jiló, gejum, jipe",
+        "jiló, jejum, gipe",
+        "jiló, jejum, jipe"
+      ],
+      "correctIndex": 3,
+      "explanation": "A lista correta reúne jiló, jejum, jipe. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “giló” troca a letra J por G em “jiló”. A grafia correta é “jiló”.",
+        "1": "Na opção, “gejum” troca a letra J por G em “jejum”. A grafia correta é “jejum”.",
+        "2": "Na opção, “gipe” troca a letra J por G em “jipe”. A grafia correta é “jipe”."
+      },
+      "topicName": "Usos de JE/JI"
+    }
+  ]
+}

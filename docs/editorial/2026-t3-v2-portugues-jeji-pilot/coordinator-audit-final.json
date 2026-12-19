@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "coordinator-editorial-audit-v1",
+  "packageSha256": "d1667c3adc5cca24ae5b5d2898e485d62a5b4eb57679c520dc305ad050fa7095",
+  "reviewMethod": "conferencia adicional do coordenador da sessao; nao e uma execucao independente de agente nem substitui aceite humano",
+  "scope": {
+    "questionCount": 20,
+    "reviewPassesRecorded": 40,
+    "distinctRecoveredRuns": 40
+  },
+  "checks": {
+    "batchValidation": "passed",
+    "oneCorrectListPerQuestion": "passed",
+    "correctListsUseJeJi": "passed",
+    "distractorsChangeOnlyTargetJtoG": "passed",
+    "fourDistinctOptionsAndThreeFeedbacks": "passed",
+    "runtimePublication": "not-published"
+  },
+  "questions": [
+    {
+      "id": "T3F-PT-JEJI-001",
+      "correctIndex": 0,
+      "correct": "jeito, jejum, jipe",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-002",
+      "correctIndex": 1,
+      "correct": "jipe, jeitoso, hoje",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-003",
+      "correctIndex": 2,
+      "correct": "hoje, jeito, jiló",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-004",
+      "correctIndex": 3,
+      "correct": "jiboia, laje, jeito",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-005",
+      "correctIndex": 0,
+      "correct": "sujeira, jiló, jipe",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-006",
+      "correctIndex": 1,
+      "correct": "jeito, jiló, jejum",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-007",
+      "correctIndex": 2,
+      "correct": "laje, jejum, jiló",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-008",
+      "correctIndex": 3,
+      "correct": "jiló, jeitoso, jejum",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-009",
+      "correctIndex": 0,
+      "correct": "laranjeira, jipe, jeito",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-010",
+      "correctIndex": 1,
+      "correct": "lojista, jejum, jiboia",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-011",
+      "correctIndex": 2,
+      "correct": "cerejeira, jipe, laje",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-012",
+      "correctIndex": 3,
+      "correct": "canjiquinha, hoje, jeito",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-013",
+      "correctIndex": 0,
+      "correct": "jejum, jeito, jiló",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-014",
+      "correctIndex": 1,
+      "correct": "jiboia, jeito, jipe",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-015",
+      "correctIndex": 2,
+      "correct": "sujeira, jiló, laje",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-016",
+      "correctIndex": 3,
+      "correct": "jipe, jeitoso, jiló",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-017",
+      "correctIndex": 0,
+      "correct": "gorjeta, jeito, jejum",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-018",
+      "correctIndex": 1,
+      "correct": "cerejeira, jegue, jejum",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-019",
+      "correctIndex": 2,
+      "correct": "jeitoso, jipe, jejum",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    },
+    {
+      "id": "T3F-PT-JEJI-020",
+      "correctIndex": 3,
+      "correct": "jiló, jejum, jipe",
+      "choiceCount": 4,
+      "feedbackCount": 3
+    }
+  ],
+  "sourceChecks": [
+    {
+      "word": "jiboia",
+      "reference": "https://dicionario.priberam.org/jiboia",
+      "note": "grafia atual sem acento"
+    },
+    {
+      "word": "lojista",
+      "reference": "https://dicionario.priberam.org/lojista",
+      "note": "pessoa que tem loja para comercio"
+    },
+    {
+      "word": "jilo",
+      "reference": "https://www.dicio.com.br/jilo-ou-gilo/",
+      "note": "grafia consultada com J"
+    }
+  ],
+  "humanApprovalRequired": true,
+  "openIssues": []
+}

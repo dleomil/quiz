@@ -1,0 +1,359 @@
+{
+  "packageSha256": "93990bacd098e25ac9dab555456578655113ab1973da01ae3a54191a30084d55",
+  "completed": 32,
+  "total": 40,
+  "reviews": [
+    {
+      "questionId": "T3F-PT-JEJI-001",
+      "pass": "pedagogical",
+      "decision": "adjustments_required",
+      "findings": [
+        {
+          "questionId": "T3F-PT-JEJI-001",
+          "criterion": "A questão deve medir o objetivo JE/JI sem depender de habilidade lateral desnecessária.",
+          "severity": "major",
+          "evidence": "As alternativas “jeitto” e “geitto” introduzem a duplicação de T; assim, duas das três alternativas incorretas avaliam também uma dificuldade ortográfica que não pertence ao objetivo declarado de distinguir JE/JI.",
+          "recommendation": "Substituir os distratores baseados em T duplicado por grafias que mantenham o restante da palavra estável e concentrem a escolha no contraste entre J e G, preservando quatro alternativas distintas e uma única resposta defensável."
+        }
+      ],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/001-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-001",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/001-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-002",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/002-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-002",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/002-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-003",
+      "pass": "pedagogical",
+      "decision": "adjustments_required",
+      "findings": [
+        {
+          "questionId": "T3F-PT-JEJI-003",
+          "criterion": "Alinhamento exclusivo ao objetivo curricular e ausência de habilidade lateral desnecessária",
+          "severity": "major",
+          "evidence": "A alternativa “oje” só pode ser rejeitada pelo conhecimento do H inicial, e seu feedback também se concentra nessa regra. Assim, parte da questão avalia uma habilidade ortográfica diferente da escolha entre grafias com JE e JI.",
+          "recommendation": "Substituir o distrator centrado na ausência de H por uma alternativa que mantenha os demais elementos da palavra e avalie diretamente a distinção de grafias pertinente a JE/JI, preservando quatro opções distintas e uma única resposta correta."
+        }
+      ],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/003-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-003",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/003-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-004",
+      "pass": "pedagogical",
+      "decision": "adjustments_required",
+      "findings": [
+        {
+          "questionId": "T3F-PT-JEJI-004",
+          "criterion": "curriculum",
+          "severity": "major",
+          "evidence": "As opções “jibóia” e “jiboia” apresentam igualmente a sequência JI. Assim, o conhecimento de JE/JI não basta para escolher entre elas; a decisão depende também de reconhecer que a palavra perdeu o acento na grafia atual.",
+          "recommendation": "Revisar os distratores para que a resposta possa ser determinada pela habilidade de distinguir grafias com JE/JI, sem exigir acentuação como habilidade lateral."
+        }
+      ],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/004-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-004",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/004-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-005",
+      "pass": "pedagogical",
+      "decision": "adjustments_required",
+      "findings": [
+        {
+          "questionId": "T3F-PT-JEJI-005",
+          "criterion": "Alinhamento ao objetivo curricular e qualidade dos distratores",
+          "severity": "major",
+          "evidence": "Dois distratores, “sujeirra” e “sugeirra”, introduzem também o uso indevido de RR. Assim, parte relevante da eliminação das alternativas depende de uma habilidade ortográfica lateral, e somente “sugeira” isola diretamente a distinção entre J e G pretendida pelo objetivo.",
+          "recommendation": "Redesenhar as alternativas ou a estrutura da questão para que os três distratores plausíveis avaliem prioritariamente a escolha de J ou G em grafias com JE/JI, sem depender do domínio de R/RR."
+        }
+      ],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/005-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-005",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/005-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-006",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/006-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-006",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/006-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-007",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/007-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-007",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/007-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-008",
+      "pass": "pedagogical",
+      "decision": "adjustments_required",
+      "findings": [
+        {
+          "questionId": "T3F-PT-JEJI-008",
+          "criterion": "curriculum",
+          "severity": "major",
+          "evidence": "As opções “jilô” e “jiló” começam igualmente com J; para distinguir a resposta correta entre elas, o estudante precisa dominar também a acentuação e a distinção entre ó e ô, habilidade lateral ao objetivo declarado de escolher grafias com JE/JI.",
+          "recommendation": "Reformular os distratores para que a escolha da única resposta correta dependa principalmente do contraste entre J e G em palavras com JE/JI, sem exigir conhecimento de acentuação como critério decisivo."
+        }
+      ],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/008-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-008",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/008-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-009",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/009-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-009",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/009-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-010",
+      "pass": "pedagogical",
+      "decision": "adjustments_required",
+      "findings": [
+        {
+          "questionId": "T3F-PT-JEJI-010",
+          "criterion": "Alinhamento ao objetivo e qualidade dos distratores",
+          "severity": "major",
+          "evidence": "As alternativas “lojissta” e “logissta” introduzem a duplicação de S, erro alheio ao contraste entre J e G em JI/GI. Para rejeitá-las, a criança também precisa mobilizar outra habilidade ortográfica; além disso, essas formas são pouco plausíveis.",
+          "recommendation": "Reformular os distratores para que sejam plausíveis e concentrem a decisão na grafia com J ou G, sem acrescentar erros ortográficos laterais."
+        }
+      ],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-010",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-011",
+      "pass": "pedagogical",
+      "decision": "adjustments_required",
+      "findings": [
+        {
+          "questionId": "T3F-PT-JEJI-011",
+          "criterion": "Alinhamento ao objetivo curricular e ausência de habilidade lateral desnecessária",
+          "severity": "major",
+          "evidence": "Os distratores “serejeira” e “seregeira” introduzem a distinção entre C e S; os feedbacks dos índices 0 e 3 confirmam que essa troca participa da avaliação. Assim, parte relevante das alternativas mede uma habilidade diferente da escolha de grafias com JE/JI.",
+          "recommendation": "Revisar a questão e os distratores para concentrar o contraste na grafia-alvo com J, sem depender adicionalmente da distinção entre C e S."
+        }
+      ],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/011-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-011",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/011-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-012",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/012-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-012",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/012-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-013",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/013-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-013",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/013-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-014",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/014-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-014",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/014-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-015",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/015-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-015",
+      "pass": "linguistic",
+      "decision": "adjustments_required",
+      "findings": [
+        {
+          "questionId": "T3F-PT-JEJI-015",
+          "criterion": "Idioma correto, clareza e consideração de variantes linguísticas",
+          "severity": "major",
+          "evidence": "O feedback da alternativa 0 afirma sem delimitação que, em “beringela”, foi usado G no lugar de J e que somente “berinjela” é correta. Contudo, “beringela” é grafia aceita no português europeu.",
+          "recommendation": "Delimitar no enunciado e no feedback que a atividade adota a ortografia do português brasileiro, evitando apresentar uma variante legítima de outra norma como erro universal."
+        }
+      ],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/015-linguistic-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-016",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/016-pedagogical-r01-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-016",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/016-linguistic-r01-recovery.json",
+      "outputFile": null
+    }
+  ]
+}
