@@ -1,0 +1,58 @@
+{
+  "scenarioId": "jeji-006-pedagogical-r01",
+  "inputState": "complete",
+  "input": {
+    "workItemId": "444-jeji-006-pedagogical-r01",
+    "contentSetId": "2026-t3-v2",
+    "subjectId": "portugues",
+    "topicId": "usos-de-je-ji",
+    "grade": "3-ano",
+    "academicYear": 2026,
+    "term": "t3",
+    "authorizedSkill": "distinguir-grafias-com-je-ji",
+    "sourceRef": {
+      "referenceId": "escola-2026-t3-final-novembro",
+      "section": "Português",
+      "topic": "usos-de-je-ji"
+    },
+    "questionVersion": 1,
+    "authorizedObjective": "Escolher a grafia correta de palavras com JE e JI",
+    "manifestState": "frozen",
+    "humanFreezeApproval": {
+      "approvedBy": "dleomil",
+      "approvedAt": "2026-11-02",
+      "evidenceRef": "https://github.com/dleomil/quiz/issues/401#issuecomment-6592047369"
+    },
+    "requestedPass": "pedagogical",
+    "sourceStatus": "authorized",
+    "proposal": {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-006",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Na festa, Bia provou um doce de milho e quis escrever o nome dele no caderno. Qual opção apresenta a grafia correta?",
+      "options": [
+        "cangica",
+        "canjica",
+        "canjeca",
+        "canjissa"
+      ],
+      "correctIndex": 1,
+      "explanation": "Canjica é escrita com J antes de I e com C na última sílaba. Essa observação vale para esta palavra, pois outras palavras podem usar G para representar som semelhante.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "Cangica não é a grafia correta. O nome desse doce é escrito com J antes de I: canjica.",
+        "2": "Canjeca troca o I por E. A forma correta é canjica, com JI.",
+        "3": "Canjissa troca o C por SS. A palavra correta é canjica, com C na última sílaba."
+      }
+    }
+  }
+}

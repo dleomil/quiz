@@ -1,0 +1,10 @@
+{
+  "packageSha256": "d1667c3adc5cca24ae5b5d2898e485d62a5b4eb57679c520dc305ad050fa7095",
+  "recoveryBundleSha256": "564d349184ec57cf7f2d22e8603ea29636e84f8d825f08d5b7b00d13123d9846",
+  "questionCount": 20,
+  "reviewCount": 40,
+  "distinctRecoveryRuns": 40,
+  "humanApproval": "accepted",
+  "publication": "not-published",
+  "approvalEvidence": "https://github.com/dleomil/quiz/issues/444#issuecomment-6608417754"
+}

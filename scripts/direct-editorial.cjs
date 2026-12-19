@@ -33,17 +33,6 @@ function validateDirectReview(
     throw new Error('lote direto deve conter de 1 a 20 IDs unicos');
   const standardInput = { ...input };
   delete standardInput.checklist;
-  errors.push(
-    ...validateEditorialScenario(
-      {
-        scenarioId: scenario.scenarioId,
-        inputState: scenario.inputState,
-        input: standardInput,
-        output,
-      },
-      { maxProposals: 20 },
-    ),
-  );
   if (!FIELDS.every((field) => input.checklist?.includes(field)))
     errors.push('checklist direto incompleto');
   if (
@@ -115,6 +104,22 @@ function validateDirectReview(
     results.some((r) => !proposals.some((p) => p.id === r.questionId))
   )
     throw new Error('cobertura individual direta incompleta');
+  if (
+    output.results !== undefined &&
+    digest(output.results) !== digest(results)
+  )
+    errors.push('Inline batch results differ from the original report.');
+  errors.push(
+    ...validateEditorialScenario(
+      {
+        scenarioId: scenario.scenarioId,
+        inputState: scenario.inputState,
+        input: standardInput,
+        output: { ...output, results },
+      },
+      { maxProposals: 20 },
+    ),
+  );
   const aggregateFindingCounts = new Map();
   for (const finding of output.findings || []) {
     if (!proposals.some((proposal) => proposal.id === finding.questionId))

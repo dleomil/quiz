@@ -2,15 +2,92 @@
   "schemaVersion": "document-catalog-v1",
   "documents": [
     {
+      "id": "skill-quiz-arquitetura",
+      "path": ".agents/skills/quiz-arquitetura/SKILL.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 1,
+      "version": null,
+      "normative": false,
+      "status": "informative",
+      "sha256": "158f8d430588a729157cbb11f88ed8fa9d93ebe0558d7de4c464cb356cc7369b"
+    },
+    {
+      "id": "skill-quiz-curadoria",
+      "path": ".agents/skills/quiz-curadoria/SKILL.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 2,
+      "version": null,
+      "normative": false,
+      "status": "informative",
+      "sha256": "2096cb7eb9567922c5ca906168a61d2ea9444d6e968872666296066d7bba643d"
+    },
+    {
+      "id": "skill-quiz-descoberta-produto",
+      "path": ".agents/skills/quiz-descoberta-produto/SKILL.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 1,
+      "version": null,
+      "normative": false,
+      "status": "informative",
+      "sha256": "02cb297612e8a3594c2d70386ab34664fb86450072d508f10f425196641f64a1"
+    },
+    {
+      "id": "skill-quiz-revisao-codigo",
+      "path": ".agents/skills/quiz-revisao-codigo/SKILL.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 1,
+      "version": null,
+      "normative": false,
+      "status": "informative",
+      "sha256": "06b55df0eb54dcbfd59721bdd3a6fafa7dca9b544e827a3821e8709174b49026"
+    },
+    {
+      "id": "skill-quiz-revisao-editorial",
+      "path": ".agents/skills/quiz-revisao-editorial/SKILL.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 2,
+      "version": null,
+      "normative": false,
+      "status": "informative",
+      "sha256": "cd1a5c84f16fdb96acad53ed16465a2aae44984ae70e573c902df5abcc479217"
+    },
+    {
+      "id": "skill-quiz-spec",
+      "path": ".agents/skills/quiz-spec/SKILL.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 1,
+      "version": null,
+      "normative": false,
+      "status": "informative",
+      "sha256": "f5e8ae2b3bd288c35bb63fcb059c1003b490acf91d5f01239c357c815509a99c"
+    },
+    {
       "id": "agents",
       "path": "AGENTS.md",
       "kind": "instructions",
       "owner": "architecture",
-      "revision": 2,
-      "version": "1.0.1",
+      "revision": 10,
+      "version": "1.1.7",
       "normative": true,
       "status": "draft",
-      "sha256": "ec51ff28067fc0a182bc8911ea0483af59c9f5b3ca9ca1523a0b61bb7b21779c"
+      "sha256": "50990cce2e314681b0beec3cd556132525b67ef7bcdbbeb6d7a0a243bc6e85aa"
+    },
+    {
+      "id": "claude",
+      "path": "CLAUDE.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 1,
+      "version": null,
+      "normative": false,
+      "status": "unclassified",
+      "sha256": "a104a7d4af647ad28f1e48b1f2be3a57363b9dcd37e3507b244c1af95c6738d5"
     },
     {
       "id": "readme",
@@ -28,11 +105,11 @@
       "path": "docs/README.md",
       "kind": "readme",
       "owner": "architecture",
-      "revision": 4,
+      "revision": 5,
       "version": null,
       "normative": false,
       "status": "informative",
-      "sha256": "3aca49657e283d5407dce58331d206d05aff0dcca93b846e19d67c4dc23849c0"
+      "sha256": "c862c536c1470e9784197986bc8ba2d2e7a03c85b99932647800adc2918751b1"
     },
     {
       "id": "docs--agents--2026-benchmark-v2-failure-review",
@@ -347,11 +424,11 @@
       "path": "docs/github/github-project-guide.md",
       "kind": "guide",
       "owner": "architecture",
-      "revision": 1,
+      "revision": 2,
       "version": null,
       "normative": false,
       "status": "unclassified",
-      "sha256": "0b627b744fffa0b8c63a594f690485e3d0175cca8fe8dd8c3825e896b55403cb"
+      "sha256": "fa6ea99bdcda8b8748f01b73dab26b1a6866a82834d597b52cabb444490a73c7"
     },
     {
       "id": "docs--github--github-project-operating-model",
@@ -497,6 +574,17 @@
       "sha256": "30572cc579a430c30bf8eccafb15b1670c22e6fe990ae35d460d69aa5d237d95"
     },
     {
+      "id": "docs--harness--subject-update-procedure",
+      "path": "docs/harness/subject-update-procedure.md",
+      "kind": "guide",
+      "owner": "content",
+      "revision": 1,
+      "version": "1.0.0",
+      "normative": true,
+      "status": "draft",
+      "sha256": "c341d66c92c9012ef4da5bb8d1a239136a3cefbf3834f79c00e940ac2c467bd0"
+    },
+    {
       "id": "docs--harness--t2-content-cycle-retrospective",
       "path": "docs/harness/t2-content-cycle-retrospective.md",
       "kind": "guide",
@@ -633,11 +721,11 @@
       "path": "docs/specs/agent-context-and-auth.md",
       "kind": "contract",
       "owner": "architecture",
-      "revision": 1,
-      "version": "1.0.0",
+      "revision": 2,
+      "version": "1.0.1",
       "normative": true,
       "status": "draft",
-      "sha256": "fc42d84c8a97c245ba20bfa868ff2cd2ba2b4575746d63ce1df22206c146756e"
+      "sha256": "3cafb73d467895265032cb127f2d8c7e1413669264f5c5c09c84be9cc7f75242"
     },
     {
       "id": "docs--specs--agent-execution-records",
@@ -655,11 +743,11 @@
       "path": "docs/specs/agent-workflow-evolution.md",
       "kind": "specification",
       "owner": "architecture",
-      "revision": 1,
-      "version": "1.0.0",
+      "revision": 5,
+      "version": "1.0.4",
       "normative": true,
-      "status": "baseline-pending",
-      "sha256": "40c13cd51899fa835c217e1c5b6f269fb05facc70111ff24c9f3dc9f674bb648"
+      "status": "draft",
+      "sha256": "3864299de9a0c6f2025ebfe0decea0f028f708eb746138e6e75b0f2353e0df0d"
     },
     {
       "id": "docs--specs--brace-expansion-security-patch",
@@ -765,11 +853,11 @@
       "path": "docs/specs/final-exams-november-2026-intake.md",
       "kind": "specification",
       "owner": "content",
-      "revision": 5,
-      "version": "1.0.2",
+      "revision": 6,
+      "version": "1.1.0",
       "normative": true,
       "status": "draft",
-      "sha256": "18f4921e174ef9f40053e87c02e0e4a2e8d856f830e40ba269c4ccb232709324"
+      "sha256": "f81f94210bc839bc17e3be9591758404fa39272cbee17f062dcff540c33c7e6d"
     },
     {
       "id": "docs--specs--first-trimester-content-pilot",
@@ -1980,17 +2068,6 @@
       "normative": false,
       "status": "unclassified",
       "sha256": "34279b3313fd8616efdb8b8f44be011e83195405609c7de825563507d52f27e5"
-    },
-    {
-      "id": "docs--harness--subject-update-procedure",
-      "path": "docs/harness/subject-update-procedure.md",
-      "kind": "guide",
-      "owner": "content",
-      "revision": 1,
-      "version": "1.0.0",
-      "normative": true,
-      "status": "draft",
-      "sha256": "c341d66c92c9012ef4da5bb8d1a239136a3cefbf3834f79c00e940ac2c467bd0"
     }
   ]
 }

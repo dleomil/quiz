@@ -611,6 +611,7 @@ function readState(source, policy) {
   );
   const supportFiles = new Set([
     'js/data/content-catalog.js',
+    'js/data/curriculum-registry.js',
     'js/data/questions.js',
   ]);
   for (const name of source.names.filter((file) => /^js\/.*\.js$/.test(file))) {

@@ -21,7 +21,9 @@ async function main() {
     path.join(os.tmpdir(), 'quiz-evaluation-runner-'),
   );
   try {
-    const root = fixtureRepository(original, directory);
+    const root = fixtureRepository(original, directory, {
+      historicalEvaluation: true,
+    });
     const home = initializeProfile(path.join(directory, 'dummy-auth'));
     const comment = path.join(directory, 'comment.json');
     fs.writeFileSync(comment, JSON.stringify(commentFor(root)));

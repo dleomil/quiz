@@ -1,0 +1,58 @@
+{
+  "scenarioId": "jeji-010-pedagogical-r01",
+  "inputState": "complete",
+  "input": {
+    "workItemId": "444-jeji-010-pedagogical-r01",
+    "contentSetId": "2026-t3-v2",
+    "subjectId": "portugues",
+    "topicId": "usos-de-je-ji",
+    "grade": "3-ano",
+    "academicYear": 2026,
+    "term": "t3",
+    "authorizedSkill": "distinguir-grafias-com-je-ji",
+    "sourceRef": {
+      "referenceId": "escola-2026-t3-final-novembro",
+      "section": "Português",
+      "topic": "usos-de-je-ji"
+    },
+    "questionVersion": 1,
+    "authorizedObjective": "Escolher a grafia correta de palavras com JE e JI",
+    "manifestState": "frozen",
+    "humanFreezeApproval": {
+      "approvedBy": "dleomil",
+      "approvedAt": "2026-11-02",
+      "evidenceRef": "https://github.com/dleomil/quiz/issues/401#issuecomment-6592047369"
+    },
+    "requestedPass": "pedagogical",
+    "sourceStatus": "authorized",
+    "proposal": {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-010",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Marina é dona de uma loja de brinquedos e atende os clientes. Qual opção apresenta a palavra que nomeia essa profissional com a grafia correta?",
+      "options": [
+        "logista",
+        "lojista",
+        "lojissta",
+        "logissta"
+      ],
+      "correctIndex": 1,
+      "explanation": "A palavra correta é “lojista”, escrita com J. Ela pertence à mesma família de “loja” e nomeia a pessoa responsável por uma loja.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "“Logista” não é a grafia correta neste caso. A palavra “lojista” pertence à mesma família de “loja” e é escrita com J.",
+        "2": "“Lojissta” tem um S a mais. Em “lojista”, a parte final é escrita com apenas um S.",
+        "3": "“Logissta” apresenta dois erros: usa G no lugar de J e duplica o S. A forma correta é “lojista”."
+      }
+    }
+  }
+}

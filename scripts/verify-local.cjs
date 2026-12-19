@@ -1,12 +1,19 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
-const { checkScope } = require('./subject-scope.cjs');
-const { verifyFromDisk } = require('./subject-verification.cjs');
 
 const TESTS = [
+  'curriculum-delivery',
+  'curriculum-status',
   'subject-run',
   'auth-status',
+  'editorial-agent-runner',
+  'agent-event-capture',
+  'writer-agent-runner',
+  'verifier-comparison',
+  'editorial-recovery',
+  'agent-capability-model',
+  'codex-agent-validator',
   'direct-curation',
   'delegated-approval',
   'subject-verification',
@@ -18,15 +25,32 @@ const TESTS = [
 const INFRA = new Set([
   'AGENTS.md',
   'package.json',
+  'scripts/curriculum-status.cjs',
+  'scripts/curriculum-release.cjs',
+  'scripts/curriculum-preview.cjs',
+  'scripts/curriculum-delivery.cjs',
+  'scripts/curriculum-update.cjs',
+  'scripts/document-catalog.cjs',
+  'tests/governance/document-catalog.spec.cjs',
+  'js/data/curriculum-registry.js',
+  'scripts/curriculum-prepare.cjs',
+  'config/editorial-criteria.json',
+  'curriculum/active.json',
   '.github/workflows/pr-governance.yml',
   'config/content-delivery-policy.json',
   'config/document-catalog.json',
+  'config/governance-guidelines.json',
+  'config/agent-capabilities.json',
   '.codex/agents/content-curator.toml',
   '.codex/agents/pedagogical-quality.toml',
+  'docs/specs/agent-context-and-auth.md',
+  'docs/specs/final-exams-november-2026-intake.md',
   'docs/specs/content-delivery-contract.md',
   'docs/specs/editorial-agent-output-contract.md',
   'docs/harness/subject-update-procedure.md',
   'scripts/agent-auth.cjs',
+  'scripts/agent-cli-events.cjs',
+  'scripts/run-editorial-agent.cjs',
   'scripts/content-delivery.cjs',
   'scripts/direct-curation.cjs',
   'scripts/delegated-approval.cjs',
@@ -36,12 +60,102 @@ const INFRA = new Set([
   'scripts/capture-direct-editorial.cjs',
   'scripts/subject-run.cjs',
   'tests/helpers/subject-synthetic.cjs',
+  'tests/agents/context-test-support.cjs',
+  'tests/agents/evaluation-test-support.cjs',
   'tests/ui/content-delivery.spec.cjs',
   ...TESTS.map((name) => `tests/agents/${name}.spec.cjs`),
 ]);
+const CURRICULUM_TESTS = [
+  'curriculum-delivery',
+  'curriculum-status',
+  'verify-selection',
+];
+const CURRICULUM_TOOLS = new Set([
+  'scripts/curriculum-status.cjs',
+  'scripts/curriculum-release.cjs',
+  'scripts/curriculum-preview.cjs',
+  'scripts/curriculum-delivery.cjs',
+  'scripts/curriculum-update.cjs',
+  'scripts/curriculum-prepare.cjs',
+  'scripts/document-catalog.cjs',
+  'tests/governance/document-catalog.spec.cjs',
+  'scripts/verify-local.cjs',
+  'config/editorial-criteria.json',
+  'config/document-catalog.json',
+  'curriculum/active.json',
+  'AGENTS.md',
+  'docs/specs/agent-workflow-evolution.md',
+  ...CURRICULUM_TESTS.map((name) => `tests/agents/${name}.spec.cjs`),
+]);
+const DOCUMENTATION_SUPPORT = new Set([
+  'config/document-catalog.json',
+  'scripts/verify-local.cjs',
+  'tests/agents/verify-selection.spec.cjs',
+]);
+function isSkill(file) {
+  return /^\.agents\/skills\/quiz-[a-z0-9]+(?:-[a-z0-9]+)*\/SKILL\.md$/.test(
+    file,
+  );
+}
+function isDocument(file) {
+  return (
+    file === 'AGENTS.md' || file === 'README.md' || /^docs\/.+\.md$/.test(file)
+  );
+}
+function checkDocumentationScope(files, before, after) {
+  const changed = new Set(files.filter(isDocument));
+  const unchanged = (catalog) => ({
+    ...catalog,
+    documents: catalog.documents.filter((doc) => !changed.has(doc.path)),
+  });
+  if (JSON.stringify(unchanged(before)) !== JSON.stringify(unchanged(after)))
+    throw new Error('alteracao fora do escopo documental');
+}
+const BOARD_FILES = new Set([
+  'scripts/board-update.cjs',
+  'tests/agents/board-update.spec.cjs',
+  'docs/github/github-project-guide.md',
+  'docs/specs/agent-workflow-evolution.md',
+  'AGENTS.md',
+  'config/document-catalog.json',
+]);
 function profileFor(files) {
+  if (
+    files.some(
+      (f) =>
+        f === 'scripts/board-update.cjs' ||
+        f === 'tests/agents/board-update.spec.cjs',
+    ) &&
+    files.every((f) => BOARD_FILES.has(f))
+  )
+    return 'board-tooling';
+  if (
+    files.some(isDocument) &&
+    files.every((file) => isDocument(file) || DOCUMENTATION_SUPPORT.has(file))
+  )
+    return 'documentation';
+  if (files.length && files.every((file) => file === 'curriculum/active.json'))
+    return 'curriculum';
+  if (
+    files.length &&
+    files.every((file) => CURRICULUM_TOOLS.has(file) || isSkill(file))
+  )
+    return 'curriculum-tooling';
+  if (files.some((f) => f.startsWith('curriculum/releases/')))
+    return 'publication';
   if (files.includes('.github/subject-delivery.json')) return 'subject';
-  if (files.every((file) => INFRA.has(file))) return 'infrastructure';
+  if (
+    files.every(
+      (file) =>
+        INFRA.has(file) ||
+        BOARD_FILES.has(file) ||
+        CURRICULUM_TOOLS.has(file) ||
+        isSkill(file) ||
+        (files.some(isSkill) &&
+          file === 'docs/specs/agent-workflow-evolution.md'),
+    )
+  )
+    return 'infrastructure';
   return 'legacy';
 }
 function run(args = process.argv.slice(2)) {
@@ -89,7 +203,28 @@ function run(args = process.argv.slice(2)) {
     git(['status', '--porcelain', '--untracked-files=no']).trim()
   )
     throw new Error('workspace alterado fora do head validado');
-  const profile = profileFor(files);
+  const wiring = {
+    'index.html': [
+      '    <script defer src="js/data/content-catalog.js',
+      '    <script defer src="js/data/curriculum-registry.js"></script>\n',
+    ],
+    'js/data/content-catalog.js': [
+      '  function getPublished()',
+      "  if (typeof window !== 'undefined' && Array.isArray(window.quizCurricula)) {\n    contentSets.unshift(...window.quizCurricula.slice().reverse());\n  }\n\n",
+    ],
+  };
+  const scoped =
+    files.includes('js/data/curriculum-registry.js') &&
+    files.every((f) => INFRA.has(f) || Object.hasOwn(wiring, f)) &&
+    Object.entries(wiring).every(([f, [anchor, addition]]) => {
+      const before = git(['show', base + ':' + f]);
+      return (
+        before.split(anchor).length === 2 &&
+        fs.readFileSync(path.join(root, f), 'utf8') ===
+          before.replace(anchor, addition + anchor)
+      );
+    });
+  const profile = scoped ? 'infrastructure' : profileFor(files);
   console.log(`verify:local: ${profile} (${files.length} arquivos)`);
   const command = (bin, values, env = {}) => {
     const result = spawnSync(bin, values, {
@@ -101,12 +236,94 @@ function run(args = process.argv.slice(2)) {
     if (result.error || result.status !== 0)
       throw new Error(`verificacao falhou: ${bin} ${values.join(' ')}`);
   };
+  if (profile === 'publication') {
+    require('./curriculum-release.cjs').verify(
+      root,
+      files,
+      base,
+      (ref, name) => git(['show', ref + ':' + name]),
+      (ref) =>
+        git(['ls-tree', '-r', '--name-only', ref, 'curriculum/releases'])
+          .trim()
+          .split('\n'),
+    );
+    command('git', ['diff', '--check']);
+    return;
+  }
   if (profile === 'legacy') {
     command('npm', ['test']);
     command('npm', ['run', 'lint']);
     command('npm', ['run', 'format:check']);
   } else {
+    if (files.includes('curriculum/active.json') && profile !== 'subject') {
+      command(process.execPath, ['scripts/curriculum-status.cjs']);
+    }
+    if (profile === 'curriculum')
+      command(process.execPath, ['tests/agents/curriculum-status.spec.cjs']);
+    if (profile === 'documentation') {
+      const catalogPath = 'config/document-catalog.json';
+      const before = JSON.parse(git(['show', base + ':' + catalogPath]));
+      const after = JSON.parse(
+        fs.readFileSync(path.join(root, catalogPath), 'utf8'),
+      );
+      checkDocumentationScope(files, before, after);
+      command('git', [
+        'diff',
+        '--check',
+        base,
+        ...(head === 'WORKTREE' ? [] : [head]),
+      ]);
+      command(process.execPath, [
+        'scripts/document-catalog.cjs',
+        'validate',
+        '--base-ref',
+        base,
+      ]);
+      if (
+        files.some(
+          (file) => DOCUMENTATION_SUPPORT.has(file) && file !== catalogPath,
+        )
+      )
+        command(process.execPath, ['tests/agents/verify-selection.spec.cjs']);
+    }
+    if (
+      profile === 'board-tooling' ||
+      (profile === 'infrastructure' && files.some((f) => BOARD_FILES.has(f)))
+    ) {
+      command(process.execPath, ['tests/agents/board-update.spec.cjs']);
+      command(process.execPath, ['tests/agents/verify-selection.spec.cjs']);
+      checkDocumentationScope(
+        files,
+        JSON.parse(git(['show', base + ':config/document-catalog.json'])),
+        JSON.parse(
+          fs.readFileSync(
+            path.join(root, 'config/document-catalog.json'),
+            'utf8',
+          ),
+        ),
+      );
+      command(process.execPath, [
+        'scripts/document-catalog.cjs',
+        'validate',
+        '--base-ref',
+        base,
+      ]);
+      command(process.execPath, ['tests/governance/document-catalog.spec.cjs']);
+    }
+    if (profile === 'curriculum-tooling') {
+      for (const name of CURRICULUM_TESTS)
+        command(process.execPath, [`tests/agents/${name}.spec.cjs`]);
+      command(process.execPath, [
+        'scripts/document-catalog.cjs',
+        'validate',
+        '--base-ref',
+        base,
+      ]);
+      command(process.execPath, ['tests/governance/document-catalog.spec.cjs']);
+    }
     if (profile === 'subject') {
+      const { checkScope } = require('./subject-scope.cjs');
+      const { verifyFromDisk } = require('./subject-verification.cjs');
       const readHead = (name) =>
         head === 'WORKTREE'
           ? fs.readFileSync(path.join(root, name), 'utf8')
@@ -138,7 +355,28 @@ function run(args = process.argv.slice(2)) {
       const finalCheck = verifyFromDisk(root, '.github/subject-delivery.json');
       if (finalCheck.errors.length)
         throw new Error(finalCheck.errors.join('\n'));
-    } else {
+    } else if (profile === 'infrastructure') {
+      if (
+        files.some(
+          (file) =>
+            isSkill(file) ||
+            [
+              'config/document-catalog.json',
+              'scripts/document-catalog.cjs',
+              'tests/governance/document-catalog.spec.cjs',
+            ].includes(file),
+        )
+      ) {
+        command(process.execPath, [
+          'scripts/document-catalog.cjs',
+          'validate',
+          '--base-ref',
+          base,
+        ]);
+        command(process.execPath, [
+          'tests/governance/document-catalog.spec.cjs',
+        ]);
+      }
       for (const name of TESTS)
         command(process.execPath, [`tests/agents/${name}.spec.cjs`]);
     }
@@ -188,4 +426,4 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-module.exports = { profileFor, run };
+module.exports = { profileFor, checkDocumentationScope, run };

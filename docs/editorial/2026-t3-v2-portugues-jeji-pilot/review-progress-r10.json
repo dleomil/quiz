@@ -1,0 +1,25 @@
+{
+  "packageSha256": "de294ed1ef575c54192c7b25c6f0c072296474d5b05dc20d732bc4cd5c25fe50",
+  "completed": 2,
+  "total": 2,
+  "reviews": [
+    {
+      "questionId": "T3F-PT-JEJI-010",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-pedagogical-r10-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-010",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-linguistic-r10-recovery.json",
+      "outputFile": null
+    }
+  ]
+}

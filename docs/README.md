@@ -2,6 +2,8 @@
 
 Esta pasta reune as fontes versionadas de produto, especificacao e operacao do Quiz Etapa. O indice ajuda a encontrar os documentos principais; os arquivos de cada pasta continuam sendo a fonte de verdade de seus respectivos assuntos.
 
+A referência operacional principal é o [AGENTS.md](../AGENTS.md). A [spec de evolução do fluxo](specs/agent-workflow-evolution.md) registra as decisões e os procedimentos históricos.
+
 ## Mapa
 
 | Pasta           | Conteudo                                                  |
@@ -9,7 +11,7 @@ Esta pasta reune as fontes versionadas de produto, especificacao e operacao do Q
 | `product/`      | Escopo, publico, principios e diretrizes do produto       |
 | `architecture/` | Arquitetura, fronteiras e decisoes tecnicas               |
 | `specs/`        | Requisitos, contratos, formatos e criterios de aceite     |
-| `agents/`       | Papeis, limites, sequencia e operacao dos agentes         |
+| `agents/`       | Referências dos papéis e histórico do processo            |
 | `harness/`      | Guardrails, preflight, testes e licoes operacionais       |
 | `backlog/`      | Epicos, historias e prioridades documentadas              |
 | `roadmap/`      | Fases, dependencias e ordem de evolucao                   |
@@ -29,9 +31,7 @@ Esta pasta reune as fontes versionadas de produto, especificacao e operacao do Q
 | Manifesto curricular de 2026 T3   | [third-trimester-curriculum-manifest-2026.md](specs/third-trimester-curriculum-manifest-2026.md) |
 | Apoio bilingue para Ingles        | [english-t2-bilingual-question-support.md](specs/english-t2-bilingual-question-support.md)       |
 | Selecao da quantidade de questoes | [question-count-selection.md](specs/question-count-selection.md)                                 |
-| Evolucao do fluxo de agentes      | [agent-workflow-evolution.md](specs/agent-workflow-evolution.md)                                 |
-| Manual operacional dos agentes    | [agent-operating-manual.md](agents/agent-operating-manual.md)                                    |
-| Ordem de execucao dos agentes     | [agent-execution-order.md](agents/agent-execution-order.md)                                      |
+| Processo de agentes (decisões)    | [agent-workflow-evolution.md](specs/agent-workflow-evolution.md)                                 |
 | Licoes operacionais               | [execution-lessons-learned.md](harness/execution-lessons-learned.md)                             |
 | Branching, checks e promocao      | [branching-and-delivery-strategy.md](github/branching-and-delivery-strategy.md)                  |
 | Limites e estrategia da Vercel    | [vercel-limits-assessment.md](platform/vercel-limits-assessment.md)                              |

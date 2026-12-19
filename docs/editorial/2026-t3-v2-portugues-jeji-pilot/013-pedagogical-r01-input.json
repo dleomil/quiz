@@ -1,0 +1,58 @@
+{
+  "scenarioId": "jeji-013-pedagogical-r01",
+  "inputState": "complete",
+  "input": {
+    "workItemId": "444-jeji-013-pedagogical-r01",
+    "contentSetId": "2026-t3-v2",
+    "subjectId": "portugues",
+    "topicId": "usos-de-je-ji",
+    "grade": "3-ano",
+    "academicYear": 2026,
+    "term": "t3",
+    "authorizedSkill": "distinguir-grafias-com-je-ji",
+    "sourceRef": {
+      "referenceId": "escola-2026-t3-final-novembro",
+      "section": "Português",
+      "topic": "usos-de-je-ji"
+    },
+    "questionVersion": 2,
+    "authorizedObjective": "Escolher a grafia correta de palavras com JE e JI",
+    "manifestState": "frozen",
+    "humanFreezeApproval": {
+      "approvedBy": "dleomil",
+      "approvedAt": "2026-11-02",
+      "evidenceRef": "https://github.com/dleomil/quiz/issues/401#issuecomment-6592047369"
+    },
+    "requestedPass": "pedagogical",
+    "sourceStatus": "authorized",
+    "proposal": {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-013",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Antes de fazer um exame, Pedro passou algumas horas sem comer. Qual opção completa a frase com a grafia correta? “Pedro ficou em ___ antes do exame.”",
+      "options": [
+        "jejum",
+        "gejum",
+        "jejim",
+        "gejim"
+      ],
+      "correctIndex": 0,
+      "explanation": "“Jejum” é a grafia correta da palavra que nomeia um período sem comer.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 2,
+      "wrongExplanations": {
+        "1": "“Gejum” não é a grafia dessa palavra. O correto é “jejum”, com J no início.",
+        "2": "“Jejim” não é a grafia correta. A segunda sílaba de “jejum” é escrita com U.",
+        "3": "“Gejim” apresenta duas trocas incorretas. A palavra é escrita “jejum”, com J no início e U na segunda sílaba."
+      }
+    }
+  }
+}

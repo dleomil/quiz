@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "agent-run-receipt-v1",
+  "runId": "7903c739-862e-48dd-a37e-37fa07f2f66d",
+  "actor": "pedagogical_quality",
+  "requestedModel": "gpt-5.6-sol",
+  "reasoningEffort": "high",
+  "startedAt": "2026-11-03T15:09:07.137Z",
+  "testOnly": false,
+  "adapterSha256": "7f28b5d0d707f53bef7cb95bb68069ba78fec5c2cc97c5f2f50d24abdf6399e4",
+  "inputSha256": "d5b1c6d2b7e9974888e264609cc36f25a8a37676cf6f858f612fd3cc88b2dc38",
+  "transportVersion": "agent-output-transport-v1",
+  "contractSchemaSha256": "bc3176c18748e5ff2a1e4a093ff7740bb18fc9f23aacca4a2fe1ada979b7359a",
+  "transportSchemaSha256": "96a51903b8da4a9d54c3b939cec1b64a349096673fa511dac663fd6c1c6a87fe",
+  "completedAt": "2026-11-03T15:09:25.518Z",
+  "durationMs": 18381,
+  "result": "output-rejected",
+  "failureReason": "erro de execucao informado pela CLI: error, linha 3",
+  "contextSha256": "06ba61805c87b88e5423de263a411a2808944e5de9d0e85e0d727597b9af7b34",
+  "workSha256": "65c712336b27b19d9aa40b6a9afc4f1635a93ada47c7580e16222cba561f2e16",
+  "configurationSha256": "e5b7167338d38055b61784b4e822ac6a1049145070797bedd7075dc23adf4bce",
+  "approvals": [
+    {
+      "schemaVersion": "document-baseline-approval-v1",
+      "baselineSha256": "90874cd85522c0a2ee1e3bbf6e1943c261f9784494be5ad788aa8e8a1ee36f13",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd",
+      "evidenceRef": "https://github.com/dleomil/quiz/issues/401#issuecomment-6603289681",
+      "approvedBy": "dleomil",
+      "observedAt": "2026-11-03T12:03:16Z"
+    }
+  ],
+  "preflight": {
+    "cliVersion": "0.160.0",
+    "features": {
+      "shell_tool": false,
+      "shell_snapshot": false,
+      "apps": false,
+      "hooks": false,
+      "multi_agent": false,
+      "multi_agent_v2": false,
+      "plugins": false,
+      "remote_plugin": false,
+      "skill_mcp_dependency_install": false,
+      "skill_search": false,
+      "memories": false,
+      "goals": false,
+      "browser_use": false,
+      "browser_use_external": false,
+      "browser_use_full_cdp_access": false,
+      "computer_use": false,
+      "in_app_browser": false,
+      "in_app_chat": false,
+      "in_app_local_automation": false,
+      "image_generation": false,
+      "view_image": false,
+      "code_mode": false,
+      "code_mode_host": false,
+      "code_mode_only": false,
+      "artifact": false,
+      "workspace_dependencies": false,
+      "tool_suggest": false,
+      "step_model_switching": false,
+      "request_permissions_tool": false,
+      "auth_elicitation": false,
+      "realtime_conversation": false,
+      "daemon_auto_start": false,
+      "sleep_tool": false,
+      "agent_message_board": false,
+      "send_message_to_user_async": false,
+      "external_agent_memory_import": false,
+      "skip_host_skill_discovery": true
+    },
+    "mcpServerCount": 0,
+    "auth": "chatgpt-keyring",
+    "modelCatalogued": "gpt-5.6-sol",
+    "accountModelAccess": "not-yet-observed",
+    "skills": "disabled-and-context-checked"
+  },
+  "artifactSha256": null,
+  "usage": {
+    "input_tokens": 23007,
+    "cached_input_tokens": 0,
+    "output_tokens": 677
+  },
+  "modelInvocations": 1,
+  "wireSha256": null,
+  "captureId": "7903c739-862e-48dd-a37e-37fa07f2f66d",
+  "captureSha256": "e081651f79f37c07d322f4939b0d692a9ac811daf7e5fad3a7372ef87b3e882b",
+  "eventDiagnosis": {
+    "version": "codex-0.160.0-events-v3",
+    "accepted": false,
+    "reasonCode": "process_failure",
+    "reason": "erro de execucao informado pela CLI",
+    "completed": true,
+    "usage": {
+      "input_tokens": 23007,
+      "cached_input_tokens": 0,
+      "output_tokens": 677
+    },
+    "types": {
+      "thread.started": 1,
+      "item.completed:error": 2,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    },
+    "issues": [
+      {
+        "code": "process_failure",
+        "line": 3,
+        "eventType": "item.completed",
+        "itemType": "error",
+        "itemId": "item_1"
+      }
+    ],
+    "warnings": [
+      {
+        "code": "startup_config_1",
+        "line": 2,
+        "itemId": "item_0"
+      }
+    ]
+  },
+  "observedModel": null,
+  "subscriptionUsage": null,
+  "attempts": 1,
+  "corrections": 0,
+  "limitations": [
+    "Modelo e esforco solicitados fixados; identidade remota nao atestada pela CLI.",
+    "Disponibilidade no catalogo nao comprova acesso da conta.",
+    "Consumo da assinatura e cobranca nao informados pela CLI; sem estimativa por preco de API.",
+    "Tentativas contam invocacoes do runner; tentativas internas do servico nao informadas.",
+    "Recibo local e evidencia rastreavel, sem assinatura criptografica de identidade humana."
+  ],
+  "sha256": "94b7fe36976df8c0cef58c23c31563c41660ea645d2801780ec9e9e6e16837be"
+}

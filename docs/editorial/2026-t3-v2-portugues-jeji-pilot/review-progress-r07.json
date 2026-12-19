@@ -1,0 +1,33 @@
+{
+  "packageSha256": "a96a3ffcf411d760805b14b9c2ae6eca549fc7626f46451d187208754ce06f97",
+  "completed": 2,
+  "total": 2,
+  "reviews": [
+    {
+      "questionId": "T3F-PT-JEJI-010",
+      "pass": "pedagogical",
+      "decision": "adjustments_required",
+      "findings": [
+        {
+          "questionId": "T3F-PT-JEJI-010",
+          "criterion": "feedback",
+          "severity": "major",
+          "evidence": "A explicação da resposta correta justifica somente a grafia e o significado de “lojista”, embora o enunciado exija reconhecer que as três palavras da lista estão corretas. Ela não confirma nem explica “jejum” e “jiboia”.",
+          "recommendation": "Ajustar a explicação para justificar de forma curta e adequada ao 3º ano por que todas as três grafias da alternativa correta atendem ao enunciado, sem alterar o objetivo curricular."
+        }
+      ],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-pedagogical-r07-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-010",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-linguistic-r07-recovery.json",
+      "outputFile": null
+    }
+  ]
+}

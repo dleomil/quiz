@@ -156,7 +156,7 @@ try {
     /sem conclusao/,
   );
   assert(!fs.existsSync(path.join(directory, 'incompleto-original.json')));
-  rows[0].payload.agent_role = 'content_curator';
+  rows[0].payload.agent_role = 'unsupported_role';
   fs.writeFileSync(
     transcriptPath,
     rows.map((r) => JSON.stringify(r)).join('\n'),

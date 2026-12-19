@@ -1,0 +1,58 @@
+{
+  "scenarioId": "jeji-015-linguistic-r04",
+  "inputState": "complete",
+  "input": {
+    "workItemId": "444-jeji-015-linguistic-r04",
+    "contentSetId": "2026-t3-v2",
+    "subjectId": "portugues",
+    "topicId": "usos-de-je-ji",
+    "grade": "3-ano",
+    "academicYear": 2026,
+    "term": "t3",
+    "authorizedSkill": "distinguir-grafias-com-je-ji",
+    "sourceRef": {
+      "referenceId": "escola-2026-t3-final-novembro",
+      "section": "Português",
+      "topic": "usos-de-je-ji"
+    },
+    "questionVersion": 3,
+    "authorizedObjective": "Escolher a grafia correta de palavras com JE e JI",
+    "manifestState": "frozen",
+    "humanFreezeApproval": {
+      "approvedBy": "dleomil",
+      "approvedAt": "2026-11-02",
+      "evidenceRef": "https://github.com/dleomil/quiz/issues/401#issuecomment-6592047369"
+    },
+    "requestedPass": "linguistic",
+    "sourceStatus": "authorized",
+    "proposal": {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-015",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "cangica, girafa, laje",
+        "canjica, jirafa, laje",
+        "canjica, girafa, laje",
+        "canjica, girafa, lage"
+      ],
+      "correctIndex": 2,
+      "explanation": "A lista correta reúne canjica, girafa, laje. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 3,
+      "wrongExplanations": {
+        "0": "Na opção, “cangica” troca a letra J por G em “canjica”. A grafia correta é “canjica”.",
+        "1": "Na opção, “jirafa” troca a letra G por J em “girafa”. A grafia correta é “girafa”.",
+        "3": "Na opção, “lage” troca a letra J por G em “laje”. A grafia correta é “laje”."
+      }
+    }
+  }
+}

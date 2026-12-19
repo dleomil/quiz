@@ -5,6 +5,7 @@ const os = require('node:os');
 const { execFileSync, spawnSync } = require('node:child_process');
 const {
   validateBatch,
+  readState,
   validateReviews,
   validateApproval,
   validateDelivery,
@@ -21,6 +22,17 @@ const questions =
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const check = (value) => validateBatch(value, { policy, coverage }).errors;
 assert.deepEqual(check(questions), []);
+for (const [name, accepted] of [
+  ['js/data/curriculum-registry.js', true],
+  ['js/data/unregistered-content.js', false],
+]) {
+  const state = readState(
+    { names: [name], read: () => 'window.Metadata = {};' },
+    policy,
+  );
+  assert.equal(state.errors.length === 0, accepted, name);
+}
+
 assert.equal(applies('2026-t2-v1', policy), false);
 assert.equal(applies('2027-t1-v1', policy), true);
 assert.equal(applies('2026-t3-v2', policy), true);

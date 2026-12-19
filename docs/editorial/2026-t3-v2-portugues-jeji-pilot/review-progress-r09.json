@@ -1,0 +1,41 @@
+{
+  "packageSha256": "3ebf775c30cd6010d52b0804a55b12d8af71fe25d44270c2a2512f1da510a804",
+  "completed": 2,
+  "total": 2,
+  "reviews": [
+    {
+      "questionId": "T3F-PT-JEJI-010",
+      "pass": "pedagogical",
+      "decision": "adjustments_required",
+      "findings": [
+        {
+          "questionId": "T3F-PT-JEJI-010",
+          "criterion": "feedback",
+          "severity": "major",
+          "evidence": "O feedback do índice 0 afirma que “lojista” nomeia a pessoa que trabalha em uma loja. Essa formulação é ampla demais, pois nem toda pessoa que trabalha em loja é lojista, e diverge do enunciado, que se refere a quem tem uma loja.",
+          "recommendation": "Corrigir o feedback do índice 0 para explicar especificamente que “logista” está grafada incorretamente e que a forma correta é “lojista”, com J, sem generalizar o significado da palavra."
+        }
+      ],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-pedagogical-r09-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-010",
+      "pass": "linguistic",
+      "decision": "adjustments_required",
+      "findings": [
+        {
+          "questionId": "T3F-PT-JEJI-010",
+          "criterion": "Clareza, precisão semântica e coerência linguística do feedback",
+          "severity": "major",
+          "evidence": "O enunciado associa “lojista” a “quem tem uma loja”, mas o feedback 0 afirma que a palavra nomeia “a pessoa que trabalha em uma loja”. Trabalhar em uma loja não significa necessariamente ser lojista.",
+          "recommendation": "Harmonizar o feedback 0 com o sentido adotado no enunciado e na explicação, evitando apresentar qualquer pessoa que trabalhe em uma loja como lojista."
+        }
+      ],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-linguistic-r09-recovery.json",
+      "outputFile": null
+    }
+  ]
+}

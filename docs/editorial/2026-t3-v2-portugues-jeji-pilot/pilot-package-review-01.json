@@ -1,0 +1,604 @@
+{
+  "questions": [
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-001",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Complete a frase com a palavra escrita corretamente: “Lia encontrou um ___ de guardar os brinquedos.”",
+      "options": [
+        "jeito",
+        "geito",
+        "jeitto",
+        "geitto"
+      ],
+      "correctIndex": 0,
+      "explanation": "A palavra “jeito” é escrita com J no início e apenas um T. Por isso, ela completa a frase corretamente.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "1": "“Geito” está incorreta: nesta palavra, o som inicial é escrito com J. A forma correta é “jeito”.",
+        "2": "“Jeitto” está incorreta porque acrescenta um T. A forma correta tem apenas um T: “jeito”.",
+        "3": "“Geitto” apresenta dois problemas: usa G no início e acrescenta um T. Nesta palavra, a forma correta é “jeito”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-002",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Ana fez um passeio em um ___ por uma estrada de terra. Qual alternativa completa a frase com a grafia correta?",
+      "options": [
+        "gipe",
+        "jipe",
+        "jipi",
+        "gipi"
+      ],
+      "correctIndex": 1,
+      "explanation": "A palavra “jipe” é escrita com J no início e E no final.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "“Gipe” não é a grafia correta desse veículo. Nessa palavra, usamos J: “jipe”.",
+        "2": "“Jipi” termina com a letra errada. A grafia correta termina com E: “jipe”.",
+        "3": "“Gipi” tem duas letras incorretas. A palavra é escrita com J no início e E no final: “jipe”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-003",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Leia: “Nós vamos ao parque ___.” Qual opção completa a frase com a palavra que indica o dia atual e está escrita corretamente?",
+      "options": [
+        "oje",
+        "hoji",
+        "hoje",
+        "hoge"
+      ],
+      "correctIndex": 2,
+      "explanation": "A palavra “hoje” é escrita com H no início e J antes de E.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "“Oje” não está correta porque falta o H inicial da palavra “hoje”.",
+        "1": "“Hoji” não está correta porque a palavra “hoje” termina com JE, e não com JI.",
+        "3": "“Hoge” não está correta porque “hoje” é escrita com J. O G pode representar esse som em outras palavras, mas não nesta."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-004",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No zoológico, Bia viu uma cobra grande. Qual alternativa completa a frase com o nome do animal escrito corretamente? “A ___ estava enrolada em um galho.”",
+      "options": [
+        "giboia",
+        "jibóia",
+        "gibóia",
+        "jiboia"
+      ],
+      "correctIndex": 3,
+      "explanation": "A forma correta é “jiboia”. Nesta palavra, o som inicial é escrito com JI, e a grafia atual não leva acento. Em outras palavras, um som parecido também pode ser representado por G.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "“Giboia” não é a grafia correta dessa palavra. Embora G antes de I possa representar um som parecido em outras palavras, jiboia começa com JI.",
+        "1": "“Jibóia” tem um acento que não faz parte da grafia atual. O correto é jiboia, sem acento.",
+        "2": "“Gibóia” troca o J inicial por G e acrescenta um acento que não faz parte da grafia atual. O correto é jiboia."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-005",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Depois de brincar no quintal, Caio deixou os tênis cheios de ___. Qual opção completa a frase com a grafia correta?",
+      "options": [
+        "sujeira",
+        "sugeira",
+        "sujeirra",
+        "sugeirra"
+      ],
+      "correctIndex": 0,
+      "explanation": "A palavra “sujeira” é escrita com J: su-jei-ra. Essa é a grafia correta dessa palavra.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "1": "“Sugeira” não é a grafia correta. Nessa palavra, usamos J: sujeira.",
+        "2": "“Sujeirra” tem um R a mais. A forma correta é sujeira, com apenas um R.",
+        "3": "“Sugeirra” troca o J por G e ainda acrescenta um R. A forma correta é sujeira."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-006",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Na festa, Bia provou um doce de milho e quis escrever o nome dele no caderno. Qual opção apresenta a grafia correta?",
+      "options": [
+        "cangica",
+        "canjica",
+        "canjeca",
+        "canjissa"
+      ],
+      "correctIndex": 1,
+      "explanation": "Canjica é escrita com J antes de I e com C na última sílaba. Essa observação vale para esta palavra, pois outras palavras podem usar G para representar som semelhante.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "Cangica não é a grafia correta. O nome desse doce é escrito com J antes de I: canjica.",
+        "2": "Canjeca troca o I por E. A forma correta é canjica, com JI.",
+        "3": "Canjissa troca o C por SS. A palavra correta é canjica, com C na última sílaba."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-007",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Durante a reforma, o pedreiro terminou a estrutura plana de concreto sobre a garagem. Qual opção apresenta a grafia correta do nome dessa estrutura?",
+      "options": [
+        "lage",
+        "laji",
+        "laje",
+        "lajé"
+      ],
+      "correctIndex": 2,
+      "explanation": "A palavra laje é escrita com j e termina com e. Nesta palavra, o som de “je” é representado por j; em outras palavras, esse som também pode ser representado por g.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "“Lage” troca o j por g. Nesta palavra, a grafia correta é laje.",
+        "1": "“Laji” termina com i, mas essa palavra termina com e: laje.",
+        "3": "“Lajé” usa um acento que não faz parte da grafia dessa palavra. O correto é laje."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-008",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Na feira, Rui escolheu um alimento verde e de sabor amargo. Qual opção completa a frase com a grafia correta? “Rui comprou um ___ para o almoço.”",
+      "options": [
+        "giló",
+        "jilô",
+        "gilô",
+        "jiló"
+      ],
+      "correctIndex": 3,
+      "explanation": "Jiló é escrito com J no início e recebe acento agudo no ó final.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "Nesta palavra, o som inicial é representado pela letra J, não pela letra G. A grafia correta é jiló.",
+        "1": "A letra inicial está correta, mas o final deve receber acento agudo no ó. A grafia correta é jiló.",
+        "2": "Nesta palavra, o início é escrito com J, e o ó final recebe acento agudo. A grafia correta é jiló."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-009",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No quintal de Sofia, há uma árvore que dá laranjas. Qual opção apresenta o nome dessa árvore escrito corretamente?",
+      "options": [
+        "laranjeira",
+        "larangeira",
+        "laranjera",
+        "laranjueira"
+      ],
+      "correctIndex": 0,
+      "explanation": "A palavra correta é “laranjeira”. Nessa palavra, usamos J e a sequência EIRA: laranjeira.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "1": "“Larangeira” não é a grafia correta. Nessa palavra, o som de JE é representado pela letra J: laranjeira.",
+        "2": "“Laranjera” não é a grafia correta porque falta a letra I na sequência EIRA: laranjeira.",
+        "3": "“Laranjueira” não é a grafia correta porque tem uma letra U que não faz parte da palavra: laranjeira."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-010",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Marina é dona de uma loja de brinquedos e atende os clientes. Qual opção apresenta a palavra que nomeia essa profissional com a grafia correta?",
+      "options": [
+        "logista",
+        "lojista",
+        "lojissta",
+        "logissta"
+      ],
+      "correctIndex": 1,
+      "explanation": "A palavra correta é “lojista”, escrita com J. Ela pertence à mesma família de “loja” e nomeia a pessoa responsável por uma loja.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "“Logista” não é a grafia correta neste caso. A palavra “lojista” pertence à mesma família de “loja” e é escrita com J.",
+        "2": "“Lojissta” tem um S a mais. Em “lojista”, a parte final é escrita com apenas um S.",
+        "3": "“Logissta” apresenta dois erros: usa G no lugar de J e duplica o S. A forma correta é “lojista”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-011",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No pomar, Lara viu uma árvore que produz pequenas frutas vermelhas usadas para enfeitar bolos. Qual opção completa a frase com a grafia correta? “Lara fotografou uma ___.”",
+      "options": [
+        "serejeira",
+        "ceregeira",
+        "cerejeira",
+        "seregeira"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cerejeira é escrita com C no início e J no trecho “je”: ce-re-jei-ra.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "A palavra não começa com S. A grafia correta começa com C: cerejeira.",
+        "1": "Nesta palavra, o trecho “je” é escrito com J, e não com G: cerejeira.",
+        "3": "Essa forma troca duas letras. Cerejeira começa com C e usa J no trecho “je”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-012",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Davi gostou do prato de milho servido no almoço. Qual opção completa o bilhete com a grafia correta? “Gostei da ___!”",
+      "options": [
+        "cangiquinha",
+        "canjequinha",
+        "cangequinha",
+        "canjiquinha"
+      ],
+      "correctIndex": 3,
+      "explanation": "Canjiquinha é escrita com JI. Nessa palavra, usa-se J, embora G possa representar um som parecido em outras palavras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "Cangiquinha não é a grafia correta. Nesta palavra, a sílaba “ji” é escrita com J: canjiquinha.",
+        "1": "Canjequinha troca o I por E. A palavra correta tem a sílaba “ji”: canjiquinha.",
+        "2": "Cangequinha troca JI por GE. A forma correta é canjiquinha, com JI."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-013",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Antes de fazer um exame, Pedro passou algumas horas sem comer. Qual opção completa a frase com a grafia correta? “Pedro ficou em ___ antes do exame.”",
+      "options": [
+        "jejum",
+        "gejum",
+        "jejim",
+        "gejim"
+      ],
+      "correctIndex": 0,
+      "explanation": "“Jejum” é a grafia correta da palavra que nomeia um período sem comer.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 2,
+      "wrongExplanations": {
+        "1": "“Gejum” não é a grafia dessa palavra. O correto é “jejum”, com J no início.",
+        "2": "“Jejim” não é a grafia correta. A segunda sílaba de “jejum” é escrita com U.",
+        "3": "“Gejim” apresenta duas trocas incorretas. A palavra é escrita “jejum”, com J no início e U na segunda sílaba."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-014",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Miguel leu uma história sobre uma cobra e escreveu: “A personagem era uma ___.” Qual opção completa a frase com a grafia correta?",
+      "options": [
+        "giboia",
+        "jiboia",
+        "jibóia",
+        "jiboa"
+      ],
+      "correctIndex": 1,
+      "explanation": "A grafia correta é “jiboia”, com JI e sem acento.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "“Giboia” não está correta. Nesse nome de cobra, a palavra começa com JI: “jiboia”.",
+        "2": "“Jibóia” não está correta na ortografia atual. A palavra “jiboia” é escrita sem acento.",
+        "3": "“Jiboa” não está correta porque falta a letra I depois de B. A forma correta é “jiboia”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-015",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Marta preparou para o almoço um alimento roxo assado. Qual opção completa a frase com a grafia correta? “Marta colocou a ___ no forno.”",
+      "options": [
+        "beringela",
+        "berinjella",
+        "berinjela",
+        "berinjéla"
+      ],
+      "correctIndex": 2,
+      "explanation": "Berinjela é escrita com J antes de E e não recebe acento.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "Em “beringela”, foi usado G no lugar de J. A grafia correta dessa palavra é “berinjela”.",
+        "1": "Em “berinjella”, há um L a mais. A grafia correta é “berinjela”, com apenas um L.",
+        "3": "Em “berinjéla”, o acento foi colocado indevidamente. A palavra “berinjela” não recebe acento."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-016",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Durante o passeio, a família viajou de ___ por uma estrada de terra. Qual opção completa a frase com a grafia correta?",
+      "options": [
+        "gipe",
+        "jipi",
+        "gipi",
+        "jipe"
+      ],
+      "correctIndex": 3,
+      "explanation": "A palavra “jipe” é escrita com J no início e E no final.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "“Gipe” não é a grafia correta. Nessa palavra, usamos J no início: “jipe”.",
+        "1": "“Jipi” começa com a letra correta, mas termina com I. A forma correta termina com E: “jipe”.",
+        "2": "“Gipi” apresenta dois erros: a palavra começa com J e termina com E. A grafia correta é “jipe”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-017",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Depois do almoço, a família deixou um dinheiro a mais para agradecer o bom atendimento. Qual opção completa a frase com a grafia correta? “A família deixou uma ___ para o garçom.”",
+      "options": [
+        "gorjeta",
+        "gorgeta",
+        "gorjita",
+        "gorjéta"
+      ],
+      "correctIndex": 0,
+      "explanation": "A palavra correta é “gorjeta”. Nesta palavra, a sílaba “je” é escrita com J e E: gor-je-ta.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "1": "“Gorgeta” não é a grafia correta. Embora G também possa representar esse som em outras palavras, neste caso escrevemos “gorjeta”, com J.",
+        "2": "“Gorjita” troca o E da sílaba “je” por I. A forma correta é “gorjeta”.",
+        "3": "“Gorjéta” tem um acento que essa palavra não recebe. A grafia correta é “gorjeta”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-018",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "A turma montou o cardápio da quermesse. Como deve ser escrito o nome do doce de milho servido em tigelas?",
+      "options": [
+        "cangica",
+        "canjica",
+        "canjissa",
+        "canjicha"
+      ],
+      "correctIndex": 1,
+      "explanation": "A grafia correta é “canjica”. Nessa palavra, o som da sílaba “ji” é representado pela letra J.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "“Cangica” não é a grafia correta. Na palavra “canjica”, a sílaba “ji” é escrita com J.",
+        "2": "“Canjissa” não é a grafia correta. O nome do doce é escrito com J e termina em “ica”: “canjica”.",
+        "3": "“Canjicha” não é a grafia correta. Depois de “canji”, a palavra termina em “ca”: “canjica”."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-019",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Na aula de Arte, Leo organizou as figuras com cuidado. A professora olhou o cartaz e disse: “O trabalho ficou ___.” Qual opção completa a frase com a grafia correta?",
+      "options": [
+        "geitoso",
+        "jitoso",
+        "jeitoso",
+        "gitoso"
+      ],
+      "correctIndex": 2,
+      "explanation": "Jeitoso vem de jeito e conserva a grafia com J e EI: J-E-I-T-O-S-O.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "Nesta palavra, o início é escrito com J, como em jeito: jeitoso.",
+        "1": "Essa forma omite a letra E. Em jeitoso, a sequência inicial correta é JEI.",
+        "3": "Essa forma usa G no lugar de J e também omite a letra E. A palavra correta começa com JEI: jeitoso."
+      },
+      "topicName": "Usos de JE/JI"
+    },
+    {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-020",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "Em um jogo de ortografia, quatro crianças escreveram o nome de um alimento conhecido pelo sabor amargo. Qual opção apresenta a grafia correta?",
+      "options": [
+        "giló",
+        "jilo",
+        "gilô",
+        "jiló"
+      ],
+      "correctIndex": 3,
+      "explanation": "Jiló é a grafia correta: essa palavra começa com J e recebe acento agudo no ó final. Em outras palavras, o mesmo som inicial também pode ser representado pela letra G.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 1,
+      "wrongExplanations": {
+        "0": "“Giló” não é a grafia convencional dessa palavra. Embora G possa representar esse som em outras palavras, aqui se usa J: jiló.",
+        "1": "Em “jilo”, falta o acento agudo na última sílaba. A forma correta é jiló.",
+        "2": "“Gilô” troca J por G e usa acento circunflexo. Nesta palavra, a forma correta é jiló."
+      },
+      "topicName": "Usos de JE/JI"
+    }
+  ]
+}
