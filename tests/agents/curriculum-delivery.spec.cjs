@@ -194,6 +194,38 @@ try {
   );
   assert.equal(prepared.status, 0, prepared.stderr);
   assert.deepEqual(JSON.parse(prepared.stdout), proposed);
+  const raceFile = path.join(sourceDir, 'substituida.txt');
+  fs.writeFileSync(raceFile, 'Conteúdo conferido.');
+  const racePath = fs.realpathSync(raceFile);
+  const statSync = fs.statSync;
+  const fstatSync = fs.fstatSync;
+  let replaced = false;
+  const replace = () => {
+    if (replaced) return;
+    replaced = true;
+    fs.renameSync(raceFile, raceFile + '.original');
+    fs.writeFileSync(raceFile, 'Arquivo substituído.');
+  };
+  try {
+    fs.statSync = (...args) => {
+      const stat = statSync(...args);
+      if (args[0] === racePath) replace();
+      return stat;
+    };
+    fs.fstatSync = (...args) => {
+      const stat = fstatSync(...args);
+      replace();
+      return stat;
+    };
+    assert.equal(
+      prepareSource(raceFile).source.sha256,
+      crypto.createHash('sha256').update('Conteúdo conferido.').digest('hex'),
+    );
+    assert.equal(replaced, true);
+  } finally {
+    fs.statSync = statSync;
+    fs.fstatSync = fstatSync;
+  }
   assert.equal(
     fs.readFileSync(sourceFile, 'utf8'),
     'Trecho escolar sintético.',

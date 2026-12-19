@@ -11,23 +11,28 @@ function readSource(file, projectRoot = path.resolve(__dirname, '..')) {
   const relative = path.relative(fs.realpathSync(projectRoot), file);
   if (!relative.startsWith('..' + path.sep) && !path.isAbsolute(relative))
     throw new Error('Mantenha a fonte escolar fora do repositório.');
-  const stat = fs.statSync(file);
-  if (!stat.isFile()) throw new Error('A fonte deve ser um arquivo.');
-  if (stat.size > 48000)
-    throw new Error('Selecione um trecho autorizado de até 48 KB.');
-  const bytes = fs.readFileSync(file);
-  if (bytes.length > 48000)
-    throw new Error('Selecione um trecho autorizado de até 48 KB.');
-  const text = new TextDecoder('utf-8', {
-    fatal: true,
-    ignoreBOM: true,
-  }).decode(bytes);
-  if (!text.trim()) throw new Error('Fonte escolar vazia.');
-  return {
-    path: file,
-    sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
-    text,
-  };
+  const fd = fs.openSync(file, 'r');
+  try {
+    const stat = fs.fstatSync(fd);
+    if (!stat.isFile()) throw new Error('A fonte deve ser um arquivo.');
+    if (stat.size > 48000)
+      throw new Error('Selecione um trecho autorizado de até 48 KB.');
+    const bytes = fs.readFileSync(fd);
+    if (bytes.length > 48000)
+      throw new Error('Selecione um trecho autorizado de até 48 KB.');
+    const text = new TextDecoder('utf-8', {
+      fatal: true,
+      ignoreBOM: true,
+    }).decode(bytes);
+    if (!text.trim()) throw new Error('Fonte escolar vazia.');
+    return {
+      path: file,
+      sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
+      text,
+    };
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 function prepareSource(file, version, projectRoot) {
   if (!/\.(?:txt|md|text|utf8)$/i.test(file))
