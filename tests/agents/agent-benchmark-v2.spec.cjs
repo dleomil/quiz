@@ -9,7 +9,9 @@ const { initializeProfile } = require('../../scripts/agent-auth.cjs');
 const { readBytes } = require('../../scripts/agent-event-capture.cjs');
 const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-benchmark-v2-'));
 try {
-  const root = fixtureRepository(path.resolve(__dirname, '../..'), directory);
+  const root = fixtureRepository(path.resolve(__dirname, '../..'), directory, {
+    historicalEvaluation: true,
+  });
   const e = require(path.join(root, 'scripts/agent-evaluation.cjs'));
   const b = require(path.join(root, 'scripts/agent-evaluation-benchmark.cjs'));
   const { workFor } = require(

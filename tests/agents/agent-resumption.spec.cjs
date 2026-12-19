@@ -9,7 +9,9 @@ const { initializeProfile } = require('../../scripts/agent-auth.cjs');
 const { makeReceipt } = require('../../scripts/agent-run-receipt.cjs');
 const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-resumption-'));
 try {
-  const root = fixtureRepository(path.resolve(__dirname, '../..'), directory);
+  const root = fixtureRepository(path.resolve(__dirname, '../..'), directory, {
+    historicalEvaluation: true,
+  });
   const e = require(path.join(root, 'scripts/agent-evaluation.cjs'));
   const { workFor } = require(
     path.join(root, 'scripts/agent-evaluation-cases.cjs'),
