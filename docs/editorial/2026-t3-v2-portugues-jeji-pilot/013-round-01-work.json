@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "agent-work-v1",
+  "id": "444-jeji-round-01-013",
+  "objective": "Criar uma questão original sobre JE/JI para o 3º ano. Identificador obrigatório T3F-PT-JEJI-013. Explorar a palavra jejum em contexto curto e natural. Propor quatro alternativas de grafia, uma única correta, correctIndex 0, explicação correta e justificativa individual de cada erro. Evitar frases artificiais, ambiguidade, dicas que revelem a resposta e repetição de outros itens. Não usar a presença de J como regra universal para sons JE/JI; G também pode representar esses sons em outras palavras. Erros ortográficos são permitidos somente como distratores deliberados, claramente corrigidos no feedback.",
+  "baseCommit": "bb005a15575374addc7f6048e76ac5734d00cc95",
+  "role": "content-curator",
+  "subjectId": "portugues",
+  "curriculumCycle": "2026-t3",
+  "dependencies": [
+    "https://github.com/dleomil/quiz/issues/444"
+  ],
+  "documents": [
+    {
+      "id": "agents",
+      "version": "1.0.0",
+      "sha256": "fd4addcce96c418ff7f944d09cb387f8517a5bfb0752182aaccebc91dcb4b18b",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--agents--content-curator-agent",
+      "version": "1.0.0",
+      "sha256": "9fd68d3c3bbff37e3a531d297fefabf932048a30fbbada4a9363ecb9ece3dbf5",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--architecture--target-architecture",
+      "version": "1.1.0",
+      "sha256": "913f779600d4d52e05e80d5831be2dd5f9dde194f74f41a8bb9dc64d02b37b74",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--harness--content-update-quality-gates",
+      "version": "1.2.0",
+      "sha256": "7a7df410e7e42c6029a5ea9a59f202cc2889d98a54c2552daad181233af61d6b",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--harness--pedagogical-regression-corpus",
+      "version": "1.0.0",
+      "sha256": "afd400c459b6d3d774db56df0346e87f57dba04f1ec561a648fa0aa957c1c5f8",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--product--product-scope-and-principles",
+      "version": "1.1.0",
+      "sha256": "2ca057426622539481ef63d482ff911ad518ffe8e7aae1da8399cd3c8d131e9a",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--specs--agent-context-and-auth",
+      "version": "1.0.0",
+      "sha256": "fc42d84c8a97c245ba20bfa868ff2cd2ba2b4575746d63ce1df22206c146756e",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--specs--content-delivery-contract",
+      "version": "2.1.0",
+      "sha256": "0e519a2656eab8e7b67211730b225b22760c68147b4f860a0337b91f1aca9b78",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--specs--editorial-agent-output-contract",
+      "version": "2.0.0",
+      "sha256": "654b7c89ff30fc95a5db6a7516b62fa286639f0137e7583e960099fb33a79131",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--specs--final-exams-november-2026-intake",
+      "version": "1.0.1",
+      "sha256": "13723530648377fb5f095d9af2a316f34e063597b0d2f4d0bb65b63f80f06523",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    }
+  ],
+  "requirements": [
+    "Respeitar o objetivo curricular congelado, com humanApprovalRequired true.",
+    "Usar o ID e correctIndex solicitados e os metadados da entrada, sem campos extras.",
+    "Garantir linguagem infantil correta e feedback explicativo para todas as alternativas.",
+    "Não reproduzir material protegido nem usar ferramentas."
+  ],
+  "validExamples": [
+    "Contexto cotidiano curto que permite avaliar uma grafia e explicar a escolha."
+  ],
+  "invalidExamples": [
+    "Enunciado que já mostra a grafia correta e depois pede que a criança a escolha.",
+    "Alternativas equivalentes ou instrução para escolher erro sem informar essa intenção.",
+    "Nao repetir estes enunciados ja preparados: Complete a frase com a palavra escrita corretamente: “Lia encontrou um ___ de guardar os brinquedos.” | Ana fez um passeio em um ___ por uma estrada de terra. Qual alternativa completa a frase com a grafia correta? | Leia: “Nós vamos ao parque ___.” Qual opção completa a frase com a palavra que indica o dia atual e está escrita corretamente? | No zoológico, Bia viu uma cobra grande. Qual alternativa completa a frase com o nome do animal escrito corretamente? “A ___ estava enrolada em um galho.” | Depois de brincar no quintal, Caio deixou os tênis cheios de ___. Qual opção completa a frase com a grafia correta? | Na festa, Bia provou um doce de milho e quis escrever o nome dele no caderno. Qual opção apresenta a grafia correta? | Durante a reforma, o pedreiro terminou a estrutura plana de concreto sobre a garagem. Qual opção apresenta a grafia correta do nome dessa estrutura? | Na feira, Rui escolheu um alimento verde e de sabor amargo. Qual opção completa a frase com a grafia correta? “Rui comprou um ___ para o almoço.” | No quintal de Sofia, há uma árvore que dá laranjas. Qual opção apresenta o nome dessa árvore escrito corretamente? | Marina é dona de uma loja de brinquedos e atende os clientes. Qual opção apresenta a palavra que nomeia essa profissional com a grafia correta? | No pomar, Lara viu uma árvore que produz pequenas frutas vermelhas usadas para enfeitar bolos. Qual opção completa a frase com a grafia correta? “Lara fotografou uma ___.” | Davi gostou do prato de milho servido no almoço. Qual opção completa o bilhete com a grafia correta? “Gostei da ___!”"
+  ],
+  "allowedPaths": [],
+  "acceptanceCriteria": [
+    "Proposta content-v1 completa no schema, reviewStatus draft e decisão com pendência humana."
+  ],
+  "commands": [],
+  "evidence": [
+    "baseline documental aprovado no comentário 6592047369"
+  ],
+  "independentVerifier": "pedagogical-quality-em-passagens-separadas",
+  "stopConditions": [
+    "Manifesto não congelado, fonte ambígua, isolamento não comprovado ou dúvida factual não resolvida."
+  ],
+  "rollback": "Preservar a evidência e descartar a proposta sem alterar runtime."
+}

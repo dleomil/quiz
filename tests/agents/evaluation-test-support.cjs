@@ -21,7 +21,7 @@ percent = total === 0 ? 0 : Math.round(correct * 100 / total)
 Falhas
 Entrada vazia produz zeros. Entrada inválida causa TypeError.
 `;
-function fakeCli(directory, root, mode = 'ok') {
+function fakeCli(directory, root, mode = 'ok', authHome) {
   const target = path.join(directory, `codex-evaluation-${mode}.cjs`);
   const hostPath = path.join(directory, 'codex-code-mode-host');
   if (mode === 'no-host' && fs.existsSync(hostPath)) fs.unlinkSync(hostPath);
@@ -42,7 +42,7 @@ function fakeCli(directory, root, mode = 'ok') {
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
 const args=process.argv.slice(2).filter(arg=>arg!=='--no-daemon'), mode=${JSON.stringify(mode)};
 ${SCHEMA_GUARD}
-if(args[0]==='--version'){console.log('codex-cli 0.160.0');process.exit(0);}
+if(args[0]==='--version'){console.log('codex-cli 0.167.1');process.exit(0);}
 if(args[0]==='login'){console.log('Logged in using ChatGPT');process.exit(mode==='no-login'?1:0);}
 if(args[0]==='features'){for(const name of ${JSON.stringify(DISABLED_FEATURES)})console.log(name+' stable false');console.log('skip_host_skill_discovery beta true');process.exit(0);}
 if(args[0]==='mcp'){console.log('[]');process.exit(0);}
@@ -63,7 +63,7 @@ fs.appendFileSync(${JSON.stringify(record)},JSON.stringify({model:args[args.inde
 console.log(JSON.stringify({type:'thread.started',thread_id:'fixture-thread'}));
 if(mode==='startup-warnings'){
  const {startupMessages}=require(${JSON.stringify(path.join(root, 'scripts/agent-cli-events.cjs'))});
- for(const [index,message] of startupMessages(process.env.CODEX_HOME).entries())console.log(JSON.stringify({type:'item.completed',item:{id:'warn_'+index,type:'error',message}}));
+ for(const [index,message] of startupMessages(${JSON.stringify(authHome)}).entries())console.log(JSON.stringify({type:'item.completed',item:{id:'warn_'+index,type:'error',message}}));
 }
 console.log(JSON.stringify({type:'turn.started'}));
 console.log(JSON.stringify({type:'item.updated',item:{id:'plan_0',type:'todo_list',items:[{text:'Conferir fonte.',completed:true}]}}));

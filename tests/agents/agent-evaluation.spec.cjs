@@ -13,7 +13,27 @@ const directory = fs.mkdtempSync(
   path.join(os.tmpdir(), 'quiz-evaluation-unit-'),
 );
 try {
-  const root = fixtureRepository(original, directory);
+  const divergentRoot = fixtureRepository(
+    original,
+    path.join(directory, 'divergent'),
+  );
+  const divergentEvaluation = require(
+    path.join(divergentRoot, 'scripts/agent-evaluation.cjs'),
+  );
+  const divergentHome = initializeProfile(
+    path.join(directory, 'divergent-auth'),
+  );
+  assert.throws(
+    () => divergentEvaluation.initialize(divergentHome, divergentRoot, true),
+    /baseline atual mudou; revisar comparacao antes de medir/,
+  );
+  assert.equal(
+    fs.existsSync(path.join(divergentHome, 'quiz-evaluations')),
+    false,
+  );
+  const root = fixtureRepository(original, directory, {
+    historicalEvaluation: true,
+  });
   const evaluation = require(path.join(root, 'scripts/agent-evaluation.cjs'));
   const { workFor } = require(
     path.join(root, 'scripts/agent-evaluation-cases.cjs'),
@@ -110,6 +130,26 @@ try {
   );
   assert.throws(() => evaluation.initialize(home, root, true), /EEXIST/);
   const configuration = evaluation.loadPlan(root);
+  assert.deepEqual(configuration.plan.variants['editorial-current'], {
+    model: 'gpt-5.6-sol',
+    effort: 'high',
+  });
+  const specFile = path.join(root, configuration.plan.sourceSpec.path);
+  const historicalSpec = fs.readFileSync(specFile);
+  assert.deepEqual(
+    historicalSpec,
+    execFileSync(
+      'git',
+      [
+        'show',
+        `${configuration.plan.sourceSpec.commit}:${configuration.plan.sourceSpec.path}`,
+      ],
+      { cwd: root },
+    ),
+  );
+  fs.appendFileSync(specFile, '\nAlteracao ficticia da especificacao.\n');
+  assert.throws(() => evaluation.loadPlan(root), /mudou/);
+  fs.writeFileSync(specFile, historicalSpec);
   const tickets = [];
   function consume(slot, syntheticOutput = false) {
     const { work, document } = workFor(slot, configuration, root);

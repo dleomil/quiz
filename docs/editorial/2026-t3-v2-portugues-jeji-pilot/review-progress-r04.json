@@ -1,0 +1,87 @@
+{
+  "packageSha256": "ba4be9c0b475380f4eec7456bde9eb0789ed0b05199d3e733ee9f0e2e0104304",
+  "completed": 8,
+  "total": 8,
+  "reviews": [
+    {
+      "questionId": "T3F-PT-JEJI-013",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/013-pedagogical-r04-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-013",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/013-linguistic-r04-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-014",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/014-pedagogical-r04-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-014",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/014-linguistic-r04-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-015",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/015-pedagogical-r04-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-015",
+      "pass": "linguistic",
+      "decision": "adjustments_required",
+      "findings": [
+        {
+          "questionId": "T3F-PT-JEJI-015",
+          "criterion": "Pontuação, concordância e naturalidade da explicação para o 3º ano",
+          "severity": "minor",
+          "evidence": "Em “A lista correta reúne canjica, girafa, laje.”, a enumeração sem conjunção final e a ausência de “as palavras” tornam a frase pouco natural no contexto didático.",
+          "recommendation": "Ajustar a frase para uma enumeração natural, por exemplo: “A lista correta reúne as palavras canjica, girafa e laje.”"
+        }
+      ],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/015-linguistic-r04-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-017",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/017-pedagogical-r04-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-017",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/017-linguistic-r04-recovery.json",
+      "outputFile": null
+    }
+  ]
+}

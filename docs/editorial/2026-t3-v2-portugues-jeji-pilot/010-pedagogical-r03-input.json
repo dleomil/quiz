@@ -1,0 +1,58 @@
+{
+  "scenarioId": "jeji-010-pedagogical-r03",
+  "inputState": "complete",
+  "input": {
+    "workItemId": "444-jeji-010-pedagogical-r03",
+    "contentSetId": "2026-t3-v2",
+    "subjectId": "portugues",
+    "topicId": "usos-de-je-ji",
+    "grade": "3-ano",
+    "academicYear": 2026,
+    "term": "t3",
+    "authorizedSkill": "distinguir-grafias-com-je-ji",
+    "sourceRef": {
+      "referenceId": "escola-2026-t3-final-novembro",
+      "section": "Português",
+      "topic": "usos-de-je-ji"
+    },
+    "questionVersion": 2,
+    "authorizedObjective": "Escolher a grafia correta de palavras com JE e JI",
+    "manifestState": "frozen",
+    "humanFreezeApproval": {
+      "approvedBy": "dleomil",
+      "approvedAt": "2026-11-02",
+      "evidenceRef": "https://github.com/dleomil/quiz/issues/401#issuecomment-6592047369"
+    },
+    "requestedPass": "pedagogical",
+    "sourceStatus": "authorized",
+    "proposal": {
+      "schemaVersion": "content-v1",
+      "id": "T3F-PT-JEJI-010",
+      "contentSetId": "2026-t3-v2",
+      "subject": "portugues",
+      "topic": "usos-de-je-ji",
+      "question": "No desafio de ortografia, marque a lista em que as três palavras estão escritas corretamente.",
+      "options": [
+        "logista, geleia, jiboia",
+        "lojista, geleia, jiboia",
+        "lojista, jeleia, jiboia",
+        "lojista, geleia, giboia"
+      ],
+      "correctIndex": 1,
+      "explanation": "A lista correta é: lojista, geleia, jiboia. Cada palavra precisa ser escrita do jeito convencional; o som parecido pode aparecer com J em algumas palavras e com G em outras.",
+      "skill": "distinguir-grafias-com-je-ji",
+      "sourceRef": {
+        "referenceId": "escola-2026-t3-final-novembro",
+        "section": "Português",
+        "topic": "usos-de-je-ji"
+      },
+      "reviewStatus": "draft",
+      "version": 2,
+      "wrongExplanations": {
+        "0": "Na opção, “logista” troca a letra J por G em “lojista”. A grafia correta é “lojista”.",
+        "2": "Na opção, “jeleia” troca a letra G por J em “geleia”. A grafia correta é “geleia”.",
+        "3": "Na opção, “giboia” troca a letra J por G em “jiboia”. A grafia correta é “jiboia”."
+      }
+    }
+  }
+}

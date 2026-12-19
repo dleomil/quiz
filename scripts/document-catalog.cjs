@@ -133,6 +133,12 @@ function governance(root) {
   return JSON.parse(readSource(root, GOVERNANCE_PATH));
 }
 
+function skillName(name) {
+  return /^\.agents\/skills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/SKILL\.md$/.exec(
+    name,
+  )?.[1];
+}
+
 function classify(name, rule, normativePaths) {
   const historical = name.startsWith('docs/audits/');
   const normative = !historical && (Boolean(rule) || normativePaths.has(name));
@@ -151,7 +157,7 @@ function classify(name, rule, normativePaths) {
       ? 'historical'
       : normative
         ? 'baseline-pending'
-        : kind === 'readme'
+        : kind === 'readme' || skillName(name)
           ? 'informative'
           : 'unclassified',
   };
@@ -191,6 +197,7 @@ function synchronize(root, oldCatalog, guidelines) {
     const hash = sha256(readSource(root, name));
     const changed = Boolean(old && old.sha256 !== hash);
     const classification = classify(name, rule, normativePaths);
+    const skill = skillName(name);
     const version =
       old?.version ??
       rule?.version ??
@@ -198,7 +205,9 @@ function synchronize(root, oldCatalog, guidelines) {
     return {
       id:
         old?.id ||
-        name.replace(/\.md$/, '').replaceAll('/', '--').toLowerCase(),
+        (skill
+          ? 'skill-' + skill
+          : name.replace(/\.md$/, '').replaceAll('/', '--').toLowerCase()),
       path: name,
       kind: old?.kind || classification.kind,
       owner:

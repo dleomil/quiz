@@ -12,7 +12,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "npm run test:task-callback && npm run validate:agents && npm run test:agent-records && npm run test:record-ledger && npm run test:agent-context && npm run test:editorial-runner && npm run test:writer-runner && npm run test:agent-evaluation && npm run test:branch-policy && npm run test:codex-safe-git && npm run test:github-pr-ruleset && npm run validate:documents && npm run test:documents && npm run validate:guidelines && npm run test:guidelines && npm run validate:mcp-governance && npm run test:mcp-governance && npm run validate:content && npm run test:content && npm run validate:delivery && npm run test:delivery && npm run test:frontend-security && npm run test:pedagogical-regression && npm run test:ui:content-session && npm run test:ui:t3-pilot-draft && npm run test:ui:dark-mode && npm run test:ui:critical-rules && npm run test:ui:trimester-history-selector && npm run test:ui:question-count-selector && npm run test:ui:geography-language-audit && npm run test:ui:english-language-audit && npm run test:ui:portuguese-language-audit && npm run test:ui:history-language-audit && npm run test:ui:english-t3-bilingual && npm run test:ui:content-delivery-pilot && npm run test:ui:panel-base",
+    "test": "npm run test:task-callback && npm run validate:agents && npm run test:agent-records && npm run test:record-ledger && npm run test:agent-context && npm run test:editorial-runner && npm run test:writer-runner && npm run test:agent-evaluation && npm run test:branch-policy && npm run test:codex-safe-git && npm run test:github-pr-ruleset && npm run validate:documents && npm run test:documents && npm run validate:guidelines && npm run test:guidelines && npm run validate:mcp-governance && npm run test:mcp-governance && npm run validate:content && npm run test:content && npm run validate:delivery && npm run test:delivery && npm run test:frontend-security && npm run test:pedagogical-regression && npm run test:ui:content-session && npm run test:ui:t3-pilot-draft && npm run test:ui:dark-mode && npm run test:ui:critical-rules && npm run test:ui:trimester-history-selector && npm run test:ui:question-count-selector && npm run test:ui:geography-language-audit && npm run test:ui:english-language-audit && npm run test:ui:portuguese-language-audit && npm run test:ui:history-language-audit && npm run test:ui:english-t3-bilingual && npm run test:ui:content-delivery-pilot && npm run test:ui:panel-base && npm run test:board",
     "verify:local": "node scripts/verify-local.cjs",
     "test:codex-safe-git": "node tests/governance/codex-safe-git.spec.cjs",
     "test:github-pr-ruleset": "node tests/governance/github-pr-ruleset.spec.cjs",
@@ -75,7 +75,7 @@
     "test:ui:history-language-audit": "node tests/ui/history-language-audit.spec.cjs",
     "test:ui:english-t3-bilingual": "node tests/ui/english-t3-bilingual.spec.cjs",
     "validate:delivery": "node scripts/content-delivery.cjs",
-    "test:delivery": "node tests/content/direct-editorial.spec.cjs && node tests/content/direct-editorial-capture.spec.cjs && node tests/content/content-delivery.spec.cjs && node tests/content/content-delivery-adapters.spec.cjs",
+    "test:delivery": "node tests/content/editorial-reconciliation.spec.cjs && node tests/content/direct-editorial.spec.cjs && node tests/content/direct-editorial-capture.spec.cjs && node tests/content/content-delivery.spec.cjs && node tests/content/content-delivery-adapters.spec.cjs",
     "test:ui:content-delivery": "node tests/ui/content-delivery.spec.cjs",
     "test:ui:content-delivery-pilot": "node tests/ui/content-delivery.spec.cjs --pilot",
     "validate:documents": "node scripts/document-catalog.cjs validate",
@@ -95,7 +95,11 @@
     "verifier:loop": "node scripts/agent-verifier-loop.cjs",
     "evaluation:verifiers:recover": "node scripts/agent-verifier-recovery.cjs",
     "verify:subject": "node scripts/subject-verification.cjs",
-    "subject:run": "node scripts/subject-run.cjs"
+    "quiz:update": "node scripts/curriculum-update.cjs",
+    "quiz:prepare": "node scripts/curriculum-prepare.cjs",
+    "quiz:status": "node scripts/curriculum-status.cjs",
+    "subject:run": "node scripts/subject-run.cjs",
+    "test:board": "node tests/agents/board-update.spec.cjs"
   },
   "repository": {
     "type": "git",

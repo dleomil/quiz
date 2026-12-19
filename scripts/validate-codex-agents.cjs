@@ -303,11 +303,15 @@ function validateEditorialScenario(scenario, { maxProposals = 5 } = {}) {
   const allowedInputFields =
     output.agent === 'pedagogical_quality'
       ? [...commonInputFields, 'proposal', 'proposals']
-      : commonInputFields;
+      : output.agent === 'content_curator'
+        ? [...commonInputFields, 'proposals']
+        : commonInputFields;
   const allowedOutputFields =
     output.agent === 'content_curator'
-      ? [...outputFields, 'proposal']
-      : outputFields;
+      ? [...outputFields, 'proposal', 'proposals']
+      : output.agent === 'pedagogical_quality'
+        ? [...outputFields, 'results']
+        : outputFields;
   unexpectedKeys(input, allowedInputFields, 'input');
   unexpectedKeys(output, allowedOutputFields, 'output');
   unexpectedKeys(
@@ -343,19 +347,27 @@ function validateEditorialScenario(scenario, { maxProposals = 5 } = {}) {
     : input.proposal
       ? [input.proposal]
       : [];
-  if (output.agent === 'pedagogical_quality') {
-    if (input.proposal && input.proposals)
+  if (output.agent === 'pedagogical_quality' || input.proposals !== undefined) {
+    if (input.proposal !== undefined && input.proposals !== undefined)
       errors.push(`[${scenarioId}] use proposal ou proposals, nao ambos`);
-    if (!batchProposals.length || batchProposals.length > maxProposals)
+    if (
+      (output.agent === 'pedagogical_quality' ||
+        input.proposals !== undefined) &&
+      (!Array.isArray(
+        input.proposals ?? (input.proposal ? [input.proposal] : []),
+      ) ||
+        !batchProposals.length ||
+        batchProposals.length > maxProposals)
+    )
       errors.push(
         `[${scenarioId}] lote editorial deve conter de 1 a ${maxProposals} propostas`,
       );
     const ids = new Set();
     batchProposals.forEach((proposal, index) => {
       validateProposal(proposal, `input.proposals[${index}]`, true);
-      if (ids.has(proposal.id))
+      if (proposal?.id && ids.has(proposal.id))
         errors.push(`[${scenarioId}] proposta duplicada no lote`);
-      ids.add(proposal.id);
+      if (proposal?.id) ids.add(proposal.id);
       for (const [field, value] of Object.entries({
         contentSetId: input.contentSetId,
         subject: input.subjectId,
@@ -370,8 +382,170 @@ function validateEditorialScenario(scenario, { maxProposals = 5 } = {}) {
   const inputProposalValid =
     output.agent !== 'pedagogical_quality' || batchProposals.length > 0;
   const outputProposalRequired =
-    output.agent === 'content_curator' && output.decision !== 'blocked';
+    output.agent === 'content_curator' &&
+    output.decision !== 'blocked' &&
+    !input.proposals;
+  if (input.proposals && output.agent === 'content_curator' && output.proposal)
+    errors.push(
+      `[${scenarioId}] entrada em lote exige output.proposals, nao output.proposal`,
+    );
   validateProposal(output.proposal, 'output.proposal', outputProposalRequired);
+  if (output.proposals !== undefined) {
+    if (
+      output.agent !== 'content_curator' ||
+      !Array.isArray(output.proposals)
+    ) {
+      errors.push(
+        `[${scenarioId}] output.proposals invalido para ${output.agent}`,
+      );
+    } else {
+      if (!output.proposals.length || output.proposals.length > 20)
+        errors.push(
+          `[${scenarioId}] output.proposals deve conter de 1 a 20 propostas`,
+        );
+      const outputIds = new Set();
+      output.proposals.forEach((proposal, index) => {
+        validateProposal(proposal, `output.proposals[${index}]`, true);
+        if (proposal?.id && outputIds.has(proposal.id))
+          errors.push(`[${scenarioId}] proposta duplicada em output.proposals`);
+        if (proposal?.id) outputIds.add(proposal.id);
+      });
+      if (input.proposals) {
+        const inputIds = new Set(
+          batchProposals.map((proposal) => proposal?.id).filter(Boolean),
+        );
+        if (
+          inputIds.size !== outputIds.size ||
+          [...inputIds].some((id) => !outputIds.has(id))
+        )
+          errors.push(
+            `[${scenarioId}] output.proposals deve corresponder aos IDs de input.proposals`,
+          );
+      }
+    }
+  }
+  if (output.agent === 'pedagogical_quality' && input.proposals) {
+    if (!Array.isArray(output.results)) {
+      errors.push(`[${scenarioId}] lote pedagogico exige output.results`);
+    } else {
+      const resultIds = new Set();
+      const decisions = [];
+      const checkFields = [
+        'question',
+        'options',
+        'answer',
+        'explanation',
+        'wrongExplanations',
+      ];
+      output.results.forEach((result, index) => {
+        const prefix = `output.results[${index}]`;
+        unexpectedKeys(
+          result,
+          ['questionId', 'decision', 'findings', 'doubts', 'checks'],
+          prefix,
+        );
+        if (
+          !result ||
+          typeof result !== 'object' ||
+          !isFilledText(result.questionId)
+        ) {
+          errors.push(`[${scenarioId}] ${prefix}.questionId invalido`);
+          return;
+        }
+        if (resultIds.has(result.questionId))
+          errors.push(`[${scenarioId}] questionId duplicado em output.results`);
+        resultIds.add(result.questionId);
+        if (
+          !batchProposals.some((proposal) => proposal?.id === result.questionId)
+        )
+          errors.push(`[${scenarioId}] output.results contem questionId extra`);
+        if (!EDITORIAL_DECISIONS.includes(result.decision))
+          errors.push(`[${scenarioId}] ${prefix}.decision invalida`);
+        decisions.push(result.decision);
+        if (!Array.isArray(result.findings) || !Array.isArray(result.doubts))
+          errors.push(
+            `[${scenarioId}] ${prefix} exige findings e doubts em listas`,
+          );
+        (Array.isArray(result.findings) ? result.findings : []).forEach(
+          (finding, findingIndex) => {
+            unexpectedKeys(
+              finding,
+              findingFields,
+              `${prefix}.findings[${findingIndex}]`,
+            );
+            findingFields.forEach((field) => {
+              if (!isFilledText(finding?.[field]))
+                errors.push(
+                  `[${scenarioId}] ${prefix}.findings[${findingIndex}].${field} invalido`,
+                );
+            });
+            if (!FINDING_SEVERITIES.includes(finding?.severity))
+              errors.push(
+                `[${scenarioId}] ${prefix}.findings[${findingIndex}].severity invalida`,
+              );
+            if (finding?.questionId !== result.questionId)
+              errors.push(
+                `[${scenarioId}] ${prefix}.findings questionId divergente`,
+              );
+          },
+        );
+        if (
+          !result.checks ||
+          typeof result.checks !== 'object' ||
+          Array.isArray(result.checks)
+        ) {
+          errors.push(`[${scenarioId}] ${prefix}.checks invalido`);
+        } else {
+          unexpectedKeys(result.checks, checkFields, `${prefix}.checks`);
+          checkFields.forEach((field) => {
+            if (!isFilledText(result.checks[field]))
+              errors.push(
+                `[${scenarioId}] ${prefix}.checks.${field} deve ser texto preenchido`,
+              );
+          });
+        }
+        if (
+          result.decision === 'approved' &&
+          (result.findings?.length || result.doubts?.length)
+        )
+          errors.push(
+            `[${scenarioId}] ${prefix} aprovado com achado ou duvida`,
+          );
+        if (
+          result.decision === 'adjustments_required' &&
+          (!result.findings?.length ||
+            result.findings.some((finding) => finding?.severity === 'blocking'))
+        )
+          errors.push(`[${scenarioId}] ${prefix} exige achado nao bloqueante`);
+        if (
+          result.decision === 'blocked' &&
+          !result.findings?.some(
+            (finding) => finding?.severity === 'blocking',
+          ) &&
+          !(
+            result.doubts?.length &&
+            (input.manifestState !== 'frozen' ||
+              input.sourceStatus !== 'authorized')
+          )
+        )
+          errors.push(`[${scenarioId}] ${prefix} bloqueado sem justificativa`);
+      });
+      if (
+        resultIds.size !== batchProposals.length ||
+        batchProposals.some((proposal) => !resultIds.has(proposal?.id))
+      )
+        errors.push(
+          `[${scenarioId}] output.results deve cobrir todos os IDs de input.proposals`,
+        );
+      const overallDecision = decisions.includes('blocked')
+        ? 'blocked'
+        : decisions.includes('adjustments_required')
+          ? 'adjustments_required'
+          : 'approved';
+      if (output.decision !== overallDecision)
+        errors.push(`[${scenarioId}] decisao geral diverge de output.results`);
+    }
+  }
   const approval = input.humanFreezeApproval;
   const approvalValid =
     approval &&
@@ -610,7 +784,9 @@ function validateEditorialInputDocument(document, agent) {
   const allowed =
     agent === 'pedagogical_quality'
       ? [...required, 'proposal', 'proposals']
-      : required;
+      : agent === 'content_curator'
+        ? [...required, 'proposals']
+        : required;
   Object.keys(input).forEach((key) => {
     if (!allowed.includes(key))
       errors.push(`[${scenarioId}] campo nao autorizado: input.${key}`);
@@ -671,11 +847,27 @@ function validateEditorialInputDocument(document, agent) {
       : [];
   if (
     agent === 'pedagogical_quality' &&
-    (!proposals.length || proposals.length > 5)
+    (!proposals.length || proposals.length > 20)
   )
-    errors.push(`[${scenarioId}] informe de 1 a 5 propostas`);
-  if (agent === 'pedagogical_quality' && input.proposal && input.proposals)
+    errors.push(`[${scenarioId}] informe de 1 a 20 propostas`);
+  if (
+    agent === 'content_curator' &&
+    input.proposals !== undefined &&
+    (!Array.isArray(input.proposals) ||
+      !proposals.length ||
+      proposals.length > 20)
+  )
+    errors.push(`[${scenarioId}] informe de 1 a 20 propostas`);
+  if (
+    agent === 'pedagogical_quality' &&
+    input.proposal !== undefined &&
+    input.proposals !== undefined
+  )
     errors.push(`[${scenarioId}] use proposal ou proposals, nao ambos`);
+  if (agent === 'content_curator' && input.proposal !== undefined)
+    errors.push(
+      `[${scenarioId}] content_curator deve usar proposals, nao proposal`,
+    );
   if (agent === 'pedagogical_quality' && proposals.length) {
     proposals.forEach((proposal) => {
       const proposalInput = { ...input, proposal };
@@ -722,6 +914,59 @@ function validateEditorialInputDocument(document, agent) {
           );
         }
       });
+    });
+  }
+  if (agent === 'content_curator' && Array.isArray(input.proposals)) {
+    const ids = new Set();
+    input.proposals.forEach((proposal, index) => {
+      if (proposal?.id && ids.has(proposal.id))
+        errors.push(`[${scenarioId}] proposta duplicada no lote`);
+      if (proposal?.id) ids.add(proposal.id);
+      const metadata = {
+        contentSetId: input.contentSetId,
+        subject: input.subjectId,
+        topic: input.topicId,
+        skill: input.authorizedSkill,
+        version: input.questionVersion,
+      };
+      Object.entries(metadata).forEach(([field, value]) => {
+        if (proposal?.[field] !== value)
+          errors.push(
+            `[${scenarioId}] input.proposals[${index}].${field} diverge da entrada`,
+          );
+      });
+      ['referenceId', 'section', 'topic'].forEach((field) => {
+        if (proposal?.sourceRef?.[field] !== input.sourceRef?.[field])
+          errors.push(
+            `[${scenarioId}] input.proposals[${index}].sourceRef diverge da entrada`,
+          );
+      });
+      const checkErrors = validateEditorialScenario({
+        scenarioId,
+        inputState: 'complete',
+        input: { ...input, proposal },
+        output: {
+          agent: 'pedagogical_quality',
+          workItemId: input.workItemId,
+          contentSetId: input.contentSetId,
+          subjectId: input.subjectId,
+          topicId: input.topicId,
+          reviewPass: 'pedagogical',
+          decision: 'blocked',
+          facts: [],
+          doubts: ['preflight'],
+          findings: [],
+          recommendations: ['preflight'],
+          humanApprovalRequired: true,
+        },
+      });
+      checkErrors
+        .filter(
+          (error) =>
+            error.includes('input.proposals[0]') ||
+            error.includes('input.proposal'),
+        )
+        .forEach((error) => errors.push(error));
     });
   }
   return errors;

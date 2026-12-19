@@ -1,0 +1,370 @@
+{
+  "schemaVersion": "editorial-release-bundle-v1",
+  "contentSetId": "2026-t3-v2",
+  "subject": "portugues",
+  "topic": "usos-de-je-ji",
+  "status": "approved-for-handoff-not-active",
+  "productionActivated": false,
+  "questionCount": 20,
+  "questionIds": [
+    "T3F-PT-JEJI-001",
+    "T3F-PT-JEJI-002",
+    "T3F-PT-JEJI-003",
+    "T3F-PT-JEJI-004",
+    "T3F-PT-JEJI-005",
+    "T3F-PT-JEJI-006",
+    "T3F-PT-JEJI-007",
+    "T3F-PT-JEJI-008",
+    "T3F-PT-JEJI-009",
+    "T3F-PT-JEJI-010",
+    "T3F-PT-JEJI-011",
+    "T3F-PT-JEJI-012",
+    "T3F-PT-JEJI-013",
+    "T3F-PT-JEJI-014",
+    "T3F-PT-JEJI-015",
+    "T3F-PT-JEJI-016",
+    "T3F-PT-JEJI-017",
+    "T3F-PT-JEJI-018",
+    "T3F-PT-JEJI-019",
+    "T3F-PT-JEJI-020"
+  ],
+  "packageSha256": "d1667c3adc5cca24ae5b5d2898e485d62a5b4eb57679c520dc305ad050fa7095",
+  "recoveryBundleSha256": "564d349184ec57cf7f2d22e8603ea29636e84f8d825f08d5b7b00d13123d9846",
+  "editorialApproval": "https://github.com/dleomil/quiz/issues/444#issuecomment-6608417754",
+  "reviewPasses": 40,
+  "recoveryReports": 40,
+  "artifacts": [
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/001-linguistic-final-reviewed.json",
+      "sha256": "788aa6eacd589a08aa5d152856045f4b37e319407f99339a9b0b0796b1b7b2bd"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/001-linguistic-r06-recovery.json",
+      "sha256": "1dccdf55fb9d126efa7c3276f3dd557188bd61f9a229c6c0055e8f0aa1d89b96"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/001-pedagogical-final-reviewed.json",
+      "sha256": "20a01f12f8521eaa805830b5fbd092fbe97bbc68c19f4aa781ac2f1310f1f8a2"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/001-pedagogical-r06-recovery.json",
+      "sha256": "b7c0852b16cf714e67948c73481a16e6a72d8d9081f39106864d555cc5466f3e"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/002-linguistic-final-reviewed.json",
+      "sha256": "b8a19759c139cabcdc22b8cdc8c5c3aeff4958ed5b707946db8f77493ad601d8"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/002-linguistic-r06-recovery.json",
+      "sha256": "2eb989825796f92e1577d5eaaa4f03a83c3638fdf32b311ad5bc5e8fe3de56aa"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/002-pedagogical-final-reviewed.json",
+      "sha256": "b6124cde6614a3f5ff276c6534f279ac3765b62d41c4225650d825942d78bb6e"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/002-pedagogical-r06-recovery.json",
+      "sha256": "74daa79dcc71a39d047b8f96cc7d1feb8963cab37f0a798a9156b8959c4e0580"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/003-linguistic-final-reviewed.json",
+      "sha256": "f1aebed1febda541d89d1f74416243f8d1e0be9e86fb0fae61ed8e01de0b5161"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/003-linguistic-r11-recovery.json",
+      "sha256": "ce8920eeeb47f771aab505a09a69eedb802e9842d15fe8ddd50d6b120e8fb82f"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/003-pedagogical-final-reviewed.json",
+      "sha256": "e69d4b4b29c04d0039b68a05eaa5854f691f61f3ec466e753da6e3eaef33fed9"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/003-pedagogical-r11-recovery.json",
+      "sha256": "01b4dec71a66f8510e65c86533568264b07bb5b7cd4a9d0877571b62fbefbc89"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/004-linguistic-final-reviewed.json",
+      "sha256": "97dc01ee8e8fd8ad745ebb40f77c104708022d15a8b7d8bb7c02ffb0fa7e9558"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/004-linguistic-r06-recovery.json",
+      "sha256": "e1d8b13b29be943e1d2bf114bdca17d2639bbe468b26b94a971ec82b95238865"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/004-pedagogical-final-reviewed.json",
+      "sha256": "1e57336e760610d6119111bc15ceb7d286d1e2c74db122ed1a22b74535eff5c9"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/004-pedagogical-r06-recovery.json",
+      "sha256": "cef8732277d8600bbe41a8f5efa66a5999bab607b56586ea0a0a80febc531f61"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/005-linguistic-final-reviewed.json",
+      "sha256": "0de2d3971c85cb7b46108f73ae792bfad2a4cfbafc87a04c39fadd38b2fb353e"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/005-linguistic-r06-recovery.json",
+      "sha256": "55161f78d37d18b0e5a1ffecbc0cc69eb2a3506770c8430c2a049c9b584eb7f2"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/005-pedagogical-final-reviewed.json",
+      "sha256": "aa1970da7c6b2f49bd8748c6b2985b2f7a813dd82309f8267ac23b81589c18a4"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/005-pedagogical-r06-recovery.json",
+      "sha256": "e25237cb3651089de4c8d8226da55dd09fd2384129eb2cd8eff21f2159b92379"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/006-linguistic-final-reviewed.json",
+      "sha256": "0371b73504011f0d384824a1c8932306ec16495da1d3d305c4436b6fa98dc4d9"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/006-linguistic-r12-recovery.json",
+      "sha256": "117256f2bce0e6efc3ade16d1c863e93667a6fbea399d42c57f37c5965992b6f"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/006-pedagogical-final-reviewed.json",
+      "sha256": "97ef98499b6efe0201a3c469467ace15fb1e6cc72f201b01403183ebf50f06c3"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/006-pedagogical-r12-recovery.json",
+      "sha256": "ff76a8d7fc1a990b473a754bb65a7e8a1914e268ecf731219981d11b499d46c5"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/007-linguistic-final-reviewed.json",
+      "sha256": "952dedae7ef158cd13507ee17548787504892c8af29c8a16cd441b9613a02608"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/007-linguistic-r06-recovery.json",
+      "sha256": "45167eadb35916ad40be504f6335516e872e3f277bbbbc6e294a2f9370a8feb2"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/007-pedagogical-final-reviewed.json",
+      "sha256": "c1c7f577e746238a7514eb75101b268a94c902f6d235d6fe1586067208bd2943"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/007-pedagogical-r06-recovery.json",
+      "sha256": "2499c5029fc1671a7c55922e8062b045619ae6b3497d887d1b47678979279272"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/008-linguistic-final-reviewed.json",
+      "sha256": "b5d73e5afa41c7d14c59b7f3cfe621d63b7c67907eaa73a9f9520e4d2c296623"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/008-linguistic-r06-recovery.json",
+      "sha256": "e92aaaadec0d38ce4bc57857f2cd11aff835b0ff349b1a917dd07722bfae015c"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/008-pedagogical-final-reviewed.json",
+      "sha256": "77e3c0cf9f832e156951f80a14819182cd86bd03d3e15a4dad5790fc6c1ec5ce"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/008-pedagogical-r06-recovery.json",
+      "sha256": "7e9dd14ba6da4a4933186c746da7dae669e1070218ce8765cfaf796142128860"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/009-linguistic-final-reviewed.json",
+      "sha256": "dad496da923b220d7741f6b3941772f74609e5774fe35f29e9d6ef6bb14b5127"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/009-linguistic-r06-recovery.json",
+      "sha256": "68adf23da304003c22fe702afa096e0e20eb647c44fe38699652b5d1bf37364b"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/009-pedagogical-final-reviewed.json",
+      "sha256": "4d9ef4de46d47c9e4d216e78214ff27c3e813d3c7d09d5ae959adb944ed32fa3"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/009-pedagogical-r06-recovery.json",
+      "sha256": "3afae8d60f24d8f0577c2bfaf3fece1419ce9e0e971628036218da3c0ee33a47"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-linguistic-final-reviewed.json",
+      "sha256": "599e3f1949688b92dc8290141406e9deeac3a35a1a1d735a6d71660bb1b3ca06"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-linguistic-r10-recovery.json",
+      "sha256": "4ed0780e35acd497f0b2bf9046bf85749f25d6531a571cf9d5cef623a93aade9"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-pedagogical-final-reviewed.json",
+      "sha256": "30b859b732a86ed3480a580a8e8c2694c140f79cb806e1378775a49aefdb76c2"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-pedagogical-r10-recovery.json",
+      "sha256": "1de837f964823fde158ebaff2a5d2a5e994f660052f218a04886791db0e7ca7e"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/011-linguistic-final-reviewed.json",
+      "sha256": "d15b095ebd5a12a01f0df4081988c394baefbf26aaddb7d933781013aed4b0ac"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/011-linguistic-r06-recovery.json",
+      "sha256": "841507101351ea1468d9d765cf46d335aa19972bf4c29281e595490a4a765809"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/011-pedagogical-final-reviewed.json",
+      "sha256": "76b2ec0fbcca41cc59351c80b4d5792f14ca172769226a814d8e44754c69eaea"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/011-pedagogical-r06-recovery.json",
+      "sha256": "ea728e6eb057899f84f24b8b4e06351eeec5cdb43efe2d4c858975337494e6d4"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/012-linguistic-final-reviewed.json",
+      "sha256": "39195f89ae2df2d8b78d80a66db8398a64e2bf1437153a90ce9761ec7ca161f5"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/012-linguistic-r06-recovery.json",
+      "sha256": "75dbeb66783a64885f441e662680abd6865d67d1a8323aebf52d051e5c60bfb0"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/012-pedagogical-final-reviewed.json",
+      "sha256": "fc43d369e32149aaf7be2e5685346123a3da3599e89c05d1ce8131d79f7ba602"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/012-pedagogical-r06-recovery.json",
+      "sha256": "c53465c687183414ac58c3b05d5af2d032275baca27dc4c51c60bbb8cfc281af"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/013-linguistic-final-reviewed.json",
+      "sha256": "b9e25eca6a8ebaff0360aba434617e57ba33bf11f473f1029580f7c657645f39"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/013-linguistic-r05-recovery.json",
+      "sha256": "9b62e51871648f431b91db0e52ddf03bb99c0fbf5bff1a2f353205f0463b6bfa"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/013-pedagogical-final-reviewed.json",
+      "sha256": "ca5c79d610cbe096e169d9e3a57a5e1564bee1b76c64ee6a6fa06006b5edf4db"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/013-pedagogical-r05-recovery.json",
+      "sha256": "19d84449346f48c493237a0729cecbf26c0836cf2cb87c67a3417ea010e46828"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/014-linguistic-final-reviewed.json",
+      "sha256": "64779f226d131093fbaf5a02126c529d40884640c9e7580983039983edb43a01"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/014-linguistic-r05-recovery.json",
+      "sha256": "e2afa0c74dec1b3f0148ad75c08e2d53204ef239dde6a79a3e14077d0422b6ec"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/014-pedagogical-final-reviewed.json",
+      "sha256": "69e325f04e1039db0b3838ec00be49590bcafaa1634d9d7335cc0d7f509cef49"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/014-pedagogical-r05-recovery.json",
+      "sha256": "7434d01011e6a0590cfb22df84a11d8691e75a2cf78fc1f2ee6c12b56aa02077"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/015-linguistic-final-reviewed.json",
+      "sha256": "b85279fa6f00031ad9911c7ad3c08e400bfbebab57945485cabd395ebb82a032"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/015-linguistic-r12-recovery.json",
+      "sha256": "4517315b6faff605d62b7c92dec26b45b3d013d81a51e317ac252714ee9c20f1"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/015-pedagogical-final-reviewed.json",
+      "sha256": "ea9678e88c4fe33dd1d8b065e7b595db6951ba1d67e5c325a1e3e9428fbcbe26"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/015-pedagogical-r12-recovery.json",
+      "sha256": "f2526a729fe35c0df137b53778fd2f4eb477217d14c3616bc16c7a1ca4316403"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/016-linguistic-final-reviewed.json",
+      "sha256": "7c9fd4c9a2868289f79a0803cd9d396f907f93168b4a55404d45c7dd85163eb9"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/016-linguistic-r06-recovery.json",
+      "sha256": "c71f57615a760d6b5e22dd0e90ff6626c01df999e6903f44ce12d3780a941b8c"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/016-pedagogical-final-reviewed.json",
+      "sha256": "10b4279406fdf9cc8aadf360cb25083bd6d28a0037e726cd6a79284b9af82785"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/016-pedagogical-r06-recovery.json",
+      "sha256": "b539e8b92810225e2d4af1c881330187fe9e3a6a2488e077bddfad56259e1c78"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/017-linguistic-final-reviewed.json",
+      "sha256": "642ea7b9581a6e63680d9de5b0991b54fd71c71689ed788af14e0f4a71f45eed"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/017-linguistic-r05-recovery.json",
+      "sha256": "86cb417ec14f4e0241c4582a37599924ad7ad20bbaa60252a7d5801e59f13c7f"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/017-pedagogical-final-reviewed.json",
+      "sha256": "f7ee2dd5cde8fb32ad64d0d25e2d05a6670b7308b215f206087b6352f860f529"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/017-pedagogical-r05-recovery.json",
+      "sha256": "5c1c60169bedb72f4a97d609da827e5b21e046f7bb1030bd8da748f75ce1a5d9"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/018-linguistic-final-reviewed.json",
+      "sha256": "5639e93926399fb0a0b34ec82ed11a38ea22d05bf0b6b817e9b744f8adb55af5"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/018-linguistic-r12-recovery.json",
+      "sha256": "30f06547c8396d8d65b35269a532e2bfe7b096768b9eae97e06c78ed59c140c5"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/018-pedagogical-final-reviewed.json",
+      "sha256": "749b1da4491a1ea87c81c6ff2829098f48cc52aba51c5f8da01f72b7ace3807c"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/018-pedagogical-r12-recovery.json",
+      "sha256": "10c9426a789199aea61a92454e9bbcbb413c5e3e0c16d2e0096f95620e96803a"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/019-linguistic-final-reviewed.json",
+      "sha256": "963e9056065bcf6e278459148a474823bc000dab61f48b9f92e0088c4124c7c2"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/019-linguistic-r06-recovery.json",
+      "sha256": "352d977a6434d95343a4422818ec151a38d480ef0450c727cc9b4c6470a99591"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/019-pedagogical-final-reviewed.json",
+      "sha256": "c569f5ceaf560ae412680130404aae3f11b097b55e2ea227e6c2ffd94a420566"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/019-pedagogical-r06-recovery.json",
+      "sha256": "39407d8db9a34eeb0c04270460aaa239220c2952e50b99db2596c427b3b5f635"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/020-linguistic-final-reviewed.json",
+      "sha256": "5e6a1a7940bd2bd5e183e1ae08de03fe3ac353a5c70dc093ce14bcd50ae9f566"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/020-linguistic-r11-recovery.json",
+      "sha256": "a56ff29f212e46787f76066b3e7e9d663a47d0c0dad5653ea5305384b0940e13"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/020-pedagogical-final-reviewed.json",
+      "sha256": "a506639118af0f76cf3ec7c53b5df6117860597c14966ddbd64992ade62a90ae"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/020-pedagogical-r11-recovery.json",
+      "sha256": "57b03663c015b33f0f5b38690f2b2e1f084496812a32993840116cd95cdcca31"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/content-delivery-final.json",
+      "sha256": "e6ef821e72ee0df18b4839f7f167daf73305e58a78e9b5f45335d782c2693ff7"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/coordinator-audit-final.json",
+      "sha256": "b1ed4d86819b1deb87ce1786be78718ed5394836a9eea84780e606724af0e0a2"
+    },
+    {
+      "path": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/pilot-package-review-09.json",
+      "sha256": "246a325f7cc695af539cad93abeef13dafbce1e7f64ddb98cd309a19ec76fdbf"
+    }
+  ]
+}

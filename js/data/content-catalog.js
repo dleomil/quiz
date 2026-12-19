@@ -75,6 +75,10 @@ const ContentCatalog = (function () {
     },
   ];
 
+  if (typeof window !== 'undefined' && Array.isArray(window.quizCurricula)) {
+    contentSets.unshift(...window.quizCurricula.slice().reverse());
+  }
+
   function getPublished() {
     return contentSets.filter(function (contentSet) {
       return contentSet.status === 'published';
