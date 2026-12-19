@@ -30,7 +30,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -60,7 +61,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -69,19 +71,19 @@
       "subject": "ciencias",
       "topic": "como-ouvimos",
       "topicName": "Como ouvimos",
-      "question": "O que pode acontecer com o tímpano quando o som chega ao ouvido?",
+      "question": "O que acontece com o tímpano quando as vibrações do som chegam a ele?",
       "options": [
-        "Ele muda de cor",
-        "Ele se transforma em ar",
-        "Ele deixa de existir",
-        "Ele vibra"
+        "Ele separa o ouvido externo do ouvido médio.",
+        "Ele transforma as vibrações em sinais nervosos.",
+        "Ele leva as vibrações diretamente ao cérebro.",
+        "Ele vibra quando as vibrações do som chegam."
       ],
       "correctIndex": 3,
-      "explanation": "O som faz o tímpano vibrar, iniciando a transmissão das vibrações pelo ouvido.",
+      "explanation": "As vibrações do som fazem o tímpano vibrar. Depois, os ossículos ajudam a transmiti-las. O tímpano não as transforma em sinais nervosos.",
       "wrongExplanations": {
-        "0": "O tímpano não muda de cor ao receber sons.",
-        "1": "O tímpano não vira ar; ele vibra com o som.",
-        "2": "Ouvir não faz o tímpano deixar de existir."
+        "0": "O tímpano separa partes do ouvido, mas a pergunta é o que acontece quando o som chega.",
+        "1": "A cóclea transforma as vibrações em sinais que seguem pelo nervo auditivo.",
+        "2": "As vibrações passam do tímpano aos ossículos antes de serem transformadas em sinais nervosos."
       },
       "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
       "sourceRef": {
@@ -90,7 +92,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -120,7 +123,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -150,7 +154,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -180,7 +185,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -189,19 +195,19 @@
       "subject": "ciencias",
       "topic": "como-ouvimos",
       "topicName": "Como ouvimos",
-      "question": "Qual ordem simplificada mostra o caminho do som até ser reconhecido?",
+      "question": "Qual sequência simplificada mostra o caminho das vibrações sonoras até o cérebro?",
       "options": [
-        "Cérebro, língua, som e nariz",
-        "Olhos, tímpano, cotovelo e cérebro",
-        "Nariz, pulmão, ouvido e pele",
-        "Som, tímpano, estruturas internas do ouvido e cérebro"
+        "Som → tímpano → ossículos → cóclea → nervo auditivo → cérebro",
+        "Som → cóclea → tímpano → ossículos → nervo auditivo → cérebro",
+        "Som → ossículos → tímpano → cóclea → nervo auditivo → cérebro",
+        "Som → nervo auditivo → cóclea → tímpano → ossículos → cérebro"
       ],
-      "correctIndex": 3,
-      "explanation": "O som faz o tímpano vibrar; estruturas do ouvido transmitem sinais que o cérebro interpreta.",
+      "correctIndex": 0,
+      "explanation": "As vibrações chegam ao tímpano, passam pelos ossículos e alcançam a cóclea. Depois, sinais seguem pelo nervo auditivo até o cérebro.",
       "wrongExplanations": {
-        "0": "Cérebro, língua, som e nariz não mostram o caminho que as vibrações seguem até serem reconhecidas.",
-        "1": "Olhos e cotovelo não participam do caminho da audição.",
-        "2": "Nariz, pulmão e pele não transmitem as vibrações sonoras ao cérebro."
+        "1": "As vibrações chegam primeiro ao tímpano e passam pelos ossículos antes da cóclea.",
+        "2": "Os ossículos recebem as vibrações depois que o tímpano vibra.",
+        "3": "O tímpano e os ossículos recebem as vibrações antes da cóclea e do nervo auditivo."
       },
       "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
       "sourceRef": {
@@ -210,7 +216,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -219,19 +226,19 @@
       "subject": "ciencias",
       "topic": "como-ouvimos",
       "topicName": "Como ouvimos",
-      "question": "Por que ouvimos sons diferentes de uma buzina e de um passarinho?",
+      "question": "Por que conseguimos perceber que a buzina e o canto de um passarinho são sons diferentes?",
       "options": [
-        "O cérebro recebe sinais diferentes dos sons produzidos",
-        "A buzina manda imagens ao cérebro",
-        "O ouvido sente o cheiro dos sons",
-        "O passarinho transforma o som em luz"
+        "O cérebro interpreta sinais diferentes que chegam pelo sistema auditivo.",
+        "O ouvido recebe o som, mas não envia sinais ao cérebro.",
+        "O ouvido percebe apenas o volume, sem distinguir outras diferenças dos sons.",
+        "O cérebro reconhece os sons sem receber sinais do ouvido."
       ],
       "correctIndex": 0,
-      "explanation": "A buzina e o passarinho vibram de maneiras diferentes e produzem sons diferentes. O cérebro ajuda a interpretar os sinais que chegam pelo ouvido.",
+      "explanation": "A buzina e o passarinho produzem sons diferentes. O sistema auditivo leva sinais ao cérebro, que ajuda a reconhecê-los.",
       "wrongExplanations": {
-        "1": "Uma buzina produz som, não envia imagens para o cérebro.",
-        "2": "Cheiros são percebidos pelo olfato, não pelo ouvido.",
-        "3": "O canto não se transforma em luz para ser ouvido."
+        "1": "O sistema auditivo envia sinais ao cérebro para que ele interprete os sons.",
+        "2": "Além do volume, os sons podem ter diferenças que ajudam a reconhecê-los.",
+        "3": "O cérebro precisa receber sinais do sistema auditivo para interpretar os sons."
       },
       "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
       "sourceRef": {
@@ -240,7 +247,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -249,19 +257,19 @@
       "subject": "ciencias",
       "topic": "como-ouvimos",
       "topicName": "Como ouvimos",
-      "question": "Quando alguém fala perto de você, o que inicia a audição?",
+      "question": "Quando alguém fala perto de você, como o som da voz inicia o caminho da audição?",
       "options": [
-        "A boca envia palavras diretamente ao cérebro da outra pessoa",
-        "A voz produz som que se propaga até os ouvidos",
-        "A luz da fala entra pelo ouvido",
-        "O ar transforma a voz em sabor"
+        "A voz segue inteira como um objeto pelo ar até o ouvido.",
+        "A voz produz vibrações sonoras que se propagam até os ouvidos.",
+        "O ouvido cria a voz antes que as vibrações cheguem.",
+        "As palavras são levadas pelo nervo auditivo até o ouvido."
       ],
       "correctIndex": 1,
-      "explanation": "A voz produz ondas sonoras que chegam aos ouvidos e iniciam o caminho da audição.",
+      "explanation": "A voz produz vibrações sonoras que se propagam pelo ar e chegam aos ouvidos.",
       "wrongExplanations": {
-        "0": "A fala não envia palavras diretamente ao cérebro sem passar pela audição.",
-        "2": "A luz é percebida pelos olhos, não inicia a audição.",
-        "3": "Sabores são percebidos pela língua, não são produzidos pelo ar da fala."
+        "0": "A voz não viaja como um objeto: ela produz vibrações que se propagam pelo ar.",
+        "2": "O ouvido recebe o som; ele não cria a voz de outra pessoa.",
+        "3": "O nervo auditivo leva sinais do ouvido ao cérebro, não palavras até o ouvido."
       },
       "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
       "sourceRef": {
@@ -270,7 +278,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -300,7 +309,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -330,7 +340,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -360,7 +371,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -390,7 +402,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -399,19 +412,19 @@
       "subject": "ciencias",
       "topic": "como-ouvimos",
       "topicName": "Como ouvimos",
-      "question": "Que estrutura transforma vibrações em sinais que podem seguir pelo nervo auditivo?",
+      "question": "Qual estrutura do ouvido interno transforma vibrações em sinais que seguem pelo nervo auditivo?",
       "options": [
-        "A língua",
-        "A pupila",
+        "O tímpano",
+        "Os ossículos",
         "A cóclea",
-        "A orelha do pé"
+        "O nervo auditivo"
       ],
       "correctIndex": 2,
-      "explanation": "A cóclea, no ouvido interno, ajuda a transformar vibrações em sinais nervosos.",
+      "explanation": "A cóclea transforma as vibrações em sinais que podem seguir pelo nervo auditivo.",
       "wrongExplanations": {
-        "0": "A língua não transforma vibrações sonoras em sinais auditivos.",
-        "1": "A pupila faz parte do olho e regula a entrada de luz.",
-        "3": "Não existe uma orelha no pé que faça parte da audição."
+        "0": "O tímpano vibra quando o som chega, mas não transforma essas vibrações em sinais nervosos.",
+        "1": "Os ossículos transmitem as vibrações em direção à cóclea.",
+        "3": "O nervo auditivo conduz sinais ao cérebro; a cóclea os transforma a partir das vibrações."
       },
       "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
       "sourceRef": {
@@ -420,7 +433,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -450,7 +464,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -459,19 +474,19 @@
       "subject": "ciencias",
       "topic": "como-ouvimos",
       "topicName": "Como ouvimos",
-      "question": "Como a vibração da campainha pode ser percebida por uma pessoa?",
+      "question": "Como o som de uma campainha pode ser reconhecido por uma pessoa?",
       "options": [
-        "O som chega ao ouvido e os sinais são interpretados pelo cérebro",
-        "O som entra pelos olhos e vira imagem",
-        "A campainha encosta no nervo auditivo",
-        "O tímpano envia a campainha até o cérebro"
+        "O som chega ao ouvido, e o cérebro interpreta os sinais recebidos.",
+        "O som chega ao ouvido, e a cóclea interpreta o que a campainha significa.",
+        "O ouvido envia as vibrações pela pele das mãos até o cérebro.",
+        "O tímpano transforma as vibrações em palavras antes de o cérebro recebê-las."
       ],
       "correctIndex": 0,
-      "explanation": "O som se propaga até o ouvido; o cérebro interpreta os sinais enviados pelo sistema auditivo.",
+      "explanation": "O som chega ao ouvido. O sistema auditivo envia sinais ao cérebro, que ajuda a reconhecer o que foi ouvido.",
       "wrongExplanations": {
-        "1": "O som não entra pelos olhos para ser ouvido.",
-        "2": "A campainha não precisa encostar no nervo auditivo; seu som se propaga.",
-        "3": "O tímpano não envia o objeto; ele vibra com o som."
+        "1": "A cóclea transforma vibrações em sinais; o cérebro interpreta esses sinais.",
+        "2": "A audição acontece quando o som chega ao ouvido e sinais seguem ao cérebro.",
+        "3": "O tímpano vibra com o som; ele não transforma vibrações em palavras."
       },
       "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
       "sourceRef": {
@@ -480,7 +495,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -510,7 +526,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -540,7 +557,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -570,7 +588,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     },
     {
       "schemaVersion": "content-v1",
@@ -579,19 +598,19 @@
       "subject": "ciencias",
       "topic": "como-ouvimos",
       "topicName": "Como ouvimos",
-      "question": "Qual sequência liga o som ao reconhecimento de uma palavra falada?",
+      "question": "Qual sequência liga o som de uma palavra falada ao seu reconhecimento?",
       "options": [
-        "O som chega ao ouvido e o cérebro interpreta os sinais",
-        "A palavra entra pelo nariz e vira som",
-        "O olho recebe o som e envia ao ouvido",
-        "O estômago interpreta as vibrações"
+        "Som → ouvido → nervo auditivo → cérebro",
+        "Som → cérebro → ouvido → nervo auditivo",
+        "Som → nervo auditivo → ouvido → cérebro",
+        "Som → ouvido → cérebro → nervo auditivo"
       ],
       "correctIndex": 0,
-      "explanation": "O ouvido recebe o som da fala e envia sinais que o cérebro interpreta como palavras.",
+      "explanation": "O ouvido recebe o som e envia sinais pelo nervo auditivo até o cérebro, que interpreta a palavra.",
       "wrongExplanations": {
-        "1": "O nariz não recebe palavras faladas para transformá-las em som.",
-        "2": "O olho percebe luz; o ouvido recebe sons.",
-        "3": "O estômago não interpreta sinais auditivos."
+        "1": "O som chega primeiro ao ouvido; o cérebro recebe os sinais que seguem pelo nervo auditivo.",
+        "2": "O nervo auditivo conduz sinais do ouvido ao cérebro, e não do som direto ao ouvido.",
+        "3": "Os sinais passam pelo nervo auditivo antes de chegar ao cérebro."
       },
       "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
       "sourceRef": {
@@ -600,7 +619,8 @@
         "topic": "como-ouvimos"
       },
       "reviewStatus": "draft",
-      "version": 1
+      "version": 2,
+      "questionPt": null
     }
   ]
 }

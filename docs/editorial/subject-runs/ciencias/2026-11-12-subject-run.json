@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "subject-run-v1",
+  "id": "47236593-7f01-42f5-8a22-d994ba740926",
+  "subject": "ciencias",
+  "contentSetId": "2026-t3-v2",
+  "topics": [
+    "som-e-audicao",
+    "como-ouvimos",
+    "saude-auditiva",
+    "deficiencia-auditiva",
+    "producao-do-som",
+    "instrumentos-musicais",
+    "propriedades-do-som",
+    "corpos-celestes",
+    "observacao-do-ceu",
+    "representacoes-da-terra",
+    "planeta-terra",
+    "estrutura-interna-da-terra",
+    "placas-tectonicas",
+    "vulcoes",
+    "terremotos-e-tsunamis"
+  ],
+  "baseSha": "513ee365589c07b3425c0a1346bd5fb81a7e6b80",
+  "authorizationRef": "https://github.com/dleomil/quiz/issues/401#issuecomment-6811355853",
+  "startedAt": 1794484987398,
+  "deadline": 1794495787398,
+  "calls": [
+    {
+      "id": "084cdf06-212e-4fe2-89fe-02fcb3a445f2",
+      "topic": "como-ouvimos",
+      "pass": "curation",
+      "actor": "69fec72e-0850-41ba-8b58-8be372df54bf",
+      "inputSha256": "a9e7ab93441c3b94960a7269e63278f330652037e1bbd19c2b3024443bca0536",
+      "round": 0,
+      "startedAt": 1794484987398,
+      "status": "completed",
+      "usage": {
+        "inputTokens": 34201,
+        "outputTokens": 7230
+      },
+      "evidencePath": "docs/editorial/subject-runs/ciencias/3c1cde9c-0762-4892-9125-05e68b7a314e-curation.json",
+      "completedAt": 1794485122365
+    },
+    {
+      "id": "e1d01f68-6213-4d7a-b407-cf1cd824700b",
+      "topic": "como-ouvimos",
+      "pass": "curation",
+      "actor": "759b34f7-caa0-41de-a5c2-5bbfc1b0b007",
+      "inputSha256": "dc84a32e7bf61c8f865c30c60d0ee07e3495aff563a9f4353a4c2866f8b40d86",
+      "round": 1,
+      "startedAt": 1794485445462,
+      "status": "completed",
+      "usage": {
+        "inputTokens": 34306,
+        "outputTokens": 5688
+      },
+      "evidencePath": "docs/editorial/subject-runs/ciencias/0b4808c6-7d88-4f54-8437-e3f8e8159d2a-curation.json",
+      "completedAt": 1794485551179
+    },
+    {
+      "id": "c6a73f93-1252-4b06-a210-902434d093f4",
+      "topic": "como-ouvimos",
+      "pass": "pedagogical",
+      "actor": "6f4ac3f8-a3e0-4c93-b961-5e1cfee594db",
+      "inputSha256": "73eff9eef0e351b874e92eacf9f50b2ec428e769d30831a2f9bf4d3b026c84bc",
+      "round": 0,
+      "startedAt": 1794485649926,
+      "status": "completed",
+      "usage": {
+        "inputTokens": 33997,
+        "outputTokens": 5914
+      },
+      "evidencePath": "docs/editorial/subject-runs/ciencias/ff1b5ce2-53bd-498c-877a-9b916f4f1ed8-pedagogical.json",
+      "completedAt": 1794485773744
+    }
+  ]
+}

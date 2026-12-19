@@ -69,7 +69,7 @@ function readCurationEvidence(report, root = path.resolve(__dirname, '..')) {
       'content_curator',
     );
     if (
-      execution.wireSha256 !== digest(raw) ||
+      report.wireSha256 !== digest(raw) ||
       execution.batchProposalSha256 !== digest(output.proposals) ||
       JSON.stringify(execution.batchQuestionIds) !==
         JSON.stringify(output.proposals.map((proposal) => proposal.id)) ||

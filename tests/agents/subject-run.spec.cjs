@@ -49,4 +49,23 @@ assert.throws(
     }),
   /consumo/,
 );
+const finalCuration = create(initial, 1000);
+for (const round of [0, 1, 2])
+  state = reserve(finalCuration, {
+    topic: 'tema-a',
+    pass: 'curation',
+    actor: 'curator-' + round,
+    inputSha256: String(round + 1).repeat(64),
+    round,
+  }, 2000 + round);
+assert.throws(
+  () => reserve(finalCuration, {
+    topic: 'tema-a',
+    pass: 'pedagogical',
+    actor: 'pedagogical-round-2',
+    inputSha256: 'f'.repeat(64),
+    round: 2,
+  }, 3000),
+  /rodadas/,
+);
 console.log('subject-run: ok');

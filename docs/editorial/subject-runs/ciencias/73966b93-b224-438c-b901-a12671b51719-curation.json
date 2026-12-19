@@ -1,0 +1,669 @@
+{
+  "schemaVersion": "isolated-curation-report-v1",
+  "scenarioId": "73966b93-b224-438c-b901-a12671b51719",
+  "inputState": "complete",
+  "input": {
+    "workItemId": "2026-t3-v2/ciencias/som-e-audicao/curation",
+    "contentSetId": "2026-t3-v2",
+    "subjectId": "ciencias",
+    "topicId": "som-e-audicao",
+    "grade": "3",
+    "academicYear": 2026,
+    "term": "t3",
+    "authorizedSkill": "relacionar-sons-a-percepcao-auditiva",
+    "sourceRef": {
+      "referenceId": "roteiro-av-trimestral-novembro-2026",
+      "section": "Ciências",
+      "topic": "som-e-audicao"
+    },
+    "questionVersion": 2,
+    "authorizedObjective": "Relacionar sons à percepção auditiva",
+    "manifestState": "frozen",
+    "humanFreezeApproval": {
+      "approvedBy": "dleomil",
+      "approvedAt": "2026-11-02",
+      "evidenceRef": "docs/specs/final-exams-november-2026-intake.md#congelamento-da-matriz"
+    },
+    "requestedPass": "curation",
+    "sourceStatus": "authorized",
+    "proposals": [
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-001",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Qual alternativa mostra algo que pode ser percebido pela audição?",
+        "options": [
+          "o toque de um sino",
+          "a cor de uma bandeira",
+          "o cheiro de uma flor",
+          "a maciez de um tecido"
+        ],
+        "correctIndex": 0,
+        "explanation": "O toque do sino é um som percebido pela audição.",
+        "wrongExplanations": {
+          "1": "A cor é percebida pela visão.",
+          "2": "O cheiro é percebido pelo olfato.",
+          "3": "A maciez é percebida pelo tato."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-002",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Uma criança está de costas para a rua e identifica que um cachorro está latindo. Que informação ela percebeu?",
+        "options": [
+          "um som de latido",
+          "a cor do cachorro",
+          "o tamanho do cachorro",
+          "o cheiro do cachorro"
+        ],
+        "correctIndex": 0,
+        "explanation": "O latido é um som; a audição permite percebê-lo mesmo sem ver o cachorro.",
+        "wrongExplanations": {
+          "1": "A cor depende da visão e não é revelada pelo latido.",
+          "2": "O som não informa o tamanho exato do cachorro.",
+          "3": "Cheiros são percebidos pelo olfato, não pelo latido."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-003",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Sem olhar para a fonte, uma pessoa ouve o miado de um gato. O que ela reconhece pelo som?",
+        "options": [
+          "a cor do pelo do gato",
+          "o cheiro do ambiente",
+          "o miado de um gato",
+          "o tamanho exato do gato"
+        ],
+        "correctIndex": 2,
+        "explanation": "A audição permite reconhecer o miado, mas não revela a cor do pelo ou o tamanho exato do gato.",
+        "wrongExplanations": {
+          "0": "A audição pode reconhecer o miado, mas não informa a cor do pelo.",
+          "1": "Cheiros são percebidos pelo olfato; o miado é percebido pela audição.",
+          "3": "O miado pode indicar que há um gato, mas não revela seu tamanho exato."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-004",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Ao ouvir uma música, qual parte do corpo participa da audição?",
+        "options": [
+          "o ouvido",
+          "o cotovelo",
+          "o joelho",
+          "o cabelo"
+        ],
+        "correctIndex": 0,
+        "explanation": "Os ouvidos participam da percepção dos sons.",
+        "wrongExplanations": {
+          "1": "O cotovelo ajuda a dobrar o braço, mas não participa da audição.",
+          "2": "O joelho ajuda a movimentar a perna, mas não participa da audição.",
+          "3": "O cabelo não é a estrutura que percebe sons."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-005",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Ao ouvir palmas em uma sala, qual informação chega pela audição?",
+        "options": [
+          "o som das palmas",
+          "a cor das mãos",
+          "o formato da sala",
+          "a textura da parede"
+        ],
+        "correctIndex": 0,
+        "explanation": "A audição permite perceber o som das palmas; as demais características dependem principalmente da visão ou do tato.",
+        "wrongExplanations": {
+          "1": "A cor das mãos é percebida pela visão, não pelo som das palmas.",
+          "2": "O formato da sala é observado pela visão; o som, sozinho, não o mostra com precisão.",
+          "3": "A textura da parede é percebida pelo tato, não pela audição."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-006",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Durante uma brincadeira, a professora bate duas palmas. O que as crianças podem perceber pela audição?",
+        "options": [
+          "que foram produzidos dois sons de palma",
+          "a cor das mãos da professora",
+          "o desenho da sala",
+          "a textura do chão"
+        ],
+        "correctIndex": 0,
+        "explanation": "A audição permite perceber os sons das duas palmas.",
+        "wrongExplanations": {
+          "1": "A cor das mãos é percebida pela visão.",
+          "2": "O desenho da sala é uma informação visual.",
+          "3": "A textura do chão é percebida pelo tato."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-007",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Qual situação mostra uma pessoa reconhecendo um som pela audição?",
+        "options": [
+          "ouvir o telefone tocar e reconhecer seu toque",
+          "ver uma luz acender e perceber sua cor",
+          "sentir o aroma de uma fruta",
+          "tocar uma pedra e perceber sua superfície"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ao escutar o toque, a pessoa percebe e reconhece um som usando a audição.",
+        "wrongExplanations": {
+          "1": "A cor da luz é percebida pela visão, não pelo ouvido.",
+          "2": "O aroma da fruta é percebido pelo olfato, não é um som.",
+          "3": "A superfície da pedra é percebida pelo tato, não pela audição."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-008",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Qual exemplo é um som do ambiente?",
+        "options": [
+          "a cor de uma parede",
+          "a sombra de uma árvore",
+          "o cheiro de uma flor",
+          "o canto de um pássaro"
+        ],
+        "correctIndex": 3,
+        "explanation": "O canto de um pássaro é um som produzido por vibrações e percebido pela audição.",
+        "wrongExplanations": {
+          "0": "A cor de uma parede é vista, não ouvida.",
+          "1": "A sombra de uma árvore é percebida pela visão, não é um som.",
+          "2": "O cheiro de uma flor é percebido pelo olfato, não pela audição."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-009",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "De olhos fechados, uma criança ouve uma campainha tocar duas vezes. O que ela pode identificar?",
+        "options": [
+          "que ouviu dois toques",
+          "a cor da campainha",
+          "o formato da campainha",
+          "o material de que ela é feita"
+        ],
+        "correctIndex": 0,
+        "explanation": "A audição permite perceber a quantidade de toques; os detalhes do objeto não são revelados pelo som.",
+        "wrongExplanations": {
+          "1": "A cor depende da visão.",
+          "2": "O formato é percebido pela visão ou pelo tato.",
+          "3": "O material não pode ser identificado com segurança apenas pelo som."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-010",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Qual situação permite reconhecer um som usando principalmente a audição?",
+        "options": [
+          "observar uma luz piscando",
+          "escutar o toque de um telefone",
+          "sentir o perfume de uma flor",
+          "tocar uma superfície áspera"
+        ],
+        "correctIndex": 1,
+        "explanation": "O toque do telefone é percebido pelo ouvido; luz, perfume e aspereza correspondem a outros sentidos.",
+        "wrongExplanations": {
+          "0": "A luz piscando é percebida pela visão e não é um som.",
+          "2": "O perfume é percebido pelo olfato, não pela audição.",
+          "3": "A aspereza é percebida pelo tato; não é uma informação sonora."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-011",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Uma flauta toca uma nota e depois outra mais aguda. O que a pessoa percebe pela audição?",
+        "options": [
+          "que os sons têm alturas diferentes",
+          "que a flauta mudou de cor",
+          "que a flauta ficou mais pesada",
+          "que o formato da flauta mudou"
+        ],
+        "correctIndex": 0,
+        "explanation": "A audição permite perceber diferenças entre os sons, como notas mais graves ou mais agudas.",
+        "wrongExplanations": {
+          "1": "A cor é percebida pela visão.",
+          "2": "O peso não pode ser percebido apenas ouvindo.",
+          "3": "A mudança de formato não é indicada pelo som."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-012",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Ao ouvir uma música, qual ação mostra que a criança está usando a audição?",
+        "options": [
+          "identificar que há uma melodia tocando",
+          "notar a cor do alto-falante",
+          "sentir a textura da cadeira",
+          "perceber o cheiro do lanche"
+        ],
+        "correctIndex": 0,
+        "explanation": "Reconhecer a melodia é perceber um som com a audição.",
+        "wrongExplanations": {
+          "1": "A cor do alto-falante é percebida pela visão, não pela audição.",
+          "2": "A textura da cadeira é percebida pelo tato e não informa o que está tocando.",
+          "3": "O cheiro do lanche é percebido pelo olfato, não é uma percepção sonora."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-013",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "No pátio, uma criança ouve pássaros e passos. O que esses exemplos têm em comum?",
+        "options": [
+          "são sons percebidos pela audição",
+          "são imagens percebidas apenas pela visão",
+          "são cheiros percebidos pelo olfato",
+          "são sabores percebidos pela língua"
+        ],
+        "correctIndex": 0,
+        "explanation": "O canto dos pássaros e os passos podem ser escutados; ambos são percebidos pela audição.",
+        "wrongExplanations": {
+          "1": "Os dois exemplos são sons; não são imagens que dependam apenas da visão.",
+          "2": "O olfato percebe cheiros, não o canto nem os passos.",
+          "3": "A língua percebe sabores; os exemplos são sons."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-014",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "O sinal sonoro da escola toca e depois para. O que muda para quem está ouvindo?",
+        "options": [
+          "o som deixa de ser percebido quando para",
+          "a cor do sinal muda",
+          "o cheiro da sala desaparece",
+          "o sabor do lanche muda"
+        ],
+        "correctIndex": 0,
+        "explanation": "Quando o sinal para, aquele som deixa de chegar à audição.",
+        "wrongExplanations": {
+          "1": "A interrupção do som não informa mudança de cor.",
+          "2": "O som não determina se um cheiro desaparece.",
+          "3": "O som não altera o sabor do lanche."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-015",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Uma pessoa ouve um alarme em outra sala. Qual conclusão é sustentada pelo que ela ouviu?",
+        "options": [
+          "há um alarme tocando",
+          "o aparelho é vermelho",
+          "o aparelho está sobre uma mesa",
+          "o aparelho tem uma tela grande"
+        ],
+        "correctIndex": 0,
+        "explanation": "O som permite concluir que um alarme está tocando, mas não revela detalhes visuais do aparelho.",
+        "wrongExplanations": {
+          "1": "A cor não pode ser descoberta apenas pelo som.",
+          "2": "O som não informa onde o aparelho está apoiado.",
+          "3": "O tamanho da tela é uma característica visual."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-016",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Uma pessoa escuta um sino tocar do lado de fora. Qual sentido está sendo usado para perceber o toque?",
+        "options": [
+          "audição",
+          "visão",
+          "olfato",
+          "paladar"
+        ],
+        "correctIndex": 0,
+        "explanation": "O toque do sino é um som, percebido pela audição.",
+        "wrongExplanations": {
+          "1": "A visão pode mostrar o sino se ele estiver à vista, mas o toque é percebido pela audição.",
+          "2": "O olfato percebe cheiros, não o toque do sino.",
+          "3": "O paladar percebe sabores, não sons."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-017",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Ao ouvir uma sequência de notas, o que a audição pode ajudar a perceber?",
+        "options": [
+          "a ordem dos sons que foram tocados",
+          "a cor de cada nota",
+          "o cheiro de cada instrumento",
+          "o peso exato do instrumento"
+        ],
+        "correctIndex": 0,
+        "explanation": "A audição permite acompanhar a ordem e a diferença entre os sons ouvidos.",
+        "wrongExplanations": {
+          "1": "Notas musicais não têm cor percebida pela audição; cor é visual.",
+          "2": "O cheiro é percebido pelo olfato, não revela a sequência sonora.",
+          "3": "O peso é percebido ao segurar ou medir o instrumento, não ao escutar as notas."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-018",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Qual par apresenta duas informações que podem ser percebidas pela audição?",
+        "options": [
+          "o canto de um pássaro e o toque de um telefone",
+          "a cor de uma flor e o brilho de uma lâmpada",
+          "o perfume de uma fruta e o cheiro de uma folha",
+          "a maciez de um tecido e a aspereza de uma pedra"
+        ],
+        "correctIndex": 0,
+        "explanation": "O canto e o toque são sons, percebidos pela audição.",
+        "wrongExplanations": {
+          "1": "Cor e brilho são percebidos pela visão, não pela audição.",
+          "2": "Perfume e cheiro são percebidos pelo olfato.",
+          "3": "Maciez e aspereza são percebidas pelo tato."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-019",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Uma pessoa ouve alguém chamá-la pelo nome em uma sala. Que informação ela percebe pelo ouvido?",
+        "options": [
+          "uma voz dizendo seu nome",
+          "a cor da roupa de quem chamou",
+          "a expressão do rosto dessa pessoa",
+          "o desenho na parede"
+        ],
+        "correctIndex": 0,
+        "explanation": "A voz e as palavras são percebidas pela audição; detalhes de aparência dependem da visão.",
+        "wrongExplanations": {
+          "1": "A roupa é vista; a voz permite ouvir o chamado, mas não mostra sua cor.",
+          "2": "A expressão facial é percebida pela visão, não pelo som da voz.",
+          "3": "O desenho na parede é visual e não é revelado pelo chamado."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "T3F-CIE-SOM-020",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "som-e-audicao",
+        "question": "Uma criança ouve um pássaro cantar, depois um telefone tocar e, por fim, alguém chamá-la. O que esses três acontecimentos têm em comum?",
+        "options": [
+          "todos produzem sons percebidos pela audição",
+          "todos podem ser percebidos apenas pela visão",
+          "todos têm o mesmo cheiro",
+          "todos podem ser sentidos pelo paladar"
+        ],
+        "correctIndex": 0,
+        "explanation": "O canto, o toque e a voz são sons que podem ser percebidos pela audição.",
+        "wrongExplanations": {
+          "1": "Os acontecimentos descritos são sonoros e não dependem apenas da visão.",
+          "2": "Os sons não precisam ter o mesmo cheiro.",
+          "3": "O paladar percebe sabores, não sons."
+        },
+        "skill": "relacionar-sons-a-percepcao-auditiva",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "som-e-audicao"
+        },
+        "reviewStatus": "draft",
+        "version": 2
+      }
+    ]
+  },
+  "originalResponse": "{\"agent\":\"content_curator\",\"workItemId\":\"2026-t3-v2/ciencias/som-e-audicao/curation\",\"contentSetId\":\"2026-t3-v2\",\"subjectId\":\"ciencias\",\"topicId\":\"som-e-audicao\",\"reviewPass\":\"curation\",\"decision\":\"adjustments_required\",\"facts\":[\"O manifesto de 2026-t3-v2 está congelado e autoriza Ciências, tema som-e-audicao, objetivo “Relacionar sons à percepção auditiva”, série 3, com meta de 20 questões.\",\"A entrada contém 20 propostas com IDs distintos, quatro alternativas cada, índices corretos válidos, explicações, três feedbacks incorretos e sourceRef correspondente ao tema autorizado.\",\"As questões e instruções estão em português; não há resposta revelada por tradução ou apoio instrucional.\"],\"doubts\":[],\"findings\":[{\"questionId\":\"T3F-CIE-SOM-004\",\"criterion\":\"Precisão curricular e resposta única defensável\",\"severity\":\"major\",\"evidence\":\"O enunciado pergunta qual parte do corpo participa da audição; a opção “o ouvido” é escolhida, mas a audição também envolve estruturas internas do sistema auditivo, tornando “parte do corpo” amplo e a resposta potencialmente incompleta.\",\"recommendation\":\"Ajustar o enunciado para perguntar qual órgão externo capta os sons, ou reformular a questão para avaliar apenas que o ouvido participa da audição, sem sugerir que seja a única parte envolvida.\"},{\"questionId\":\"T3F-CIE-SOM-008\",\"criterion\":\"Precisão factual e explicação\",\"severity\":\"minor\",\"evidence\":\"A explicação afirma que o canto do pássaro é produzido por vibrações, detalhe que não é necessário para o objetivo autorizado e cuja sustentação específica não está identificada na referência fornecida para este tema.\",\"recommendation\":\"Restringir a explicação ao fato curricular diretamente avaliado: o canto é um som percebido pela audição.\"},{\"questionId\":\"T3F-CIE-SOM-011\",\"criterion\":\"Precisão curricular e resposta única defensável\",\"severity\":\"minor\",\"evidence\":\"O enunciado e a resposta tratam de sons com alturas diferentes, incluindo nota mais aguda, enquanto o objetivo autorizado é relacionar sons à percepção auditiva; o item se aproxima de propriedades do som, listadas como tema distinto no manifesto.\",\"recommendation\":\"Substituir por uma situação que verifique a percepção auditiva de sons sem avaliar altura, ou apresentar justificativa curricular explícita que mantenha o item dentro deste tema.\"},{\"questionId\":\"T3F-CIE-SOM-014\",\"criterion\":\"Precisão da explicação\",\"severity\":\"minor\",\"evidence\":\"A explicação diz que o som deixa de chegar à audição quando o sinal para; o item sustenta que o sinal deixa de ser ouvido, mas não estabelece a dinâmica física de propagação ou de chegada do som.\",\"recommendation\":\"Reescrever para “Quando o sinal para, a pessoa deixa de ouvir esse som.”\"},{\"questionId\":\"T3F-CIE-SOM-017\",\"criterion\":\"Precisão curricular e resposta única defensável\",\"severity\":\"minor\",\"evidence\":\"A questão avalia a percepção da ordem de uma sequência musical, habilidade mais específica que o objetivo autorizado de relacionar sons à percepção auditiva.\",\"recommendation\":\"Simplificar para identificar a sequência como sons percebidos pela audição ou confirmar que a pessoa escuta as notas, sem exigir análise de ordem.\"}],\"recommendations\":[\"Ajustar os itens apontados e manter os IDs e metadados curriculares.\",\"A proposta completa permanece necessária para as passagens pedagógica e linguística independentes; esta curadoria não as substitui.\",\"Manter o lote como draft até concluir os gates aplicáveis e obter a aprovação humana exigida.\"] ,\"humanApprovalRequired\":true,\"proposals\":[{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-001\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Qual alternativa mostra algo que pode ser percebido pela audição?\",\"questionPt\":null,\"options\":[\"o toque de um sino\",\"a cor de uma bandeira\",\"o cheiro de uma flor\",\"a maciez de um tecido\"],\"correctIndex\":0,\"explanation\":\"O toque do sino é um som percebido pela audição.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"A cor é percebida pela visão.\",\"2\":\"O cheiro é percebido pelo olfato.\",\"3\":\"A maciez é percebida pelo tato.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-002\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Uma criança está de costas para a rua e identifica que um cachorro está latindo. Que informação ela percebeu?\",\"questionPt\":null,\"options\":[\"um som de latido\",\"a cor do cachorro\",\"o tamanho do cachorro\",\"o cheiro do cachorro\"],\"correctIndex\":0,\"explanation\":\"O latido é um som; a audição permite percebê-lo mesmo sem ver o cachorro.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"A cor depende da visão e não é revelada pelo latido.\",\"2\":\"O som não informa o tamanho exato do cachorro.\",\"3\":\"Cheiros são percebidos pelo olfato, não pelo latido.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-003\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Sem olhar para a fonte, uma pessoa ouve o miado de um gato. O que ela reconhece pelo som?\",\"questionPt\":null,\"options\":[\"a cor do pelo do gato\",\"o cheiro do ambiente\",\"o miado de um gato\",\"o tamanho exato do gato\"],\"correctIndex\":2,\"explanation\":\"A audição permite reconhecer o miado, mas não revela a cor do pelo ou o tamanho exato do gato.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":\"A audição pode reconhecer o miado, mas não informa a cor do pelo.\",\"1\":\"Cheiros são percebidos pelo olfato; o miado é percebido pela audição.\",\"2\":null,\"3\":\"O miado pode indicar que há um gato, mas não revela seu tamanho exato.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-004\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Ao ouvir uma música, qual parte do corpo participa da audição?\",\"questionPt\":null,\"options\":[\"o ouvido\",\"o cotovelo\",\"o joelho\",\"o cabelo\"],\"correctIndex\":0,\"explanation\":\"Os ouvidos participam da percepção dos sons.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"O cotovelo ajuda a dobrar o braço, mas não participa da audição.\",\"2\":\"O joelho ajuda a movimentar a perna, mas não participa da audição.\",\"3\":\"O cabelo não é a estrutura que percebe sons.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-005\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Ao ouvir palmas em uma sala, qual informação chega pela audição?\",\"questionPt\":null,\"options\":[\"o som das palmas\",\"a cor das mãos\",\"o formato da sala\",\"a textura da parede\"],\"correctIndex\":0,\"explanation\":\"A audição permite perceber o som das palmas; as demais características dependem principalmente da visão ou do tato.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"A cor das mãos é percebida pela visão, não pelo som das palmas.\",\"2\":\"O formato da sala é observado pela visão; o som, sozinho, não o mostra com precisão.\",\"3\":\"A textura da parede é percebida pelo tato, não pela audição.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-006\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Durante uma brincadeira, a professora bate duas palmas. O que as crianças podem perceber pela audição?\",\"questionPt\":null,\"options\":[\"que foram produzidos dois sons de palma\",\"a cor das mãos da professora\",\"o desenho da sala\",\"a textura do chão\"],\"correctIndex\":0,\"explanation\":\"A audição permite perceber os sons das duas palmas.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"A cor das mãos é percebida pela visão.\",\"2\":\"O desenho da sala é uma informação visual.\",\"3\":\"A textura do chão é percebida pelo tato.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-007\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Qual situação mostra uma pessoa reconhecendo um som pela audição?\",\"questionPt\":null,\"options\":[\"ouvir o telefone tocar e reconhecer seu toque\",\"ver uma luz acender e perceber sua cor\",\"sentir o aroma de uma fruta\",\"tocar uma pedra e perceber sua superfície\"],\"correctIndex\":0,\"explanation\":\"Ao escutar o toque, a pessoa percebe e reconhece um som usando a audição.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"A cor da luz é percebida pela visão, não pelo ouvido.\",\"2\":\"O aroma da fruta é percebido pelo olfato, não é um som.\",\"3\":\"A superfície da pedra é percebida pelo tato, não pela audição.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-008\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Qual exemplo é um som do ambiente?\",\"questionPt\":null,\"options\":[\"a cor de uma parede\",\"a sombra de uma árvore\",\"o cheiro de uma flor\",\"o canto de um pássaro\"],\"correctIndex\":3,\"explanation\":\"O canto de um pássaro é um som produzido por vibrações e percebido pela audição.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":\"A cor de uma parede é vista, não ouvida.\",\"1\":\"A sombra de uma árvore é percebida pela visão, não é um som.\",\"2\":\"O cheiro de uma flor é percebido pelo olfato, não pela audição.\",\"3\":null}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-009\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"De olhos fechados, uma criança ouve uma campainha tocar duas vezes. O que ela pode identificar?\",\"questionPt\":null,\"options\":[\"que ouviu dois toques\",\"a cor da campainha\",\"o formato da campainha\",\"o material de que ela é feita\"],\"correctIndex\":0,\"explanation\":\"A audição permite perceber a quantidade de toques; os detalhes do objeto não são revelados pelo som.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"A cor depende da visão.\",\"2\":\"O formato é percebido pela visão ou pelo tato.\",\"3\":\"O material não pode ser identificado com segurança apenas pelo som.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-010\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Qual situação permite reconhecer um som usando principalmente a audição?\",\"questionPt\":null,\"options\":[\"observar uma luz piscando\",\"escutar o toque de um telefone\",\"sentir o perfume de uma flor\",\"tocar uma superfície áspera\"],\"correctIndex\":1,\"explanation\":\"O toque do telefone é percebido pelo ouvido; luz, perfume e aspereza correspondem a outros sentidos.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":\"A luz piscando é percebida pela visão e não é um som.\",\"1\":null,\"2\":\"O perfume é percebido pelo olfato, não pela audição.\",\"3\":\"A aspereza é percebida pelo tato; não é uma informação sonora.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-011\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Uma flauta toca uma nota e depois outra mais aguda. O que a pessoa percebe pela audição?\",\"questionPt\":null,\"options\":[\"que os sons têm alturas diferentes\",\"que a flauta mudou de cor\",\"que a flauta ficou mais pesada\",\"que o formato da flauta mudou\"],\"correctIndex\":0,\"explanation\":\"A audição permite perceber diferenças entre os sons, como notas mais graves ou mais agudas.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"A cor é percebida pela visão.\",\"2\":\"O peso não pode ser percebido apenas ouvindo.\",\"3\":\"A mudança de formato não é indicada pelo som.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-012\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Ao ouvir uma música, qual ação mostra que a criança está usando a audição?\",\"questionPt\":null,\"options\":[\"identificar que há uma melodia tocando\",\"notar a cor do alto-falante\",\"sentir a textura da cadeira\",\"perceber o cheiro do lanche\"],\"correctIndex\":0,\"explanation\":\"Reconhecer a melodia é perceber um som com a audição.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"A cor do alto-falante é percebida pela visão, não pela audição.\",\"2\":\"A textura da cadeira é percebida pelo tato e não informa o que está tocando.\",\"3\":\"O cheiro do lanche é percebido pelo olfato, não é uma percepção sonora.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-013\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"No pátio, uma criança ouve pássaros e passos. O que esses exemplos têm em comum?\",\"questionPt\":null,\"options\":[\"são sons percebidos pela audição\",\"são imagens percebidas apenas pela visão\",\"são cheiros percebidos pelo olfato\",\"são sabores percebidos pela língua\"],\"correctIndex\":0,\"explanation\":\"O canto dos pássaros e os passos podem ser escutados; ambos são percebidos pela audição.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"Os dois exemplos são sons; não são imagens que dependam apenas da visão.\",\"2\":\"O olfato percebe cheiros, não o canto nem os passos.\",\"3\":\"A língua percebe sabores; os exemplos são sons.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-014\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"O sinal sonoro da escola toca e depois para. O que muda para quem está ouvindo?\",\"questionPt\":null,\"options\":[\"o som deixa de ser percebido quando para\",\"a cor do sinal muda\",\"o cheiro da sala desaparece\",\"o sabor do lanche muda\"],\"correctIndex\":0,\"explanation\":\"Quando o sinal para, aquele som deixa de chegar à audição.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"A interrupção do som não informa mudança de cor.\",\"2\":\"O som não determina se um cheiro desaparece.\",\"3\":\"O som não altera o sabor do lanche.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-015\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Uma pessoa ouve um alarme em outra sala. Qual conclusão é sustentada pelo que ela ouviu?\",\"questionPt\":null,\"options\":[\"há um alarme tocando\",\"o aparelho é vermelho\",\"o aparelho está sobre uma mesa\",\"o aparelho tem uma tela grande\"],\"correctIndex\":0,\"explanation\":\"O som permite concluir que um alarme está tocando, mas não revela detalhes visuais do aparelho.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"A cor não pode ser descoberta apenas pelo som.\",\"2\":\"O som não informa onde o aparelho está apoiado.\",\"3\":\"O tamanho da tela é uma característica visual.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-016\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Uma pessoa escuta um sino tocar do lado de fora. Qual sentido está sendo usado para perceber o toque?\",\"questionPt\":null,\"options\":[\"audição\",\"visão\",\"olfato\",\"paladar\"],\"correctIndex\":0,\"explanation\":\"O toque do sino é um som, percebido pela audição.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"A visão pode mostrar o sino se ele estiver à vista, mas o toque é percebido pela audição.\",\"2\":\"O olfato percebe cheiros, não o toque do sino.\",\"3\":\"O paladar percebe sabores, não sons.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-017\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Ao ouvir uma sequência de notas, o que a audição pode ajudar a perceber?\",\"questionPt\":null,\"options\":[\"a ordem dos sons que foram tocados\",\"a cor de cada nota\",\"o cheiro de cada instrumento\",\"o peso exato do instrumento\"],\"correctIndex\":0,\"explanation\":\"A audição permite acompanhar a ordem e a diferença entre os sons ouvidos.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"Notas musicais não têm cor percebida pela audição; cor é visual.\",\"2\":\"O cheiro é percebido pelo olfato, não revela a sequência sonora.\",\"3\":\"O peso é percebido ao segurar ou medir o instrumento, não ao escutar as notas.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-018\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Qual par apresenta duas informações que podem ser percebidas pela audição?\",\"questionPt\":null,\"options\":[\"o canto de um pássaro e o toque de um telefone\",\"a cor de uma flor e o brilho de uma lâmpada\",\"o perfume de uma fruta e o cheiro de uma folha\",\"a maciez de um tecido e a aspereza de uma pedra\"],\"correctIndex\":0,\"explanation\":\"O canto e o toque são sons, percebidos pela audição.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"Cor e brilho são percebidos pela visão, não pela audição.\",\"2\":\"Perfume e cheiro são percebidos pelo olfato.\",\"3\":\"Maciez e aspereza são percebidas pelo tato.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-019\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Uma pessoa ouve alguém chamá-la pelo nome em uma sala. Que informação ela percebe pelo ouvido?\",\"questionPt\":null,\"options\":[\"uma voz dizendo seu nome\",\"a cor da roupa de quem chamou\",\"a expressão do rosto dessa pessoa\",\"o desenho na parede\"],\"correctIndex\":0,\"explanation\":\"A voz e as palavras são percebidas pela audição; detalhes de aparência dependem da visão.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"A roupa é vista; a voz permite ouvir o chamado, mas não mostra sua cor.\",\"2\":\"A expressão facial é percebida pela visão, não pelo som da voz.\",\"3\":\"O desenho na parede é visual e não é revelado pelo chamado.\"}},{\"schemaVersion\":\"content-v1\",\"id\":\"T3F-CIE-SOM-020\",\"contentSetId\":\"2026-t3-v2\",\"subject\":\"ciencias\",\"topic\":\"som-e-audicao\",\"question\":\"Uma criança ouve um pássaro cantar, depois um telefone tocar e, por fim, alguém chamá-la. O que esses três acontecimentos têm em comum?\",\"questionPt\":null,\"options\":[\"todos produzem sons percebidos pela audição\",\"todos podem ser percebidos apenas pela visão\",\"todos têm o mesmo cheiro\",\"todos podem ser sentidos pelo paladar\"],\"correctIndex\":0,\"explanation\":\"O canto, o toque e a voz são sons que podem ser percebidos pela audição.\",\"skill\":\"relacionar-sons-a-percepcao-auditiva\",\"sourceRef\":{\"referenceId\":\"roteiro-av-trimestral-novembro-2026\",\"section\":\"Ciências\",\"topic\":\"som-e-audicao\"},\"reviewStatus\":\"draft\",\"version\":2,\"wrongExplanations\":{\"0\":null,\"1\":\"Os acontecimentos descritos são sonoros e não dependem apenas da visão.\",\"2\":\"Os sons não precisam ter o mesmo cheiro.\",\"3\":\"O paladar percebe sabores, não sons.\"}}]}",
+  "execution": {
+    "kind": "isolated-editorial",
+    "runId": "73966b93-b224-438c-b901-a12671b51719",
+    "agentInstanceId": "73966b93-b224-438c-b901-a12671b51719",
+    "questionSha256s": {
+      "T3F-CIE-SOM-001": "9482b5f87e6c5a98a972566c61791723f3e8cd8624bf0f32a0e7eef69d1e4dc4",
+      "T3F-CIE-SOM-002": "e9665ed884b8d8007e0e0fdb04d8039c08f8a7e3cc1774283e63eda40d29fc2d",
+      "T3F-CIE-SOM-003": "b04d63d802317766efb4dcb245c77a850d588f6d437c8e77202c91a10d58c4ae",
+      "T3F-CIE-SOM-004": "2ed84f4f0c00f9115a7b1687b72d2ce92b32186b532c7d01b0ba91da180bef81",
+      "T3F-CIE-SOM-005": "b9b57c29ac43f67fbe645fbc286961f6ca6d754990af943a5032c8483a68bc47",
+      "T3F-CIE-SOM-006": "2d688eb8eb426bb4996461bee9e1d57de858f3bc757d26dc478d8173bca4acc5",
+      "T3F-CIE-SOM-007": "e4cc9651b5c7dbb5de87d1ce5cd3ba45048210dc980ff1720bf03b959a0856e4",
+      "T3F-CIE-SOM-008": "45d5a54e5ea351ca464ceeb49e5a11859b254c22af3116c3e41cac1bb3efe2ae",
+      "T3F-CIE-SOM-009": "b8ec22f3188ab827a1c0132a99d74bae903eca5c553bed27b2a7f9f495f9eaf8",
+      "T3F-CIE-SOM-010": "015d789233766fbc18a8c3c7437eda391cecb5aa8d837c98f07abff5bccb7952",
+      "T3F-CIE-SOM-011": "27542de828407aceed25c78e507208bafaca0414d171626f6a7d4ed8c8e172b8",
+      "T3F-CIE-SOM-012": "58ad269c902e3ba35ed0e25893dd7db6adaaa1b406706736b5e02985d2262aba",
+      "T3F-CIE-SOM-013": "1e0de9d31e41f0f835fe8d23f60eaf48ddd50467920711826490d218d14edf7d",
+      "T3F-CIE-SOM-014": "836640d7e793f73b19c4934146c7cf8059354044882d102c654e64ac4b1ae644",
+      "T3F-CIE-SOM-015": "331f9b810ed4948eea9dd617f2277843c094d019b6759545af2e0c851793d4d3",
+      "T3F-CIE-SOM-016": "66e015cf4bc42b6febb4dee1aaea8cb24ea7f939969333cb03b5cb20882ae899",
+      "T3F-CIE-SOM-017": "370f5b3eaffe9b9c0b452e317033581586afa8bdd67be29ec844e6b6440a0ded",
+      "T3F-CIE-SOM-018": "33368b0c51fb667c27371911877175c3de2f2b3ebbb019cd7eb5b33688ba1246",
+      "T3F-CIE-SOM-019": "8e3e75ccc6f2ef46dc9e9fb53afe593edf8e06c14d22891d69e342cf95907726",
+      "T3F-CIE-SOM-020": "69cc73bbf549de0058d8d188c0cb0f7509cb227fdc22f26ace2d7eed08038715"
+    },
+    "batchProposalSha256": "491f4702cbbdd3d11c3291daeed03d7e1b2f914e3ae5da9f1ccf744d64ba46b1",
+    "batchQuestionIds": [
+      "T3F-CIE-SOM-001",
+      "T3F-CIE-SOM-002",
+      "T3F-CIE-SOM-003",
+      "T3F-CIE-SOM-004",
+      "T3F-CIE-SOM-005",
+      "T3F-CIE-SOM-006",
+      "T3F-CIE-SOM-007",
+      "T3F-CIE-SOM-008",
+      "T3F-CIE-SOM-009",
+      "T3F-CIE-SOM-010",
+      "T3F-CIE-SOM-011",
+      "T3F-CIE-SOM-012",
+      "T3F-CIE-SOM-013",
+      "T3F-CIE-SOM-014",
+      "T3F-CIE-SOM-015",
+      "T3F-CIE-SOM-016",
+      "T3F-CIE-SOM-017",
+      "T3F-CIE-SOM-018",
+      "T3F-CIE-SOM-019",
+      "T3F-CIE-SOM-020"
+    ],
+    "agent": "content_curator",
+    "pass": "curation",
+    "completedAt": "2026-11-12T09:13:36.841Z",
+    "testOnly": false
+  },
+  "wireSha256": "0156103693f8c04aa997b9ca848cc588aaf42b9206032b8c2602a8244f8edddd",
+  "sha256": "3ed1b64d5c3184869fdaaa5dfcd2b613b4d9cc2af0c645f584a84fa121c572f4"
+}

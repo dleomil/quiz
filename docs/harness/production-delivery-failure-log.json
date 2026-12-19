@@ -1,6 +1,6 @@
 {
   "schemaVersion": "delivery-failure-log-v1",
-  "updatedAt": "2026-11-11",
+  "updatedAt": "2026-11-12",
   "scope": "Entrega de Ciencias T3 v2; dados publicados de Portugues e Geografia nao foram consultados.",
   "incidents": [
     {
@@ -79,6 +79,34 @@
       "publicationEligible": false,
       "additionalModelInvocations": 0,
       "status": "fixed"
+    },
+    {
+      "id": "science-correction-order-exhausted-budget",
+      "symptom": "A revisao pedagogica de como-ouvimos encontrou sete achados major depois de duas chamadas de curadoria; o limite de seis chamadas e de 180 minutos impediu completar e revalidar o pacote.",
+      "cause": "A segunda chamada de curadoria foi usada para aprovar a proposta antes de executar as duas revisoes independentes. Os achados da pedagogia chegaram depois, tornando o hash aprovado pela curadoria obsoleto.",
+      "fix": "No proximo ciclo, executar curadoria inicial e ambas as revisoes sobre o mesmo candidato antes de consolidar correcoes. Reservar as chamadas finais para curadoria, pedagogia e linguistica no hash corrigido; nao fazer rodadas exploratorias.",
+      "status": "open"
+    },
+    {
+      "id": "science-run-budget-expired-before-delivery",
+      "symptom": "Registro operacional de Ciencias iniciou em 2026-11-12T12:03:07Z e expirou em 2026-11-12T15:03:07Z com apenas tres chamadas de um tema, sem pacote publicavel.",
+      "cause": "O custo real do Runner foi medido somente apos o inicio: as tres chamadas consumiram 102504 tokens de entrada e 18832 de saida; o plano de tempo e chamadas nao considerou este custo.",
+      "fix": "Nao reiniciar o registro para contornar o prazo. Antes de nova autorizacao, recalcular escopo e custo por tema usando recibos existentes e executar apenas ciclos com evidencias reunidas antes da correcao.",
+      "usage": {
+        "input_tokens": 102504,
+        "output_tokens": 18832
+      },
+      "modelInvocations": 3,
+      "topicsCompleted": 0,
+      "expiredAt": "2026-11-12T15:03:07.398Z",
+      "status": "open"
+    },
+    {
+      "id": "science-verify-local-worktree-permission-mismatch",
+      "symptom": "verify:local selecionou o perfil legacy e parou em test:record-ledger com EPERM ao criar diretorio temporario dentro do worktree; nao chegou aos testes de interface de Portugues ou Geografia.",
+      "cause": "O worktree do PR nao esta entre os caminhos gravaveis do sandbox e a selecao restrita para science-drafts nao se manteve apos alteracoes nas travas compartilhadas.",
+      "fix": "Ajustar a selecao de perfil ao escopo de arquivos antes da verificacao. Rodar o perfil de Ciencias apenas em worktree gravavel; nunca ampliar a suite para materias publicadas como fallback.",
+      "status": "open"
     }
   ],
   "releaseChecklist": [

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "agent-run-receipt-v1",
+  "runId": "002ff39e-a81e-451e-9906-49e43ccd4600",
+  "actor": "pedagogical_quality",
+  "requestedModel": "gpt-6.1-sol",
+  "reasoningEffort": "medium",
+  "startedAt": "2026-11-12T11:00:21.841Z",
+  "testOnly": false,
+  "adapterSha256": "6ef5b6a77b1b10e13cc2faa7526fcd5cd080d5660891cad0a69a7dc1b00c1740",
+  "inputSha256": "f226876e1b05f0610ee2b52584b3682a10c2b42db602119937703c409385583b",
+  "transportVersion": "agent-output-transport-v1",
+  "contractSchemaSha256": "bc3176c18748e5ff2a1e4a093ff7740bb18fc9f23aacca4a2fe1ada979b7359a",
+  "transportSchemaSha256": "dddb7f699606d02e82a2c1f0d496d5ad37819cf5c5e8cc4bf8af31e81f0bf7e9",
+  "completedAt": "2026-11-12T11:01:46.220Z",
+  "durationMs": 84379,
+  "result": "completed",
+  "failureReason": null,
+  "contextSha256": "e3d04a7520c872290ca569bf573815362677b275b96e724128afd4ed4e60364d",
+  "workSha256": "1d2925304cbf7ab67671ff070b18d69c33ae6e0ed514ce1f565883905dcc35f0",
+  "configurationSha256": "7fb061c18e4864820d9b3879c5d4f02d6d6231d3a334caa576e3660436c050d3",
+  "approvals": [],
+  "preflight": {
+    "cliVersion": "0.167.1",
+    "features": {
+      "shell_tool": false,
+      "shell_snapshot": false,
+      "apps": false,
+      "hooks": false,
+      "multi_agent": false,
+      "multi_agent_v2": false,
+      "plugins": false,
+      "remote_plugin": false,
+      "skill_mcp_dependency_install": false,
+      "skill_search": false,
+      "memories": false,
+      "goals": false,
+      "browser_use": false,
+      "browser_use_external": false,
+      "browser_use_full_cdp_access": false,
+      "computer_use": false,
+      "in_app_browser": false,
+      "in_app_chat": false,
+      "in_app_local_automation": false,
+      "image_generation": false,
+      "view_image": false,
+      "code_mode": false,
+      "code_mode_host": false,
+      "code_mode_only": false,
+      "artifact": false,
+      "workspace_dependencies": false,
+      "tool_suggest": false,
+      "step_model_switching": false,
+      "request_permissions_tool": false,
+      "auth_elicitation": false,
+      "realtime_conversation": false,
+      "daemon_auto_start": false,
+      "sleep_tool": false,
+      "agent_message_board": false,
+      "send_message_to_user_async": false,
+      "external_agent_memory_import": false,
+      "skip_host_skill_discovery": true
+    },
+    "mcpServerCount": 0,
+    "auth": "chatgpt-existing-profile",
+    "modelCatalogued": "gpt-6.1-sol",
+    "accountModelAccess": "not-yet-observed",
+    "skills": "disabled-and-context-checked"
+  },
+  "artifactSha256": "751edac0b4e97b7a51103cc4f55e755c34d6b3950d7c696a98081d7ecff601db",
+  "usage": {
+    "input_tokens": 33462,
+    "cached_input_tokens": 0,
+    "output_tokens": 4039
+  },
+  "modelInvocations": 1,
+  "wireSha256": "1848acbee5c381cb706837617bfbc2ac95102bc753e569ad97c5313c7b8d75ba",
+  "captureId": "002ff39e-a81e-451e-9906-49e43ccd4600",
+  "captureSha256": "9ba374ca605453d5fab12cc4558a6055f056e64c648e6b2bef407931139eb079",
+  "eventDiagnosis": {
+    "version": "codex-0.167.1-events-v4",
+    "accepted": true,
+    "reasonCode": null,
+    "reason": null,
+    "completed": true,
+    "usage": {
+      "input_tokens": 33462,
+      "cached_input_tokens": 0,
+      "output_tokens": 4039
+    },
+    "types": {
+      "thread.started": 1,
+      "item.completed:error": 2,
+      "turn.started": 1,
+      "item.completed:agent_message": 1,
+      "turn.completed": 1
+    },
+    "issues": [],
+    "warnings": [
+      {
+        "code": "startup_config_1",
+        "line": 2,
+        "itemId": "item_0"
+      },
+      {
+        "code": "startup_config_2",
+        "line": 3,
+        "itemId": "item_1"
+      }
+    ]
+  },
+  "observedModel": null,
+  "subscriptionUsage": null,
+  "attempts": 1,
+  "corrections": 0,
+  "limitations": [
+    "Modelo e esforco solicitados fixados; identidade remota nao atestada pela CLI.",
+    "Disponibilidade no catalogo nao comprova acesso da conta.",
+    "Consumo da assinatura e cobranca nao informados pela CLI; sem estimativa por preco de API.",
+    "Tentativas contam invocacoes do runner; tentativas internas do servico nao informadas.",
+    "Recibo local e evidencia rastreavel, sem assinatura criptografica de identidade humana."
+  ],
+  "sha256": "8250603a6b94df9d10da9afa2972cebe13e54adad9f183d523aa78712a54e56c"
+}

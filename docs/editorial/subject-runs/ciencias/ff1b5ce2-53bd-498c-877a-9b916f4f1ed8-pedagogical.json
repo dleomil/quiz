@@ -1,0 +1,1080 @@
+{
+  "scenarioId": "135ccbb7-d0bb-42e3-a4f9-bd7b874ad6de",
+  "inputState": "complete",
+  "input": {
+    "workItemId": "2026-t3-v2/ciencias/como-ouvimos/pedagogical-final",
+    "contentSetId": "2026-t3-v2",
+    "subjectId": "ciencias",
+    "topicId": "como-ouvimos",
+    "grade": "3",
+    "academicYear": 2026,
+    "term": "t3",
+    "authorizedSkill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+    "sourceRef": {
+      "referenceId": "roteiro-av-trimestral-novembro-2026",
+      "section": "Ciências",
+      "topic": "como-ouvimos"
+    },
+    "questionVersion": 1,
+    "authorizedObjective": "Reconhecer o caminho do som e estruturas auditivas em nível infantil",
+    "manifestState": "frozen",
+    "humanFreezeApproval": {
+      "approvedBy": "dleomil",
+      "approvedAt": "2026-11-02",
+      "evidenceRef": "docs/specs/final-exams-november-2026-intake.md#congelamento-da-matriz"
+    },
+    "requestedPass": "pedagogical",
+    "sourceStatus": "authorized",
+    "proposals": [
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_001",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Quando uma campainha toca, qual estímulo percorre o canal auditivo e faz o tímpano vibrar?",
+        "options": [
+          "A luz refletida pela campainha",
+          "O som produzido pela campainha",
+          "O cheiro do metal",
+          "A cor do objeto"
+        ],
+        "correctIndex": 1,
+        "explanation": "O som produzido pela campainha percorre o canal auditivo e faz o tímpano vibrar.",
+        "wrongExplanations": {
+          "0": "A luz pode ser percebida pelos olhos, mas não é o estímulo que faz o tímpano vibrar.",
+          "2": "O cheiro é percebido pelo nariz e não faz o tímpano vibrar.",
+          "3": "A cor é percebida pelos olhos; o som é que faz o tímpano vibrar."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_002",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Qual parte do ouvido recebe o som do ambiente e o conduz para dentro?",
+        "options": [
+          "A pálpebra",
+          "A língua",
+          "O canal auditivo",
+          "O cotovelo"
+        ],
+        "correctIndex": 2,
+        "explanation": "O canal auditivo conduz o som até o tímpano.",
+        "wrongExplanations": {
+          "0": "A pálpebra protege os olhos e não conduz sons ao ouvido.",
+          "1": "A língua ajuda a perceber sabores, não conduz o som ao ouvido.",
+          "3": "O cotovelo não faz parte do caminho da audição."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_003",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "O que pode acontecer com o tímpano quando o som chega ao ouvido?",
+        "options": [
+          "Ele muda de cor",
+          "Ele se transforma em ar",
+          "Ele deixa de existir",
+          "Ele vibra"
+        ],
+        "correctIndex": 3,
+        "explanation": "O som faz o tímpano vibrar, iniciando a transmissão das vibrações pelo ouvido.",
+        "wrongExplanations": {
+          "0": "O tímpano não muda de cor ao receber sons.",
+          "1": "O tímpano não vira ar; ele vibra com o som.",
+          "2": "Ouvir não faz o tímpano deixar de existir."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_004",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Depois do tímpano, o que ajuda a levar as vibrações para dentro do ouvido?",
+        "options": [
+          "Pequenos ossos do ouvido",
+          "Os dentes",
+          "Os cabelos",
+          "As unhas"
+        ],
+        "correctIndex": 0,
+        "explanation": "Pequenos ossos do ouvido transmitem as vibrações adiante.",
+        "wrongExplanations": {
+          "1": "Os dentes ajudam na mastigação e não transmitem o som dentro do ouvido.",
+          "2": "Os cabelos não conduzem as vibrações do tímpano.",
+          "3": "As unhas não participam do caminho da audição."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_005",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Qual estrutura do ouvido interno participa da transformação das vibrações em sinais para o cérebro?",
+        "options": [
+          "A íris",
+          "A cóclea",
+          "A narina",
+          "A língua"
+        ],
+        "correctIndex": 1,
+        "explanation": "Na cóclea, vibrações são transformadas em sinais que seguem pelo nervo auditivo.",
+        "wrongExplanations": {
+          "0": "A íris é uma parte do olho, não do ouvido.",
+          "2": "A narina participa do olfato, não da audição.",
+          "3": "A língua percebe sabores; a cóclea participa da audição."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_006",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Por onde os sinais da audição seguem até o cérebro?",
+        "options": [
+          "Pelo nervo do braço",
+          "Pelo esôfago",
+          "Pelo nervo auditivo",
+          "Pela pele"
+        ],
+        "correctIndex": 2,
+        "explanation": "O nervo auditivo leva sinais do ouvido ao cérebro, que ajuda a reconhecer os sons.",
+        "wrongExplanations": {
+          "0": "O nervo do braço participa de sensações e movimentos do braço, não leva sinais auditivos.",
+          "1": "O esôfago conduz alimentos, não sinais auditivos.",
+          "3": "A pele não é o caminho dos sinais que saem do ouvido para o cérebro."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_007",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Qual ordem simplificada mostra o caminho do som até ser reconhecido?",
+        "options": [
+          "Cérebro, língua, som e nariz",
+          "Olhos, tímpano, cotovelo e cérebro",
+          "Nariz, pulmão, ouvido e pele",
+          "Som, tímpano, estruturas internas do ouvido e cérebro"
+        ],
+        "correctIndex": 3,
+        "explanation": "O som faz o tímpano vibrar; estruturas do ouvido transmitem sinais que o cérebro interpreta.",
+        "wrongExplanations": {
+          "0": "Cérebro, língua, som e nariz não mostram o caminho que as vibrações seguem até serem reconhecidas.",
+          "1": "Olhos e cotovelo não participam do caminho da audição.",
+          "2": "Nariz, pulmão e pele não transmitem as vibrações sonoras ao cérebro."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_008",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Por que ouvimos sons diferentes de uma buzina e de um passarinho?",
+        "options": [
+          "O cérebro recebe sinais diferentes dos sons produzidos",
+          "A buzina manda imagens ao cérebro",
+          "O ouvido sente o cheiro dos sons",
+          "O passarinho transforma o som em luz"
+        ],
+        "correctIndex": 0,
+        "explanation": "A buzina e o passarinho vibram de maneiras diferentes e produzem sons diferentes. O cérebro ajuda a interpretar os sinais que chegam pelo ouvido.",
+        "wrongExplanations": {
+          "1": "Uma buzina produz som, não envia imagens para o cérebro.",
+          "2": "Cheiros são percebidos pelo olfato, não pelo ouvido.",
+          "3": "O canto não se transforma em luz para ser ouvido."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_009",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Quando alguém fala perto de você, o que inicia a audição?",
+        "options": [
+          "A boca envia palavras diretamente ao cérebro da outra pessoa",
+          "A voz produz som que se propaga até os ouvidos",
+          "A luz da fala entra pelo ouvido",
+          "O ar transforma a voz em sabor"
+        ],
+        "correctIndex": 1,
+        "explanation": "A voz produz ondas sonoras que chegam aos ouvidos e iniciam o caminho da audição.",
+        "wrongExplanations": {
+          "0": "A fala não envia palavras diretamente ao cérebro sem passar pela audição.",
+          "2": "A luz é percebida pelos olhos, não inicia a audição.",
+          "3": "Sabores são percebidos pela língua, não são produzidos pelo ar da fala."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_010",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Qual parte vibra com o som e separa a entrada do ouvido de suas estruturas internas?",
+        "options": [
+          "A sobrancelha",
+          "A bochecha",
+          "O tímpano",
+          "A ponta do nariz"
+        ],
+        "correctIndex": 2,
+        "explanation": "O tímpano vibra com o som e transmite essas vibrações para dentro do ouvido.",
+        "wrongExplanations": {
+          "0": "A sobrancelha fica acima do olho e não separa partes do ouvido.",
+          "1": "A bochecha não é uma estrutura do caminho interno da audição.",
+          "3": "O nariz participa do olfato, não transmite vibrações do tímpano."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_011",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Uma criança escuta um sino e percebe que ele está tocando. Qual órgão participa dessa percepção?",
+        "options": [
+          "O estômago",
+          "O joelho",
+          "O pulmão",
+          "O ouvido"
+        ],
+        "correctIndex": 3,
+        "explanation": "O ouvido recebe os sons e envia sinais que o cérebro interpreta.",
+        "wrongExplanations": {
+          "0": "O estômago participa da digestão, não recebe o som do sino.",
+          "1": "O joelho não é responsável pela audição.",
+          "2": "O pulmão participa da respiração, não reconhece o som."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_012",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Por que o cérebro é importante para ouvir?",
+        "options": [
+          "Ele interpreta os sinais que chegam pelo nervo auditivo",
+          "Ele produz a vibração da campainha",
+          "Ele transforma sons em cheiros",
+          "Ele substitui o tímpano"
+        ],
+        "correctIndex": 0,
+        "explanation": "O cérebro interpreta os sinais enviados pelo nervo auditivo para reconhecer sons.",
+        "wrongExplanations": {
+          "1": "A campainha vibra para produzir seu som; o cérebro não causa essa vibração.",
+          "2": "Sons não são transformados em cheiros para serem reconhecidos.",
+          "3": "O cérebro não ocupa o lugar do tímpano no ouvido."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_013",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "O que leva as vibrações do tímpano em direção ao ouvido interno?",
+        "options": [
+          "As costelas",
+          "Pequenos ossos do ouvido médio",
+          "Os dentes",
+          "Os dedos"
+        ],
+        "correctIndex": 1,
+        "explanation": "Os pequenos ossos do ouvido médio transmitem as vibrações do tímpano adiante.",
+        "wrongExplanations": {
+          "0": "As costelas protegem o tórax e não ficam no ouvido.",
+          "2": "Os dentes ficam na boca e não fazem parte do ouvido médio.",
+          "3": "Os dedos não transmitem vibrações dentro do ouvido."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_014",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Que estrutura transforma vibrações em sinais que podem seguir pelo nervo auditivo?",
+        "options": [
+          "A língua",
+          "A pupila",
+          "A cóclea",
+          "A orelha do pé"
+        ],
+        "correctIndex": 2,
+        "explanation": "A cóclea, no ouvido interno, ajuda a transformar vibrações em sinais nervosos.",
+        "wrongExplanations": {
+          "0": "A língua não transforma vibrações sonoras em sinais auditivos.",
+          "1": "A pupila faz parte do olho e regula a entrada de luz.",
+          "3": "Não existe uma orelha no pé que faça parte da audição."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_015",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Se o canal auditivo está no caminho do som, qual é uma de suas funções?",
+        "options": [
+          "Produzir a voz",
+          "Enxergar objetos",
+          "Levar alimento ao estômago",
+          "Conduzir o som até o tímpano"
+        ],
+        "correctIndex": 3,
+        "explanation": "O canal auditivo conduz o som que entra no ouvido até o tímpano.",
+        "wrongExplanations": {
+          "0": "A voz é produzida por estruturas da fala, não pelo canal auditivo.",
+          "1": "Enxergar é uma função dos olhos.",
+          "2": "O alimento segue pelo sistema digestório, não pelo canal auditivo."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_016",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Como a vibração da campainha pode ser percebida por uma pessoa?",
+        "options": [
+          "O som chega ao ouvido e os sinais são interpretados pelo cérebro",
+          "O som entra pelos olhos e vira imagem",
+          "A campainha encosta no nervo auditivo",
+          "O tímpano envia a campainha até o cérebro"
+        ],
+        "correctIndex": 0,
+        "explanation": "O som se propaga até o ouvido; o cérebro interpreta os sinais enviados pelo sistema auditivo.",
+        "wrongExplanations": {
+          "1": "O som não entra pelos olhos para ser ouvido.",
+          "2": "A campainha não precisa encostar no nervo auditivo; seu som se propaga.",
+          "3": "O tímpano não envia o objeto; ele vibra com o som."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_017",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Qual afirmação sobre a audição está correta?",
+        "options": [
+          "Som é percebido somente pela orelha externa",
+          "Várias estruturas do ouvido trabalham juntas para levar sinais ao cérebro",
+          "O tímpano é a única parte envolvida em ouvir",
+          "O cérebro não participa da audição"
+        ],
+        "correctIndex": 1,
+        "explanation": "A audição envolve o ouvido e o cérebro, que interpreta os sinais recebidos.",
+        "wrongExplanations": {
+          "0": "A orelha externa não é a única estrutura da audição.",
+          "2": "O tímpano é importante, mas outras estruturas também participam.",
+          "3": "O cérebro participa ao interpretar os sinais auditivos."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_018",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Como a parte externa do ouvido ajuda no início do caminho do som?",
+        "options": [
+          "Capta sons do ambiente e os direciona para o canal auditivo",
+          "Transforma os sons em palavras antes de chegarem ao cérebro",
+          "Envia sinais diretamente ao cérebro sem passar pelo tímpano",
+          "Impede que as vibrações cheguem ao canal auditivo"
+        ],
+        "correctIndex": 0,
+        "explanation": "A parte externa do ouvido capta sons do ambiente e os direciona para o canal auditivo.",
+        "wrongExplanations": {
+          "1": "A interpretação dos sons acontece no cérebro, depois que os sinais percorrem o caminho da audição.",
+          "2": "Os sons percorrem o canal auditivo e fazem o tímpano vibrar antes que os sinais cheguem ao cérebro.",
+          "3": "A parte externa ajuda o som a chegar ao canal auditivo; ela não bloqueia as vibrações."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_019",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Depois que o tímpano vibra, quais estruturas transmitem essas vibrações em direção ao ouvido interno?",
+        "options": [
+          "Os pequenos ossos do ouvido médio",
+          "A língua e os dentes",
+          "As pálpebras e os cílios",
+          "As narinas e o céu da boca"
+        ],
+        "correctIndex": 0,
+        "explanation": "Os pequenos ossos do ouvido médio vibram e transmitem essas vibrações em direção ao ouvido interno.",
+        "wrongExplanations": {
+          "1": "Língua e dentes participam de outras funções, mas não transmitem as vibrações do tímpano.",
+          "2": "Pálpebras e cílios protegem os olhos; não fazem parte do caminho do som.",
+          "3": "Narinas e céu da boca não transmitem as vibrações do tímpano ao ouvido interno."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      },
+      {
+        "schemaVersion": "content-v1",
+        "id": "2026t3v2_ciencias_como-ouvimos_020",
+        "contentSetId": "2026-t3-v2",
+        "subject": "ciencias",
+        "topic": "como-ouvimos",
+        "question": "Qual sequência liga o som ao reconhecimento de uma palavra falada?",
+        "options": [
+          "O som chega ao ouvido e o cérebro interpreta os sinais",
+          "A palavra entra pelo nariz e vira som",
+          "O olho recebe o som e envia ao ouvido",
+          "O estômago interpreta as vibrações"
+        ],
+        "correctIndex": 0,
+        "explanation": "O ouvido recebe o som da fala e envia sinais que o cérebro interpreta como palavras.",
+        "wrongExplanations": {
+          "1": "O nariz não recebe palavras faladas para transformá-las em som.",
+          "2": "O olho percebe luz; o ouvido recebe sons.",
+          "3": "O estômago não interpreta sinais auditivos."
+        },
+        "skill": "reconhecer-caminho-do-som-e-estruturas-auditivas",
+        "sourceRef": {
+          "referenceId": "roteiro-av-trimestral-novembro-2026",
+          "section": "Ciências",
+          "topic": "como-ouvimos"
+        },
+        "reviewStatus": "draft",
+        "version": 1,
+        "questionPt": null
+      }
+    ]
+  },
+  "output": {
+    "agent": "pedagogical_quality",
+    "workItemId": "2026-t3-v2/ciencias/como-ouvimos/pedagogical-final",
+    "contentSetId": "2026-t3-v2",
+    "subjectId": "ciencias",
+    "topicId": "como-ouvimos",
+    "reviewPass": "pedagogical",
+    "decision": "adjustments_required",
+    "facts": [
+      "A entrada declara objetivo curricular, habilidade, 3º ano, ano de 2026, T3, fonte autorizada e aprovação identificada do congelamento.",
+      "Foram avaliadas exclusivamente as 20 propostas autorizadas na passagem pedagógica.",
+      "Todas as propostas apresentam quatro alternativas, índice correto válido, explicação e três feedbacks associados aos índices incorretos.",
+      "Os enunciados e feedbacks estão em português; não há lacunas a preservar nem tradução de apoio que revele a resposta.",
+      "O lote contempla canal auditivo, tímpano, ossículos, cóclea, nervo auditivo e interpretação cerebral.",
+      "A prova de isolamento apresentada declara ferramentas desativadas e nenhum servidor MCP; nenhuma ferramenta foi utilizada.",
+      "Não foi consultado parecer da passagem linguística."
+    ],
+    "doubts": [],
+    "findings": [
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_003",
+        "criterion": "Plausibilidade dos distratores",
+        "severity": "major",
+        "evidence": "As alternativas sobre mudar de cor, transformar-se em ar e deixar de existir permitem acertar por exclusão de acontecimentos fantasiosos.",
+        "recommendation": "Substituir os distratores por equívocos infantis plausíveis sobre a função do tímpano, mantendo uma única resposta correta."
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_007",
+        "criterion": "Validade da avaliação da sequência auditiva",
+        "severity": "major",
+        "evidence": "Todas as sequências incorretas incluem órgãos alheios ao caminho auditivo; somente a correta apresenta uma sequência inteiramente relacionada à audição.",
+        "recommendation": "Construir sequências com estruturas auditivas em ordens diferentes, sem exigir detalhes além do objetivo autorizado."
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_008",
+        "criterion": "Plausibilidade dos distratores",
+        "severity": "major",
+        "evidence": "Enviar imagens pela buzina, sentir cheiro pelo ouvido e transformar canto em luz são distratores fantasiosos, que dispensam compreender a interpretação dos sinais auditivos.",
+        "recommendation": "Usar equívocos plausíveis sobre os sinais recebidos e a participação do ouvido e do cérebro."
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_009",
+        "criterion": "Plausibilidade dos distratores",
+        "severity": "major",
+        "evidence": "Duas alternativas descrevem luz da fala e transformação da voz em sabor, deixando apenas um distrator relacionado a uma possível concepção sobre comunicação.",
+        "recommendation": "Preservar a resposta correta e substituir os dois distratores fantasiosos por interpretações incorretas plausíveis da propagação sonora."
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_014",
+        "criterion": "Plausibilidade e adequação dos distratores",
+        "severity": "major",
+        "evidence": "A alternativa 'A orelha do pé' inventa uma estrutura corporal e funciona como opção cômica, sem avaliar uma concepção sobre a audição.",
+        "recommendation": "Substituir a estrutura inexistente por uma estrutura real cuja função possa ser distinguida da função da cóclea."
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_016",
+        "criterion": "Plausibilidade dos distratores",
+        "severity": "major",
+        "evidence": "Enviar a campainha ao cérebro e transformar som em imagem pelos olhos são alternativas fantasiosas; o acerto pode decorrer da rejeição desses absurdos.",
+        "recommendation": "Usar distratores que representem erros plausíveis sobre transmissão de vibrações, sinais nervosos e interpretação cerebral."
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_020",
+        "criterion": "Validade da avaliação do caminho auditivo",
+        "severity": "major",
+        "evidence": "As alternativas incorretas atribuem a recepção ou interpretação da fala ao nariz, ao olho ou ao estômago, sem apresentar uma sequência auditiva concorrente plausível.",
+        "recommendation": "Apresentar sequências incorretas plausíveis do caminho auditivo, com uma única sequência correta."
+      }
+    ],
+    "recommendations": [
+      "Revisar os distratores dos sete IDs com achados e atualizar os respectivos feedbacks.",
+      "Submeter os IDs alterados a novas passagens pedagógica e linguística independentes.",
+      "Preservar a aprovação humana aplicável ao pacote exato; este parecer não autoriza implementação ou publicação."
+    ],
+    "humanApprovalRequired": true,
+    "results": [
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_001",
+        "decision": "approved",
+        "findings": [],
+        "doubts": [],
+        "checks": {
+          "question": "Relaciona a campainha ao estímulo que percorre o canal auditivo; instrução em português, sem lacuna ou resposta fornecida.",
+          "options": "Som, luz, cheiro e cor permitem distinguir modalidades sensoriais sem equivalência entre alternativas.",
+          "answer": "O índice 1 identifica unicamente o som como estímulo que faz o tímpano vibrar.",
+          "explanation": "Explicita a relação entre som, canal auditivo e vibração do tímpano em nível adequado à série.",
+          "wrongExplanations": "Os índices 0, 2 e 3 recebem feedbacks específicos que diferenciam visão, olfato e audição."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_002",
+        "decision": "approved",
+        "findings": [],
+        "doubts": [],
+        "checks": {
+          "question": "Solicita reconhecer uma estrutura que conduz o som para dentro do ouvido; contexto suficiente para a escolha.",
+          "options": "As quatro partes corporais são distintas; apenas o canal auditivo atende à função descrita.",
+          "answer": "O índice 2 corresponde ao canal auditivo e é a única resposta defensável entre as opções.",
+          "explanation": "Precisa o destino da condução sonora: o tímpano.",
+          "wrongExplanations": "Os índices 0, 1 e 3 esclarecem por que pálpebra, língua e cotovelo não conduzem o som pelo ouvido."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_003",
+        "decision": "adjustments_required",
+        "findings": [
+          {
+            "questionId": "2026t3v2_ciencias_como-ouvimos_003",
+            "criterion": "Plausibilidade dos distratores",
+            "severity": "major",
+            "evidence": "Mudar de cor, transformar-se em ar e deixar de existir são acontecimentos fantasiosos, facilmente descartáveis.",
+            "recommendation": "Usar equívocos plausíveis sobre a função do tímpano e ajustar os feedbacks."
+          }
+        ],
+        "doubts": [],
+        "checks": {
+          "question": "Pergunta diretamente sobre a reação do tímpano à chegada do som, alinhada ao objetivo.",
+          "options": "Os três distratores fantasiosos reduzem a avaliação do conhecimento sobre vibração.",
+          "answer": "O índice 3 está correto: o tímpano vibra com o som.",
+          "explanation": "Relaciona a vibração do tímpano à transmissão pelo ouvido de forma adequada ao modelo infantil.",
+          "wrongExplanations": "Os índices 0, 1 e 2 correspondem às opções, mas apenas negam situações fantasiosas; precisam acompanhar os novos distratores."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_004",
+        "decision": "approved",
+        "findings": [],
+        "doubts": [],
+        "checks": {
+          "question": "Localiza a etapa posterior à vibração do tímpano, sem exigir os nomes individuais dos ossículos.",
+          "options": "Pequenos ossos do ouvido se distinguem de dentes, cabelos e unhas no caminho auditivo descrito.",
+          "answer": "O índice 0 identifica corretamente os ossículos como transmissores das vibrações.",
+          "explanation": "Explica a transmissão das vibrações com vocabulário acessível ao 3º ano.",
+          "wrongExplanations": "Os índices 1, 2 e 3 rejeitam estruturas que não realizam a transmissão do tímpano no percurso apresentado."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_005",
+        "decision": "approved",
+        "findings": [],
+        "doubts": [],
+        "checks": {
+          "question": "Avalia a função da cóclea no ouvido interno sem exigir mecanismos celulares avançados.",
+          "options": "As estruturas são reais e distintas; apenas a cóclea participa da transformação solicitada.",
+          "answer": "O índice 1 identifica corretamente a cóclea.",
+          "explanation": "Distingue vibrações de sinais e conecta a cóclea ao nervo auditivo.",
+          "wrongExplanations": "Os índices 0, 2 e 3 diferenciam as funções e localizações das estruturas incorretas."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_006",
+        "decision": "approved",
+        "findings": [],
+        "doubts": [],
+        "checks": {
+          "question": "Solicita reconhecer o caminho dos sinais auditivos até o cérebro.",
+          "options": "Nervo auditivo, nervo do braço, esôfago e pele são alternativas distintas, sem concorrência funcional no contexto.",
+          "answer": "O índice 2 identifica corretamente o nervo auditivo.",
+          "explanation": "Apresenta transmissão de sinais e participação cerebral sem afirmar que o som material percorre o nervo.",
+          "wrongExplanations": "Os índices 0, 1 e 3 explicam por que os caminhos indicados não levam os sinais auditivos ao cérebro."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_007",
+        "decision": "adjustments_required",
+        "findings": [
+          {
+            "questionId": "2026t3v2_ciencias_como-ouvimos_007",
+            "criterion": "Validade da avaliação da sequência auditiva",
+            "severity": "major",
+            "evidence": "Todas as sequências incorretas incluem órgãos alheios à audição; não é necessário conhecer a ordem das estruturas auditivas para eliminá-las.",
+            "recommendation": "Usar estruturas auditivas em sequências incorretas plausíveis."
+          }
+        ],
+        "doubts": [],
+        "checks": {
+          "question": "Solicita uma sequência simplificada pertinente ao objetivo curricular.",
+          "options": "A composição das opções permite identificar a correta sem avaliar efetivamente a ordem do caminho auditivo.",
+          "answer": "O índice 3 é uma sequência simplificada correta, sem exigir etapas intermediárias omitidas.",
+          "explanation": "Relaciona vibração do tímpano, transmissão pelo ouvido e interpretação cerebral.",
+          "wrongExplanations": "Os índices 0, 1 e 2 justificam a exclusão de órgãos alheios; devem passar a explicar os erros de sequência."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_008",
+        "decision": "adjustments_required",
+        "findings": [
+          {
+            "questionId": "2026t3v2_ciencias_como-ouvimos_008",
+            "criterion": "Plausibilidade dos distratores",
+            "severity": "major",
+            "evidence": "As opções incorretas associam buzina a imagens, ouvido a cheiro e canto a luz, sem equívocos plausíveis sobre a interpretação auditiva.",
+            "recommendation": "Substituir as três opções por concepções incorretas plausíveis sobre sinais e reconhecimento dos sons."
+          }
+        ],
+        "doubts": [],
+        "checks": {
+          "question": "Contextualiza a interpretação cerebral com dois sons cotidianos e permanece relacionada ao objetivo.",
+          "options": "Os distratores fantasiosos tornam insuficiente a avaliação do reconhecimento de sinais diferentes.",
+          "answer": "O índice 0 está correto: sons diferentes geram sinais auditivos que o cérebro distingue.",
+          "explanation": "Conecta diferenças nas vibrações e nos sons à interpretação dos sinais pelo cérebro.",
+          "wrongExplanations": "Os índices 1, 2 e 3 correspondem às opções, mas precisam ser refeitos após substituir os distratores."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_009",
+        "decision": "adjustments_required",
+        "findings": [
+          {
+            "questionId": "2026t3v2_ciencias_como-ouvimos_009",
+            "criterion": "Plausibilidade dos distratores",
+            "severity": "major",
+            "evidence": "Luz da fala e transformação da voz em sabor são alternativas fantasiosas; apenas o envio direto de palavras representa um possível equívoco sobre o processo.",
+            "recommendation": "Trocar as duas alternativas fantasiosas por equívocos plausíveis sobre a chegada do som ao ouvido."
+          }
+        ],
+        "doubts": [],
+        "checks": {
+          "question": "Usa uma situação de fala próxima para avaliar a chegada do som aos ouvidos.",
+          "options": "A resposta e o primeiro distrator abordam o processo; os outros dois enfraquecem a qualidade da escolha.",
+          "answer": "O índice 1 descreve corretamente a propagação sonora até os ouvidos.",
+          "explanation": "Introduz ondas sonoras de maneira breve e vinculada à situação cotidiana.",
+          "wrongExplanations": "Os índices 0, 2 e 3 estão associados corretamente, mas os dois últimos devem acompanhar distratores mais plausíveis."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_010",
+        "decision": "approved",
+        "findings": [],
+        "doubts": [],
+        "checks": {
+          "question": "Apresenta, em modelo infantil, o tímpano como membrana vibratória entre o canal e as estruturas posteriores.",
+          "options": "As alternativas são distintas; somente o tímpano combina localização e função solicitadas.",
+          "answer": "O índice 2 identifica corretamente o tímpano.",
+          "explanation": "Explica a transmissão das vibrações para dentro do ouvido sem exigir terminologia anatômica adicional.",
+          "wrongExplanations": "Os índices 0, 1 e 3 diferenciam as partes faciais da estrutura auditiva solicitada."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_011",
+        "decision": "approved",
+        "findings": [],
+        "doubts": [],
+        "checks": {
+          "question": "Avalia o reconhecimento básico do órgão envolvido na audição de um sino.",
+          "options": "Estômago, joelho, pulmão e ouvido são distintos; somente o ouvido atende ao contexto auditivo.",
+          "answer": "O índice 3 é correto; a pergunta sobre participação não atribui toda a percepção exclusivamente ao ouvido.",
+          "explanation": "Complementa a resposta com a recepção sonora e a interpretação dos sinais pelo cérebro.",
+          "wrongExplanations": "Os índices 0, 1 e 2 diferenciam digestão, articulação corporal e respiração da função auditiva."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_012",
+        "decision": "approved",
+        "findings": [],
+        "doubts": [],
+        "checks": {
+          "question": "Pergunta pela contribuição do cérebro para a audição, alinhada ao reconhecimento do caminho auditivo.",
+          "options": "A interpretação dos sinais se distingue de produzir o som, transformar modalidades sensoriais ou substituir o tímpano.",
+          "answer": "O índice 0 identifica corretamente a interpretação dos sinais do nervo auditivo.",
+          "explanation": "Explica que interpretar os sinais permite reconhecer sons.",
+          "wrongExplanations": "Os índices 1, 2 e 3 esclarecem a diferença entre produção sonora, interpretação e função do tímpano."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_013",
+        "decision": "approved",
+        "findings": [],
+        "doubts": [],
+        "checks": {
+          "question": "Solicita identificar a transmissão entre o tímpano e o ouvido interno.",
+          "options": "Os pequenos ossos do ouvido médio são a única estrutura apresentada que realiza essa transmissão.",
+          "answer": "O índice 1 está correto e distingue ossículos de outras partes corporais.",
+          "explanation": "Explicita a transmissão das vibrações do tímpano pelos pequenos ossos.",
+          "wrongExplanations": "Os índices 0, 2 e 3 esclarecem que costelas, dentes e dedos não integram essa etapa auditiva."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_014",
+        "decision": "adjustments_required",
+        "findings": [
+          {
+            "questionId": "2026t3v2_ciencias_como-ouvimos_014",
+            "criterion": "Plausibilidade e adequação dos distratores",
+            "severity": "major",
+            "evidence": "A opção 'A orelha do pé' é uma estrutura inventada, descartável sem conhecimento sobre audição.",
+            "recommendation": "Usar uma estrutura real e explicar por que ela não desempenha a função da cóclea."
+          }
+        ],
+        "doubts": [],
+        "checks": {
+          "question": "Avalia a transformação de vibrações em sinais que seguem pelo nervo auditivo.",
+          "options": "A alternativa sobre uma orelha no pé compromete a plausibilidade do conjunto.",
+          "answer": "O índice 2 identifica corretamente a cóclea no modelo simplificado.",
+          "explanation": "Localiza a cóclea no ouvido interno e apresenta sua participação na transformação em sinais nervosos.",
+          "wrongExplanations": "Os índices 0, 1 e 3 estão preenchidos; o feedback 3 apenas nega uma estrutura inexistente e precisa acompanhar sua substituição."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_015",
+        "decision": "approved",
+        "findings": [],
+        "doubts": [],
+        "checks": {
+          "question": "Solicita a função específica do canal auditivo; informar sua participação no caminho do som não entrega o destino solicitado.",
+          "options": "As funções de produzir voz, enxergar, conduzir alimento e conduzir som são distintas.",
+          "answer": "O índice 3 está correto: o canal conduz o som até o tímpano.",
+          "explanation": "Relaciona explicitamente entrada do som e chegada ao tímpano.",
+          "wrongExplanations": "Os índices 0, 1 e 2 distinguem funções vocais, visuais e digestórias da função auditiva."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_016",
+        "decision": "adjustments_required",
+        "findings": [
+          {
+            "questionId": "2026t3v2_ciencias_como-ouvimos_016",
+            "criterion": "Plausibilidade dos distratores",
+            "severity": "major",
+            "evidence": "Transformar som em imagem pelos olhos e enviar a própria campainha ao cérebro são acontecimentos fantasiosos.",
+            "recommendation": "Usar erros plausíveis sobre as etapas auditivas e atualizar os feedbacks correspondentes."
+          }
+        ],
+        "doubts": [],
+        "checks": {
+          "question": "Relaciona a vibração de uma fonte sonora à percepção, em situação cotidiana compatível com o objetivo.",
+          "options": "O conjunto contém distratores fantasiosos que permitem acertar sem compreender o percurso auditivo.",
+          "answer": "O índice 0 apresenta uma via correta para perceber o som da campainha.",
+          "explanation": "Distingue propagação sonora até o ouvido e interpretação dos sinais pelo cérebro.",
+          "wrongExplanations": "Os índices 1, 2 e 3 correspondem às opções; os feedbacks dos distratores substituídos deverão explicar equívocos auditivos reais."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_017",
+        "decision": "approved",
+        "findings": [],
+        "doubts": [],
+        "checks": {
+          "question": "Avalia a compreensão de que a audição depende da participação conjunta de estruturas.",
+          "options": "Os distratores representam reduções plausíveis do processo à orelha externa, ao tímpano ou à ausência do cérebro.",
+          "answer": "O índice 1 é a única afirmação correta sobre o funcionamento integrado da audição.",
+          "explanation": "Conecta a participação do ouvido à interpretação cerebral.",
+          "wrongExplanations": "Os índices 0, 2 e 3 corrigem especificamente cada ideia de participação exclusiva ou de exclusão do cérebro."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_018",
+        "decision": "approved",
+        "findings": [],
+        "doubts": [],
+        "checks": {
+          "question": "Solicita a função da parte externa no início do caminho auditivo.",
+          "options": "Os distratores confundem captação, interpretação, transmissão direta e bloqueio, mantendo relação com o processo avaliado.",
+          "answer": "O índice 0 descreve corretamente a captação e o direcionamento dos sons ao canal auditivo.",
+          "explanation": "Explicita a ligação entre a parte externa e o canal auditivo.",
+          "wrongExplanations": "Os índices 1, 2 e 3 corrigem a interpretação prematura, o salto de etapas e a ideia de bloqueio das vibrações."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_019",
+        "decision": "approved",
+        "findings": [],
+        "doubts": [],
+        "checks": {
+          "question": "Define claramente a etapa posterior à vibração do tímpano e o destino em direção ao ouvido interno.",
+          "options": "Os conjuntos de estruturas são distintos; somente os ossículos pertencem à etapa solicitada.",
+          "answer": "O índice 0 identifica corretamente os pequenos ossos do ouvido médio.",
+          "explanation": "Explica que os ossículos vibram e transmitem as vibrações em direção ao ouvido interno.",
+          "wrongExplanations": "Os índices 1, 2 e 3 explicam por que os conjuntos corporais apresentados não realizam essa transmissão."
+        }
+      },
+      {
+        "questionId": "2026t3v2_ciencias_como-ouvimos_020",
+        "decision": "adjustments_required",
+        "findings": [
+          {
+            "questionId": "2026t3v2_ciencias_como-ouvimos_020",
+            "criterion": "Validade da avaliação do caminho auditivo",
+            "severity": "major",
+            "evidence": "As opções incorretas usam nariz, olho e estômago; não exigem distinguir etapas plausíveis do reconhecimento auditivo.",
+            "recommendation": "Construir sequências incorretas plausíveis com etapas do caminho auditivo e respectivos feedbacks."
+          }
+        ],
+        "doubts": [],
+        "checks": {
+          "question": "Solicita relacionar recepção sonora e reconhecimento da fala, dentro do objetivo curricular.",
+          "options": "Os distratores são elimináveis pela associação a órgãos de outros sistemas, sem avaliar a sequência solicitada.",
+          "answer": "O índice 0 apresenta corretamente a recepção pelo ouvido e a interpretação cerebral dos sinais.",
+          "explanation": "Explica o reconhecimento de palavras como interpretação cerebral dos sinais provenientes da fala.",
+          "wrongExplanations": "Os índices 1, 2 e 3 corrigem as atribuições a outros órgãos, mas devem ser substituídos por explicações dos novos erros de sequência."
+        }
+      }
+    ]
+  },
+  "execution": {
+    "kind": "isolated-editorial",
+    "runId": "6f4ac3f8-a3e0-4c93-b961-5e1cfee594db",
+    "agentInstanceId": "6f4ac3f8-a3e0-4c93-b961-5e1cfee594db",
+    "packageSha256": "90a96626627029d7e92c2f5dd59fea5cc1b8ad7c8d949b61601efdbdb6e3b375",
+    "questionSha256s": {
+      "2026t3v2_ciencias_como-ouvimos_001": "097176c6b815e47030f189fa7c442f5d7fd1713e256939e2ed8082ab444a3622",
+      "2026t3v2_ciencias_como-ouvimos_002": "bb2543a7bb9f69aa723bb0d6063ec257c4e0438c973721908bcd55bfff3425e9",
+      "2026t3v2_ciencias_como-ouvimos_003": "0a40a98805cb0ea2cd0f34efad90f4e7fda3e3adfa96f9044698e843e9b10f02",
+      "2026t3v2_ciencias_como-ouvimos_004": "daf8109cc3698e330ae694b44b27252696113bdeb2518fa79272754286273428",
+      "2026t3v2_ciencias_como-ouvimos_005": "27e84a6768f2f0ae1bfd0ddfa5be57cfb06691d73e2abc422e47a1cfc08ad723",
+      "2026t3v2_ciencias_como-ouvimos_006": "1de8812b03d068b54f82dfec703f049c237756f0177bc7cb5d5719c0de8c9b06",
+      "2026t3v2_ciencias_como-ouvimos_007": "7659187bec1a7b87834d1f039d2565d1a4bd1e6722a6fde79c4d9637c164882f",
+      "2026t3v2_ciencias_como-ouvimos_008": "76ecbead3935c1516fd4b2989de9fa16292a78182e04bbc282961b850cfef4d5",
+      "2026t3v2_ciencias_como-ouvimos_009": "5445b2575775bd69d153395cb56d80a621c7655a2550d8df27159ef905e8cc2d",
+      "2026t3v2_ciencias_como-ouvimos_010": "4a54ac7616247f83bcd2c63e58e3be14d6a4503774150c876d3f538df35bb36e",
+      "2026t3v2_ciencias_como-ouvimos_011": "6008abbdb5e6c05f0f7b4b412b5671966d50fa18236966d8c887c51c7b424e69",
+      "2026t3v2_ciencias_como-ouvimos_012": "797a0cb1734b69fb9c025e5ced13ed4203dd54883c99f28ce9402759f7e626d6",
+      "2026t3v2_ciencias_como-ouvimos_013": "5f47bbe0714a9756d09f66057888a4ea4c487fa2161dec565eefee6e46eee521",
+      "2026t3v2_ciencias_como-ouvimos_014": "763fc29fd1859ab130e51340af7cf71b5343bf42f45b9f637c2da830e7c8ddda",
+      "2026t3v2_ciencias_como-ouvimos_015": "c90582cbbec41074fdc50415a70ea0c0ad6971c7efebbbd49266389e56b9c151",
+      "2026t3v2_ciencias_como-ouvimos_016": "96c46d3da165e892f8db6ce1d72ff810aa4f134e09dd4c032e41712b56682d31",
+      "2026t3v2_ciencias_como-ouvimos_017": "0e06addcdaa234224195437aaa6cc66ba2d78dcf9408407f7158738597f5ab6f",
+      "2026t3v2_ciencias_como-ouvimos_018": "9a6a2cea8edcf0361f1f85862ec2d5ac05f1fa04b692c458b0451e1a3515e88f",
+      "2026t3v2_ciencias_como-ouvimos_019": "75e31c80103967a5f06b551804e544949a7ca2a04ce353fe5e73ffde44e90702",
+      "2026t3v2_ciencias_como-ouvimos_020": "9512184a1e7e467aa4c218a49bb6e535752150075961ae99c28f3ff4f63bda80"
+    },
+    "batchProposalSha256": "745158a0e3398c836815f40984422ceedfe88e830cc93eff5b605c9cc4eb9db3",
+    "batchQuestionIds": [
+      "2026t3v2_ciencias_como-ouvimos_001",
+      "2026t3v2_ciencias_como-ouvimos_002",
+      "2026t3v2_ciencias_como-ouvimos_003",
+      "2026t3v2_ciencias_como-ouvimos_004",
+      "2026t3v2_ciencias_como-ouvimos_005",
+      "2026t3v2_ciencias_como-ouvimos_006",
+      "2026t3v2_ciencias_como-ouvimos_007",
+      "2026t3v2_ciencias_como-ouvimos_008",
+      "2026t3v2_ciencias_como-ouvimos_009",
+      "2026t3v2_ciencias_como-ouvimos_010",
+      "2026t3v2_ciencias_como-ouvimos_011",
+      "2026t3v2_ciencias_como-ouvimos_012",
+      "2026t3v2_ciencias_como-ouvimos_013",
+      "2026t3v2_ciencias_como-ouvimos_014",
+      "2026t3v2_ciencias_como-ouvimos_015",
+      "2026t3v2_ciencias_como-ouvimos_016",
+      "2026t3v2_ciencias_como-ouvimos_017",
+      "2026t3v2_ciencias_como-ouvimos_018",
+      "2026t3v2_ciencias_como-ouvimos_019",
+      "2026t3v2_ciencias_como-ouvimos_020"
+    ],
+    "agent": "pedagogical_quality",
+    "pass": "pedagogical",
+    "completedAt": "2026-11-12T12:16:13.744Z",
+    "testOnly": false
+  }
+}

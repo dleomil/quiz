@@ -440,7 +440,7 @@
       "explanation": "A posição da Lua e as condições do céu mudam o que conseguimos observar.",
       "wrongExplanations": {
         "0": "A Lua continua existindo mesmo quando não está visível; sua posição e as condições do céu afetam sua observação.",
-        "1": "Na pergunta “A Lua não está visível em uma noite. Qual explicação é possível”, a opção “ela está sempre escondida atrás da Terra” não atende ao que se pede: a Lua não fica sempre atrás da Terra; ela pode estar abaixo do horizonte ou difícil de observar.",
+        "1": "A Lua não fica sempre atrás da Terra; ela pode estar abaixo do horizonte ou difícil de observar.",
         "2": "A Lua não produz luz própria: ela reflete a luz do Sol. Sua visibilidade depende também de sua posição e das condições do céu."
       },
       "skill": "comparar-observacoes-diurnas-e-noturnas",

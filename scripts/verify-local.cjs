@@ -68,6 +68,12 @@ const INFRA = new Set([
 const SCIENCE_DRAFT = /^docs\/drafts\/2026-t3-v2--ciencias--[a-z0-9-]+\.json$/;
 const SCIENCE_REVIEW_ONLY =
   /^docs\/editorial\/subject-runs\/ciencias\/[a-f0-9-]+-review-only\.json$/;
+const SCIENCE_CURATION =
+  /^docs\/editorial\/subject-runs\/ciencias\/[a-f0-9-]+-curation\.json$/;
+const SCIENCE_REVIEW =
+  /^docs\/editorial\/subject-runs\/ciencias\/[a-f0-9-]+-(?:pedagogical|linguistic)\.json$/;
+const SCIENCE_RECEIPT =
+  /^docs\/editorial\/subject-runs\/ciencias\/[a-f0-9-]+-(?:curation|pedagogical|linguistic)\.json\.receipt\.json$/;
 function profileFor(files) {
   if (files.includes('.github/subject-delivery.json')) return 'subject';
   if (
@@ -76,7 +82,10 @@ function profileFor(files) {
       (file) =>
         INFRA.has(file) ||
         SCIENCE_DRAFT.test(file) ||
-        SCIENCE_REVIEW_ONLY.test(file),
+        SCIENCE_REVIEW_ONLY.test(file) ||
+        SCIENCE_CURATION.test(file) ||
+        SCIENCE_REVIEW.test(file) ||
+        SCIENCE_RECEIPT.test(file),
     )
   )
     return 'science-drafts';
@@ -91,6 +100,38 @@ function verifyScienceDrafts(root, files) {
     require('./editorial-recovery.cjs').validateReport(report);
     if (report.publicationEligible !== false)
       throw new Error('evidencia review-only permite publicacao');
+  }
+  for (const name of files.filter((file) => SCIENCE_CURATION.test(file))) {
+    const report = JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
+    const evidence = require('./direct-curation.cjs').readCurationEvidence(
+      report,
+      root,
+    );
+    const errors = require('./direct-curation.cjs').validateDirectCuration(
+      evidence.scenario,
+      { expectedCount: 20 },
+    );
+    if (errors.length) throw new Error(errors.join('; '));
+  }
+  for (const name of files.filter((file) => SCIENCE_REVIEW.test(file))) {
+    const report = JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
+    const scenario = {
+      scenarioId: report.scenarioId,
+      inputState: report.inputState,
+      input: report.input,
+      output: report.output,
+    };
+    const errors =
+      require('./validate-codex-agents.cjs').validateEditorialScenario(
+        scenario,
+      );
+    if (errors.length) throw new Error(errors.join('; '));
+    if (
+      report.execution?.kind !== 'isolated-editorial' ||
+      report.execution.testOnly !== false ||
+      report.execution.pass !== report.input?.requestedPass
+    )
+      throw new Error('revisao de Ciencias sem recibo de execucao formal');
   }
   const policy = JSON.parse(
     fs.readFileSync(path.join(root, 'config/content-delivery-policy.json')),

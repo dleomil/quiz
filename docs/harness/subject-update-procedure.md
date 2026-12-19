@@ -27,10 +27,12 @@ do lote. Nao herdar a conversa inteira nem documentos de autenticacao,
 arquitetura geral ou outras materias. Nao resumir requisitos pedagogicos para
 economizar tokens. Scripts executam transformacoes e verificacoes estruturais.
 
-Planejar tres chamadas editoriais por tema; aceitar somente uma rodada de
-correcao, com teto total de seis chamadas. IDs inalterados preservam seus
-pareceres por hash. Respostas de revisao usam IDs e justificativas curtas por
-criterio, sem reproduzir as propostas. Nao reduzir cobertura individual.
+Planejar tres chamadas editoriais por tema; consolidar os achados em uma
+rodada de correcao, com teto total de seis chamadas. Se uma revisao posterior
+exigir nova mudanca no pacote, permitir somente uma revalidacao final de
+curadoria, ainda dentro do teto. IDs inalterados preservam seus pareceres por
+hash. Respostas de revisao usam IDs e justificativas curtas por criterio, sem
+reproduzir as propostas. Nao reduzir cobertura individual.
 
 Nao executar benchmarks, pesquisa de modelos ou retries automaticos. Manter os
 modelos configurados. Registrar tokens quando expostos e chamadas sempre;

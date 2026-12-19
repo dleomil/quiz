@@ -254,7 +254,7 @@ function editorialBatchSchema(contract, agent, subject, batchSize) {
     properties.proposals = {
       type: 'array',
       items: curatorProposalSchema(contract, subject),
-      minItems: 0,
+      minItems: batchSize,
       maxItems: batchSize,
     };
   } else {

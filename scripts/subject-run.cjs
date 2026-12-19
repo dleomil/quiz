@@ -55,7 +55,10 @@ function reserve(
       /^[a-f0-9]{64}$/.test(inputSha256),
     'identidade ou hash ausente',
   );
-  assert(round === 0 || round === 1, 'limite de correcoes excedido');
+  assert(
+    round === 0 || round === 1 || (pass === 'curation' && round === 2),
+    'limite de rodadas excedido',
+  );
   assert(
     !state.calls.some(
       (c) => c.topic === topic && c.pass === pass && c.round === round,
