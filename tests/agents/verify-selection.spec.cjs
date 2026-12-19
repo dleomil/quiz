@@ -10,6 +10,7 @@ const {
   profileFor,
   checkDocumentationScope,
 } = require('../../scripts/verify-local.cjs');
+assert.equal(profileFor([]), 'unchanged');
 assert.equal(
   profileFor(['scripts/agent-auth.cjs', 'tests/agents/auth-status.spec.cjs']),
   'infrastructure',
@@ -147,3 +148,57 @@ for (const extra of [
     'infrastructure',
   );
 assert.equal(profileFor(['scripts/board-update.cjs', 'unknown.txt']), 'legacy');
+
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-verify-empty-'));
+try {
+  fs.mkdirSync(path.join(temporary, 'scripts'));
+  const verifier = path.join(temporary, 'scripts/verify-local.cjs');
+  fs.copyFileSync(require.resolve('../../scripts/verify-local.cjs'), verifier);
+  const git = path.join(temporary, 'git');
+  fs.writeFileSync(
+    git,
+    `#!${process.execPath}
+const args = process.argv.slice(2);
+if (args[0] === 'rev-parse') console.log((args[1] === 'other' ? 'b' : 'a').repeat(40));
+else if (args[0] === 'status') process.stdout.write(process.env.VERIFY_DIRTY || '');
+else if (args[0] === 'ls-files') process.stdout.write(process.env.VERIFY_UNTRACKED || '');
+else if (args[0] === 'diff' && args[1] === '--name-only') process.stdout.write('');
+else if (args[0] === 'diff' && args[1] === '--check') console.log('diff-check: ok');
+else process.exit(78);
+`,
+    { mode: 0o700 },
+  );
+  fs.writeFileSync(
+    path.join(temporary, 'npm'),
+    `#!${process.execPath}\nconsole.log('verificacao ampla acionada'); process.exit(77);\n`,
+    { mode: 0o700 },
+  );
+  const invoke = (head, env = {}) =>
+    spawnSync(
+      process.execPath,
+      [verifier, '--base-ref', 'HEAD', '--head-ref', head],
+      { encoding: 'utf8', env: { PATH: temporary, ...env } },
+    );
+  for (const head of ['HEAD', 'WORKTREE']) {
+    const result = invoke(head);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.match(result.stdout, /unchanged \(0 arquivos\)/);
+    assert.match(result.stdout, /diff-check: ok/);
+  }
+  const dirty = invoke('HEAD', { VERIFY_DIRTY: ' M scripts/verify-local.cjs' });
+  assert.equal(dirty.status, 1);
+  assert.match(dirty.stderr, /workspace alterado/);
+  const mismatch = invoke('other');
+  assert.equal(mismatch.status, 1);
+  assert.match(mismatch.stderr, /workspace diverge/);
+  const untracked = invoke('WORKTREE', { VERIFY_UNTRACKED: 'unknown.js\n' });
+  assert.equal(untracked.status, 1);
+  assert.match(untracked.stdout, /legacy \(1 arquivos\)/);
+  assert.match(untracked.stdout, /verificacao ampla acionada/);
+} finally {
+  fs.rmSync(temporary, { recursive: true, force: true });
+}
