@@ -79,6 +79,17 @@
       "sha256": "50990cce2e314681b0beec3cd556132525b67ef7bcdbbeb6d7a0a243bc6e85aa"
     },
     {
+      "id": "claude",
+      "path": "CLAUDE.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 1,
+      "version": null,
+      "normative": false,
+      "status": "unclassified",
+      "sha256": "a104a7d4af647ad28f1e48b1f2be3a57363b9dcd37e3507b244c1af95c6738d5"
+    },
+    {
       "id": "readme",
       "path": "README.md",
       "kind": "readme",
