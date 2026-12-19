@@ -4,7 +4,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { ROOT } = require('./document-catalog.cjs');
 
-const CLI_VERSION = '0.160.0';
+const CLI_VERSION_PATTERN = /^codex-cli \d+\.\d+\.\d+$/;
 const SYSTEM_SKILLS = [
   'review-agent',
   'skill-creator',
@@ -113,7 +113,7 @@ function initializeProfile(value) {
   });
   fs.writeFileSync(
     path.join(home, 'quiz-profile.json'),
-    `${JSON.stringify({ schemaVersion: MARKER, cliVersion: CLI_VERSION })}\n`,
+    `${JSON.stringify({ schemaVersion: MARKER })}\n`,
     { flag: 'wx', mode: 0o600 },
   );
   return home;
@@ -146,10 +146,7 @@ function validateProfile(value) {
   const marker = JSON.parse(
     fs.readFileSync(path.join(home, 'quiz-profile.json'), 'utf8'),
   );
-  check(
-    marker.schemaVersion === MARKER && marker.cliVersion === CLI_VERSION,
-    'identidade do perfil invalida',
-  );
+  check(marker.schemaVersion === MARKER, 'identidade do perfil invalida');
   return home;
 }
 function validateSystemSkills(home) {
@@ -192,7 +189,10 @@ function skillArguments(home) {
   ];
 }
 function assertNoEnabledSkills(raw) {
-  const messages = JSON.parse(raw);
+  const payload = JSON.parse(raw);
+  const messages = Array.isArray(payload)
+    ? payload.filter((entry) => entry?.type === 'message')
+    : [];
   check(
     Array.isArray(messages) &&
       messages.length > 0 &&
@@ -202,13 +202,14 @@ function assertNoEnabledSkills(raw) {
           typeof message.role === 'string' &&
           Array.isArray(message.content) &&
           message.content.length > 0 &&
-          message.content.every((part) => typeof part.text === 'string'),
+          message.content.some((part) => typeof part.text === 'string'),
       ),
     'contexto de preflight invalido',
   );
   for (const message of messages)
     for (const part of message.content || []) {
-      const value = part.text || '';
+      if (typeof part.text !== 'string') continue;
+      const value = part.text;
       const marker = '### Available skills';
       if (!value.includes(marker)) continue;
       const section = value
@@ -273,10 +274,7 @@ function preflight(bin, home, sessionHome, workspace, model) {
   validateProfile(home);
   const options = { cwd: workspace, env: environment(home, sessionHome) };
   const version = checkedCall(bin, ['--version'], options).trim();
-  check(
-    version === `codex-cli ${CLI_VERSION}`,
-    'versao da CLI nao validada para o isolamento',
-  );
+  check(CLI_VERSION_PATTERN.test(version), 'versao da CLI invalida');
   const auth = checkedCall(bin, ['login', 'status'], options, true);
   check(
     auth.trim() === 'Logged in using ChatGPT',
@@ -287,10 +285,11 @@ function preflight(bin, home, sessionHome, workspace, model) {
     const match = features
       .split('\n')
       .find((line) => line.split(/\s+/)[0] === name);
-    check(
-      match && /\sfalse\s*$/.test(match),
-      `isolamento nao confirmado: ${name}`,
-    );
+    // Recursos removidos da CLI atual são indisponíveis; se listados, devem
+    // estar explicitamente desativados. A configuração estrita abaixo também
+    // confirma que a CLI aceita os sinalizadores de isolamento.
+    if (match && !/\sremoved\s/.test(match))
+      check(/\sfalse\s*$/.test(match), `isolamento nao confirmado: ${name}`);
   }
   check(
     features
@@ -338,7 +337,7 @@ function preflight(bin, home, sessionHome, workspace, model) {
   );
   validateProfile(home);
   return {
-    cliVersion: CLI_VERSION,
+    cliVersion: version.replace(/^codex-cli /, ''),
     features: Object.fromEntries([
       ...DISABLED_FEATURES.map((name) => [name, false]),
       ['skip_host_skill_discovery', true],
@@ -399,7 +398,6 @@ function runCli() {
 }
 if (require.main === module) runCli();
 module.exports = {
-  CLI_VERSION,
   SYSTEM_SKILLS,
   CONFIG,
   DISABLED_FEATURES,

@@ -117,7 +117,7 @@ function makeFixture(root, options = {}) {
       const capture = captures.createCapture(responsePath, [], {
         authHome: home,
         preflight: {
-          cliVersion: auth.CLI_VERSION,
+          cliVersion: '0.165.0',
           auth: 'chatgpt-keyring',
           skills: 'disabled-and-context-checked',
           features: Object.fromEntries(

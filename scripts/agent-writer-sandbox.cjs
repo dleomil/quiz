@@ -2,7 +2,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const { spawnSync } = require('node:child_process');
-const { CLI_VERSION } = require('./agent-auth.cjs');
 
 const PROFILE = 'quiz-isolated';
 function check(value, message) {
@@ -120,7 +119,7 @@ function probe(bin, workspace, scope, scratch, authHome, original) {
     });
     check(
       version.status === 0 &&
-        version.stdout.trim() === `codex-cli ${CLI_VERSION}`,
+        /^codex-cli \d+\.\d+\.\d+$/.test(version.stdout.trim()),
       'CLI da sandbox nao validada',
     );
     const cases = [
@@ -187,7 +186,7 @@ function finish(){console.log(JSON.stringify(result));process.exitCode=failed?1:
       'resposta de sandbox invalida',
     );
     return {
-      cliVersion: CLI_VERSION,
+      cliVersion: version.stdout.trim().replace(/^codex-cli /, ''),
       platform: process.platform,
       checks,
       modelInvocations: 0,

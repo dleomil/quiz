@@ -10,11 +10,26 @@ const {
   validateGeneratedQuestions,
   assertPublication,
   validateReviews,
+  requiresVisualEvidence,
 } = require('../../scripts/content-delivery.cjs');
 const { evidenceFor } = require('../helpers/content-delivery-fixtures.cjs');
 const policy = require('../../config/content-delivery-policy.json');
 const coverage = require('../../config/content-coverage-manifest.json');
 assert.equal(policy.schemaVersion, 'content-delivery-policy-v1');
+assert.equal(
+  requiresVisualEvidence(
+    [{ subject: 'portugues', contentSetId: '2026-t3-v2' }],
+    policy,
+  ),
+  false,
+);
+assert.equal(
+  requiresVisualEvidence(
+    [{ subject: 'portugues', contentSetId: '2026-t3-v1' }],
+    policy,
+  ),
+  true,
+);
 assert.deepEqual([...policy.enabledSubjects].sort(), [
   'ciencias',
   'geografia',

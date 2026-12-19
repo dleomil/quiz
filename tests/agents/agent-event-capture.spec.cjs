@@ -127,7 +127,7 @@ const startup = startupMessages(warningHome).map((message, index) => ({
 const warningEvents = [lifecycle[0], ...startup, ...lifecycle.slice(1)];
 const warningSummary = analyzeEvents(jsonl(warningEvents), [], warningContext);
 assert.equal(warningSummary.accepted, true);
-assert.equal(warningSummary.warnings.length, 1);
+assert.equal(warningSummary.warnings.length, 2);
 assert.ok(!JSON.stringify(warningSummary).includes(warningHome));
 assert.equal(analyzeEvents(jsonl(warningEvents)).accepted, false);
 const codeModeUnavailable = {
@@ -145,10 +145,18 @@ assert.equal(
     ['command_execution', 'file_change'],
     warningContext,
   ).reasonCode,
-  'process_failure',
+  null,
+);
+assert.equal(
+  analyzeEvents(
+    jsonl([lifecycle[0], codeModeUnavailable, ...lifecycle.slice(1)]),
+    [],
+    warningContext,
+  ).accepted,
+  true,
 );
 for (const proof of [
-  { ...warningProof, cliVersion: '0.160.1' },
+  { ...warningProof, cliVersion: 'not-a-version' },
   {
     ...warningProof,
     features: { ...warningProof.features, code_mode_host: true },

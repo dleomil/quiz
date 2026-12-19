@@ -1,0 +1,33 @@
+{
+  "packageSha256": "9c35ad1e67d0d986de14f20adb970bed71a82f8f2dba3cfb5f9d0d61c473d95e",
+  "completed": 2,
+  "total": 2,
+  "reviews": [
+    {
+      "questionId": "T3F-PT-JEJI-010",
+      "pass": "pedagogical",
+      "decision": "adjustments_required",
+      "findings": [
+        {
+          "questionId": "T3F-PT-JEJI-010",
+          "criterion": "Precisão factual e adequação do apoio semântico",
+          "severity": "major",
+          "evidence": "O enunciado afirma que “lojista” nomeia a pessoa que trabalha em uma loja, e a explicação repete essa definição. “Lojista” designa propriamente quem possui ou dirige uma loja ou exerce o comércio nela; nem toda pessoa que trabalha em uma loja é lojista.",
+          "recommendation": "Corrigir a caracterização de “lojista” no enunciado e na explicação, mantendo o apoio semântico preciso e sem introduzir uma habilidade lateral."
+        }
+      ],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-pedagogical-r08-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-010",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/010-linguistic-r08-recovery.json",
+      "outputFile": null
+    }
+  ]
+}

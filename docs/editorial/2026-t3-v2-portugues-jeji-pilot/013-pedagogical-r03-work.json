@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "agent-work-v1",
+  "id": "444-jeji-013-pedagogical-r03",
+  "objective": "Avaliar exclusivamente a passagem pedagogical da proposta T3F-PT-JEJI-013. Emitir parecer critico verdadeiro: aprovar apenas se nao houver pendencias; caso contrario registrar achados especificos. Nao completar campos nem reescrever a proposta.",
+  "baseCommit": "bb005a15575374addc7f6048e76ac5734d00cc95",
+  "role": "pedagogical-quality",
+  "subjectId": "portugues",
+  "curriculumCycle": "2026-t3",
+  "dependencies": [
+    "https://github.com/dleomil/quiz/issues/444"
+  ],
+  "documents": [
+    {
+      "id": "agents",
+      "version": "1.0.0",
+      "sha256": "fd4addcce96c418ff7f944d09cb387f8517a5bfb0752182aaccebc91dcb4b18b",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--agents--pedagogical-quality-agent",
+      "version": "1.0.0",
+      "sha256": "322c0d0bfa0b6d1a90244588e41a5924114646b33791a3a879972c1d0a9724b9",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--harness--content-update-quality-gates",
+      "version": "1.2.0",
+      "sha256": "7a7df410e7e42c6029a5ea9a59f202cc2889d98a54c2552daad181233af61d6b",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--harness--pedagogical-regression-corpus",
+      "version": "1.0.0",
+      "sha256": "afd400c459b6d3d774db56df0346e87f57dba04f1ec561a648fa0aa957c1c5f8",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--product--product-scope-and-principles",
+      "version": "1.1.0",
+      "sha256": "2ca057426622539481ef63d482ff911ad518ffe8e7aae1da8399cd3c8d131e9a",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--specs--agent-context-and-auth",
+      "version": "1.0.0",
+      "sha256": "fc42d84c8a97c245ba20bfa868ff2cd2ba2b4575746d63ce1df22206c146756e",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--specs--content-delivery-contract",
+      "version": "2.1.0",
+      "sha256": "0e519a2656eab8e7b67211730b225b22760c68147b4f860a0337b91f1aca9b78",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--specs--editorial-agent-output-contract",
+      "version": "2.0.0",
+      "sha256": "654b7c89ff30fc95a5db6a7516b62fa286639f0137e7583e960099fb33a79131",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    },
+    {
+      "id": "docs--specs--final-exams-november-2026-intake",
+      "version": "1.0.1",
+      "sha256": "13723530648377fb5f095d9af2a316f34e063597b0d2f4d0bb65b63f80f06523",
+      "sourceCommit": "7a2348eae43f6b5c87e5e07104cbb3cb961955bd"
+    }
+  ],
+  "requirements": [
+    "Respeitar metadados exatos da entrada: subjectId portugues, topicId usos-de-je-ji, reviewPass pedagogical.",
+    "Em findings, questionId deve ser exatamente T3F-PT-JEJI-013, nunca o workItemId.",
+    "Avaliar somente a passagem solicitada; manter humanApprovalRequired true.",
+    "Nao aprovar por schema, probabilidade ou ausencia de ferramenta; ler todos os textos e feedbacks da proposta.",
+    "Verificar resposta unica, adequacao ao terceiro ano, objetivo JE/JI, plausibilidade dos distratores, ausencia de habilidade lateral desnecessaria, pegadinhas e explicacoes falsas ou excessivamente gerais."
+  ],
+  "validExamples": [
+    "Parecer fundamentado em trechos e aspectos especificos da proposta; decisao approved somente sem achados ou duvidas."
+  ],
+  "invalidExamples": [
+    "Aprovacao generica porque os campos estao presentes.",
+    "Alegar que sons JE/JI sempre se escrevem com J."
+  ],
+  "allowedPaths": [],
+  "acceptanceCriteria": [
+    "Proposta content-v1 completa no schema, reviewStatus draft e decisão com pendência humana."
+  ],
+  "commands": [],
+  "evidence": [
+    "Pacote candidato SHA256 9f3978cf99851a38c52244d399e731e9aa3c6aec11f0fdbebf435b39d13d4f49"
+  ],
+  "independentVerifier": "coordenador-da-sessao-com-conferencia-adicional-e-aceite-humano-pendente",
+  "stopConditions": [
+    "Manifesto não congelado, fonte ambígua, isolamento não comprovado ou dúvida factual não resolvida."
+  ],
+  "rollback": "Preservar a evidência e descartar a proposta sem alterar runtime."
+}
