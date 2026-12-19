@@ -743,11 +743,11 @@
       "path": "docs/specs/agent-workflow-evolution.md",
       "kind": "specification",
       "owner": "architecture",
-      "revision": 6,
-      "version": "1.0.5",
+      "revision": 7,
+      "version": "1.0.6",
       "normative": true,
       "status": "draft",
-      "sha256": "4e4751b32fc6cd729001f60494bb934cee7a4aa91b9ac64db8fc2a38781c8772"
+      "sha256": "6e2c8d71b273d99909027d80c7d8f05a1a4e6b3286a0fe134a7ea8fe76b0d698"
     },
     {
       "id": "docs--specs--brace-expansion-security-patch",

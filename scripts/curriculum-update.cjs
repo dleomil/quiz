@@ -2,7 +2,6 @@ const fs = require('node:fs'),
   path = require('node:path'),
   os = require('node:os'),
   crypto = require('node:crypto'),
-  { TextDecoder } = require('node:util'),
   { execFileSync } = require('node:child_process');
 const {
   hash,
@@ -14,7 +13,7 @@ const {
   render,
 } = require('./curriculum-delivery.cjs');
 const { assertEvents, analyzeEvents } = require('./agent-cli-events.cjs');
-const { prepare } = require('./curriculum-prepare.cjs');
+const { prepare, readSource } = require('./curriculum-prepare.cjs');
 const root = path.resolve(__dirname, '..');
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const run = (cmd, args, options = {}) =>
@@ -53,27 +52,11 @@ function sourcesFor(plan, manifest, projectRoot = root) {
   const sources = new Map();
   for (const { input } of plan.batches) {
     const topic = subject.topics.find((t) => t.id === input.topic);
-    const file = fs.realpathSync(topic.source.path);
-    const relative = path.relative(fs.realpathSync(projectRoot), file);
+    const { sha256, text } = readSource(topic.source.path, projectRoot);
     check(
-      relative.startsWith('..' + path.sep) || path.isAbsolute(relative),
-      'Mantenha a fonte escolar fora do repositório.',
-    );
-    const bytes = fs.readFileSync(file);
-    check(
-      bytes.length <= 48000,
-      'Selecione um trecho autorizado de até 48 KB: ' + input.topic,
-    );
-    check(
-      crypto.createHash('sha256').update(bytes).digest('hex') ===
-        input.source.sha256,
+      sha256 === input.source.sha256,
       'Fonte alterada após aprovação: ' + input.topic,
     );
-    const text = new TextDecoder('utf-8', {
-      fatal: true,
-      ignoreBOM: true,
-    }).decode(bytes);
-    check(text.trim(), 'Fonte escolar vazia.');
     sources.set(input.topic, text);
   }
   return sources;

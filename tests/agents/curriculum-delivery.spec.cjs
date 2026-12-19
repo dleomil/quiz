@@ -25,6 +25,8 @@ const {
   sourcesFor,
 } = require('../../scripts/curriculum-update.cjs');
 const { verify } = require('../../scripts/curriculum-release.cjs');
+const { prepareSource } = require('../../scripts/curriculum-prepare.cjs');
+const { spawnSync } = require('node:child_process');
 const manifest = {
   schemaVersion: 1,
   academicYear: 2027,
@@ -163,14 +165,66 @@ const sourceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-fonte-'));
 try {
   const sourceFile = path.join(sourceDir, 'trecho.txt');
   fs.writeFileSync(sourceFile, 'Trecho escolar sintético.');
-  const source = {
-    path: sourceFile,
-    version: 'fixture-v2',
-    sha256: crypto
+  const proposed = prepareSource(sourceFile);
+  const source = proposed.source;
+  assert.equal(proposed.status, 'awaiting_source_approval');
+  assert.equal(source.path, fs.realpathSync(sourceFile));
+  assert.equal(
+    source.sha256,
+    crypto
       .createHash('sha256')
       .update(fs.readFileSync(sourceFile))
       .digest('hex'),
-  };
+  );
+  assert.equal(source.version, 'sha256-' + source.sha256);
+  assert.deepEqual(prepareSource(sourceFile), proposed);
+  assert.equal(
+    prepareSource(sourceFile, 'fixture-v2').source.version,
+    'fixture-v2',
+  );
+  assert.ok(!JSON.stringify(proposed).includes('Trecho escolar sintético.'));
+  const prepared = spawnSync(
+    process.execPath,
+    [
+      require.resolve('../../scripts/curriculum-prepare.cjs'),
+      '--source',
+      sourceFile,
+    ],
+    { encoding: 'utf8', env: { PATH: '' } },
+  );
+  assert.equal(prepared.status, 0, prepared.stderr);
+  assert.deepEqual(JSON.parse(prepared.stdout), proposed);
+  assert.equal(
+    fs.readFileSync(sourceFile, 'utf8'),
+    'Trecho escolar sintético.',
+  );
+  assert.throws(() => prepareSource('relativa.txt'), /absoluto/);
+  assert.throws(() => prepareSource(sourceFile, ' '), /versão/);
+  assert.throws(
+    () => prepareSource(sourceFile, undefined, sourceDir),
+    /fora do repositório/,
+  );
+  const link = path.join(sourceDir, 'interno.txt');
+  fs.symlinkSync(require.resolve('../../package.json'), link);
+  assert.throws(() => prepareSource(link), /fora do repositório/);
+  const invalid = path.join(sourceDir, 'invalida.txt');
+  for (const bytes of [
+    Buffer.from('   '),
+    Buffer.from([0xff]),
+    Buffer.alloc(48001, 65),
+  ]) {
+    fs.writeFileSync(invalid, bytes);
+    assert.throws(() => prepareSource(invalid));
+  }
+  assert.throws(
+    () => prepareSource(path.join(sourceDir, 'material.pdf')),
+    /texto UTF-8/,
+  );
+  fs.mkdirSync(path.join(sourceDir, 'diretorio.txt'));
+  assert.throws(
+    () => prepareSource(path.join(sourceDir, 'diretorio.txt')),
+    /arquivo/,
+  );
   const topic = { ...manifest.subjects[0].topics[0], source };
   const scopedManifest = {
     ...manifest,
@@ -191,6 +245,7 @@ try {
     /fora do repositório/,
   );
   fs.writeFileSync(sourceFile, 'Fonte alterada.');
+  assert.notEqual(prepareSource(sourceFile).source.version, source.version);
   assert.throws(
     () => sourcesFor(scopedPlan, scopedManifest),
     /alterada após aprovação/,
@@ -221,11 +276,20 @@ const cliDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-skill-cli-'));
 const originalPath = process.env.PATH;
 try {
   const sourceText = 'Fonte sintética autorizada.';
-  const source = {
-    version: 'fixture-cli',
-    sha256: crypto.createHash('sha256').update(sourceText).digest('hex'),
+  const sourceFile = path.join(cliDir, 'fonte.txt');
+  fs.writeFileSync(sourceFile, sourceText);
+  const source = prepareSource(sourceFile).source;
+  const cliManifest = {
+    ...manifest,
+    subjects: [
+      {
+        id: 'historia',
+        topics: [{ ...manifest.subjects[0].topics[0], source }],
+      },
+    ],
   };
-  const cliPlan = { ...plan, batches: [{ input: { ...i, source } }] };
+  const cliPlan = select(cliManifest, []);
+  assert.equal(sourcesFor(cliPlan, cliManifest).get('tema'), sourceText);
   const cache = path.join(cliDir, 'cache');
   const log = path.join(cliDir, 'calls.jsonl');
   const binary = path.join(cliDir, 'codex');
@@ -253,6 +317,26 @@ for (const event of [
     sent.push(j);
     return cached(cache, j, Infinity, sourceText);
   });
+  const index =
+    '    <script defer src="js/data/content-catalog.js"></script>\n';
+  const output = render(cliPlan, cliManifest, delivery, index);
+  const packageDir = path.join(cliDir, 'package');
+  for (const [file, bytes] of Object.entries(output)) {
+    const target = path.join(packageDir, file);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, bytes);
+  }
+  assert.deepEqual(
+    verify(
+      packageDir,
+      Object.keys(output),
+      'base',
+      (_, file) =>
+        file === 'index.html' ? index : JSON.stringify(cliManifest),
+      () => [],
+    ),
+    output,
+  );
   const requests = fs
     .readFileSync(log, 'utf8')
     .trim()

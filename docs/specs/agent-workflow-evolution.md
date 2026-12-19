@@ -164,3 +164,21 @@ do board preserva IDs de opção como texto, inclusive quando contêm apenas
 dígitos; números de issue e PR continuam inteiros. A medição inicial limita-se
 ao tempo do comando e às verificações evitadas; economia financeira real
 permanece desconhecida.
+
+O passo 2A reaproveita `npm run quiz:prepare -- --source /caminho/fonte.txt`
+para produzir caminho real, SHA-256 e versão baseada no conteúdo; a opção
+`--version` permite informar uma versão documental explícita. O comando só
+aceita texto UTF-8 fora do repositório, com até 48 KB, sem modificar o arquivo,
+o manifesto ou o acervo. A saída contém metadados locais e indica
+`awaiting_source_approval`; não contém o texto escolar e não concede aprovação.
+O preparo normal, sem argumentos, mantém seu comportamento. A atualização
+usa a mesma leitura validada e continua conferindo o hash aprovado antes das
+chamadas. PDF/foto e a extração por página permanecem pendentes; este passo
+não instala extratores nem introduz uma infraestrutura de OCR.
+
+O teste de entrega existente conecta esse preparo de fonte sintética ao
+manifesto de fixture, às três passagens da CLI simulada e à geração e
+verificação do pacote. A retomada conserva três chamadas simuladas no total;
+uma tentativa inconclusa continua bloqueada. Isso homologa tecnicamente o
+caminho de texto e reaproveitamento, sem comprovar OCR, qualidade editorial
+real ou economia financeira. Nenhum manifesto ativo ou acervo é alterado.
