@@ -76,10 +76,10 @@ ou parecer editorial não substitui aprovação humana.
 - Simplificação: etapa 2 integrada pelo PR
   [#472](https://github.com/dleomil/quiz/pull/472), base `f32d5d2`.
   Entrega 3A desacopla a rotina curricular da autenticação experimental e
-  seleciona testes por escopo no PR
-  [#473](https://github.com/dleomil/quiz/pull/473) para develop.
-  Próxima ação: acompanhar os checks e a revisão humana do candidato.
-  Entrega 3B tratará a automação do board.
+  seleciona testes por escopo, integrada pelo PR
+  [#473](https://github.com/dleomil/quiz/pull/473) em develop (`4d5c5b1`).
+  Entrega 3B integrada pelo PR #475; próxima ação: preparar a publicação
+  conforme a tarefa [#476](https://github.com/dleomil/quiz/issues/476).
   Evidências 3A: status, preparo e entrega simulada com infraestrutura
   experimental bloqueada; seleção de perfis; regressão de eventos e runners;
   `npm run verify:local` no candidato. Sem merge, release ou deploy automático.
@@ -88,10 +88,11 @@ ou parecer editorial não substitui aprovação humana.
   [#474](https://github.com/dleomil/quiz/issues/474), branch
   `feature/board-local-3b`, clone `/private/tmp/quiz-board-local-3b`.
   Comando local de board com simulação, elegibilidade e retomada implementado.
-  PR [#475](https://github.com/dleomil/quiz/pull/475) aberto para develop.
+  PR [#475](https://github.com/dleomil/quiz/pull/475) integrado em develop
+  no commit `5f44f3e`.
   Evidências: testes simulados, seleção de perfis, catálogo, lint, formato e
   `npm run verify:local` aprovados com regressões de infraestrutura.
   Homologação real no card #474: `Workflow = In Review` e
   `Status = In Progress`, confirmados pelo comando após aplicação.
-  Checks remotos em acompanhamento; próxima ação: revisão humana do PR.
+  Próxima ação: validar o candidato de publicação na tarefa #476.
   Estados terminais somente em fixtures; sem merge, release ou deploy.
