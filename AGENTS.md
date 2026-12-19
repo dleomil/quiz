@@ -88,5 +88,10 @@ ou parecer editorial não substitui aprovação humana.
   [#474](https://github.com/dleomil/quiz/issues/474), branch
   `feature/board-local-3b`, clone `/private/tmp/quiz-board-local-3b`.
   Comando local de board com simulação, elegibilidade e retomada implementado.
-  Próxima ação: concluir verificações, abrir PR e homologar In Review no card.
+  PR [#475](https://github.com/dleomil/quiz/pull/475) aberto para develop.
+  Evidências: testes simulados, seleção de perfis, catálogo, lint, formato e
+  `npm run verify:local` aprovados com regressões de infraestrutura.
+  Homologação real no card #474: `Workflow = In Review` e
+  `Status = In Progress`, confirmados pelo comando após aplicação.
+  Checks remotos em acompanhamento; próxima ação: revisão humana do PR.
   Estados terminais somente em fixtures; sem merge, release ou deploy.
