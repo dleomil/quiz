@@ -403,6 +403,23 @@ function run() {
     ),
   );
 
+  const curatorBatchInput = JSON.parse(JSON.stringify(inputDocument));
+  curatorBatchInput.input.proposals = [
+    { id: 'curator-batch-1' },
+    { id: 'curator-batch-2' },
+  ];
+  assert.ok(
+    validateEditorialInputDocument(curatorBatchInput, 'content_curator').some(
+      (error) => error.includes('input.proposals[0].contentSetId diverge'),
+    ),
+  );
+  curatorBatchInput.input.proposal = { id: 'legacy-single' };
+  assert.ok(
+    validateEditorialInputDocument(curatorBatchInput, 'content_curator').some(
+      (error) => error.includes('content_curator deve usar proposals'),
+    ),
+  );
+
   const mismatchedQuestionId = cloneEditorialScenarios();
   mismatchedQuestionId[1].output.findings[0].questionId = 'OUTRA-QUESTAO';
   assert.ok(

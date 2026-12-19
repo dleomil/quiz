@@ -1,0 +1,79 @@
+{
+  "packageSha256": "840a7a51d069f92a89c13afb08682605d9bf5cc34d26bf9fd1ec7316bb4bfbeb",
+  "completed": 8,
+  "total": 8,
+  "reviews": [
+    {
+      "questionId": "T3F-PT-JEJI-013",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/013-pedagogical-r05-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-013",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/013-linguistic-r05-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-014",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/014-pedagogical-r05-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-014",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/014-linguistic-r05-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-015",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/015-pedagogical-r05-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-015",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/015-linguistic-r05-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-017",
+      "pass": "pedagogical",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/017-pedagogical-r05-recovery.json",
+      "outputFile": null
+    },
+    {
+      "questionId": "T3F-PT-JEJI-017",
+      "pass": "linguistic",
+      "decision": "approved",
+      "findings": [],
+      "doubts": [],
+      "reportFile": "docs/editorial/2026-t3-v2-portugues-jeji-pilot/017-linguistic-r05-recovery.json",
+      "outputFile": null
+    }
+  ]
+}

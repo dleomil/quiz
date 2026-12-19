@@ -1,8 +1,13 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 
-function fixtureRepository(root, directory) {
+function fixtureRepository(
+  root,
+  directory,
+  { historicalEvaluation = false } = {},
+) {
   const target = path.join(directory, 'repo');
   execFileSync('git', [
     'clone',
@@ -51,6 +56,36 @@ function fixtureRepository(root, directory) {
     fs.mkdirSync(path.dirname(path.join(target, name)), { recursive: true });
     fs.copyFileSync(path.join(root, name), path.join(target, name));
   }
+  if (historicalEvaluation) {
+    const capabilitiesPath = path.join(
+      target,
+      'config/agent-capabilities.json',
+    );
+    const capabilities = JSON.parse(fs.readFileSync(capabilitiesPath, 'utf8'));
+    const adapter = capabilities.roles.find(
+      (role) => role.id === 'pedagogical-quality',
+    ).adapter;
+    adapter.model = 'gpt-5.6-sol';
+    adapter.reasoningEffort = 'high';
+    fs.writeFileSync(
+      capabilitiesPath,
+      `${JSON.stringify(capabilities, null, 2)}\n`,
+    );
+    const agentPath = path.join(
+      target,
+      '.codex/agents/pedagogical-quality.toml',
+    );
+    fs.writeFileSync(
+      agentPath,
+      fs
+        .readFileSync(agentPath, 'utf8')
+        .replace(/^model = .*$/m, 'model = "gpt-5.6-sol"')
+        .replace(
+          /^model_reasoning_effort = .*$/m,
+          'model_reasoning_effort = "high"',
+        ),
+    );
+  }
   const catalog = JSON.parse(
     fs.readFileSync(path.join(root, 'config/document-catalog.json')),
   );
@@ -60,9 +95,25 @@ function fixtureRepository(root, directory) {
     });
     fs.copyFileSync(path.join(root, doc.path), path.join(target, doc.path));
   }
-  fs.copyFileSync(
-    path.join(root, 'config/document-catalog.json'),
+  if (historicalEvaluation) {
+    const plan = JSON.parse(
+      fs.readFileSync(
+        path.join(target, 'config/agent-evaluation-plan.json'),
+        'utf8',
+      ),
+    );
+    const spec = execFileSync(
+      'git',
+      ['show', `${plan.sourceSpec.commit}:${plan.sourceSpec.path}`],
+      { cwd: root },
+    );
+    fs.writeFileSync(path.join(target, plan.sourceSpec.path), spec);
+    catalog.documents.find((doc) => doc.path === plan.sourceSpec.path).sha256 =
+      createHash('sha256').update(spec).digest('hex');
+  }
+  fs.writeFileSync(
     path.join(target, 'config/document-catalog.json'),
+    `${JSON.stringify(catalog, null, 2)}\n`,
   );
   execFileSync(
     'git',

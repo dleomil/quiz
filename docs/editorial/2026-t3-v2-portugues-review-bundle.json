@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "editorial-review-bundle-v1",
+  "contentSetId": "2026-t3-v2",
+  "subject": "portugues",
+  "examDate": "2026-11-11",
+  "bundleStatus": "pending_re-review",
+  "topicCount": 9,
+  "questionCount": 180,
+  "topics": [
+    {
+      "topic": "usos-de-je-ji",
+      "path": "docs/drafts/2026-t3-v2-pt-usos-de-je-ji.json",
+      "questionCount": 20,
+      "sha256": "e77b6778dc738a499d24e9326165770ade0a674147fd20046d9ae29d5c035f0a",
+      "status": "accepted_pending_visual_evidence"
+    },
+    {
+      "topic": "adjetivos-patrios",
+      "path": "docs/drafts/2026-t3-v2-pt-adjetivos-patrios.json",
+      "questionCount": 20,
+      "sha256": "49a99fae6615ade58785247e3c4a6b41d4bb7c40f5d1925598c1d02535f35f01",
+      "status": "accepted_pending_visual_evidence"
+    },
+    {
+      "topic": "usos-do-z",
+      "path": "docs/drafts/2026-t3-v2-pt-usos-do-z.json",
+      "questionCount": 20,
+      "sha256": "46ab4a8684cd6a1b14850dabc962a40459fc03f9b501b65959926e065d164999",
+      "status": "accepted_pending_visual_evidence"
+    },
+    {
+      "topic": "pontuacao",
+      "path": "docs/drafts/2026-t3-v2-pt-pontuacao.json",
+      "questionCount": 20,
+      "sha256": "0a47e510a00f740ad059708761e770eacca81cde4d03156f0190d70307f3390c",
+      "status": "accepted_pending_visual_evidence"
+    },
+    {
+      "topic": "usos-de-h",
+      "path": "docs/drafts/2026-t3-v2-pt-usos-de-h.json",
+      "questionCount": 20,
+      "sha256": "c7efe2c258173fcb3f7ecb24811c0bc6cca45b2f30e98797c90566d0e26e0ecc",
+      "status": "accepted_pending_visual_evidence"
+    },
+    {
+      "topic": "acentuacao",
+      "path": "docs/drafts/2026-t3-v2-pt-acentuacao.json",
+      "questionCount": 20,
+      "sha256": "82661e112376979eea62c84dba8e0b2967f01978d0555476c952689de1ffd1a7",
+      "status": "accepted_pending_visual_evidence"
+    },
+    {
+      "topic": "sons-do-x",
+      "path": "docs/drafts/2026-t3-v2-pt-sons-do-x.json",
+      "questionCount": 20,
+      "sha256": "c6654076c6edbbf0ce876812388a2943198e456d9a3150b757be202cdd2b4fad",
+      "status": "accepted_pending_visual_evidence"
+    },
+    {
+      "topic": "dicionario",
+      "path": "docs/drafts/2026-t3-v2-pt-dicionario.json",
+      "questionCount": 20,
+      "sha256": "436258fcea054c8e18fd7c9748ab7c7ce0f73b1bcc223be3887133fecfd7b3c2",
+      "status": "pending_re-review_and_human_acceptance"
+    },
+    {
+      "topic": "uso-de-eza-e-esa",
+      "path": "docs/drafts/2026-t3-v2-pt-uso-de-eza-e-esa.json",
+      "questionCount": 20,
+      "sha256": "df56cea06141e2d40277453fe07d5ea40e63e5ff4182484c293d665916f1d04c",
+      "status": "pending_re-review_and_human_acceptance"
+    },
+    {
+      "topic": "encontro-consonantal",
+      "path": "docs/drafts/2026-t3-v2-pt-encontro-consonantal.json",
+      "questionCount": 20,
+      "sha256": "df989d4f09382ec3d1e5fe170ec220193b5555fcacd49455c676dff550e1b073",
+      "status": "pending_re-review_and_human_acceptance"
+    }
+  ],
+  "gates": {
+    "deliveryValidation": "passed",
+    "pedagogicalReview": "partial",
+    "linguisticReview": "partial",
+    "humanAcceptance": "partial",
+    "runtimePublication": "not_started"
+  }
+}
