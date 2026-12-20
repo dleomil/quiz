@@ -47,12 +47,24 @@ function select(manifest, paths) {
     catalogAt(paths).map((s) => ({ ...s, grade: manifest.grade })),
   );
 }
-function sourcesFor(plan, manifest, projectRoot = root) {
+function sourcesFor(
+  plan,
+  manifest,
+  projectRoot = root,
+  sourceDir = process.env.QUIZ_SOURCE_DIR,
+) {
+  check(
+    typeof sourceDir === 'string' && path.isAbsolute(sourceDir),
+    'Defina QUIZ_SOURCE_DIR com caminho absoluto das fontes locais.',
+  );
   const subject = manifest.subjects.find((s) => s.id === plan.nextSubject);
   const sources = new Map();
   for (const { input } of plan.batches) {
     const topic = subject.topics.find((t) => t.id === input.topic);
-    const { sha256, text } = readSource(topic.source.path, projectRoot);
+    const { sha256, text } = readSource(
+      path.join(sourceDir, topic.source.sha256 + '.txt'),
+      projectRoot,
+    );
     check(
       sha256 === input.source.sha256,
       'Fonte alterada após aprovação: ' + input.topic,

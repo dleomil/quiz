@@ -39,13 +39,12 @@ function prepareSource(file, version, projectRoot) {
     throw new Error(
       'Este comando prepara somente texto UTF-8 (.txt ou .md). Preserve o original e forneça um trecho textual conferido; OCR não é utilizado.',
     );
-  const { path: sourcePath, sha256 } = readSource(file, projectRoot);
+  const { sha256 } = readSource(file, projectRoot);
   if (version !== undefined && (typeof version !== 'string' || !version.trim()))
     throw new Error('Informe uma versão não vazia.');
   return {
     status: 'awaiting_source_approval',
     source: {
-      path: sourcePath,
       version: version?.trim() ?? 'sha256-' + sha256,
       sha256,
     },
@@ -61,8 +60,7 @@ function prepare(manifest, catalog) {
       typeof topic.source.version !== 'string' ||
       !topic.source.version.trim() ||
       !/^[a-f0-9]{64}$/.test(topic.source.sha256) ||
-      typeof topic.source.path !== 'string' ||
-      !path.isAbsolute(topic.source.path)
+      Object.hasOwn(topic.source, 'path')
     ) {
       throw new Error('Tema sem fonte local versionada e SHA-256: ' + topic.id);
     }
