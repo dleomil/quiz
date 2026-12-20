@@ -29,7 +29,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
 
       - name: Install dependencies
         run: npm ci
@@ -69,7 +68,7 @@ jobs:
         run: npm run verify:local -- --base-ref "origin/${{ github.base_ref }}" --head-ref origin/pr-head
 
       - name: Preservar evidencias do piloto e do lote publicado
-        if: always()
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: content-delivery-evidence
