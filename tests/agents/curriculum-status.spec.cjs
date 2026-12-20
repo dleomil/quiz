@@ -28,7 +28,6 @@ const topics = [
     objective: 'Objetivo fictício',
     sourceRef: 'fonte-sintetica',
     source: {
-      path: '/fonte-local.txt',
       version: 'fixture-v1',
       sha256: 'a'.repeat(64),
     },
