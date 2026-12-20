@@ -229,15 +229,13 @@ async function main() {
     console.log(select(manifest, []).status);
     return;
   }
-  run('git', ['fetch', 'origin', 'main', 'develop']);
+  run('git', ['fetch', 'origin', 'main']);
   check(
     hash(manifest) ===
       hash(
-        JSON.parse(
-          run('git', ['show', 'origin/develop:curriculum/active.json']),
-        ),
+        JSON.parse(run('git', ['show', 'origin/main:curriculum/active.json'])),
       ),
-    'Manifesto local diverge da develop.',
+    'Manifesto local diverge da main.',
   );
   const names = run('git', [
     'ls-tree',
@@ -305,7 +303,7 @@ async function main() {
         plan,
         manifest,
         delivered,
-        run('git', ['show', 'origin/develop:index.html']) + '\n',
+        run('git', ['show', 'origin/main:index.html']) + '\n',
       );
     },
   });

@@ -547,11 +547,8 @@ function snapshot(root, ref) {
   };
 }
 function defaultBase(root, policy) {
-  const branch = git(root, ['rev-parse', '--abbrev-ref', 'HEAD']).trim();
-  const ref =
-    branch === 'main' || /^(?:release|hotfix)\//.test(branch)
-      ? 'origin/main'
-      : 'origin/develop';
+  // Fluxo trunk-based: toda entrega e comparada com main.
+  const ref = 'origin/main';
   try {
     git(root, ['rev-parse', '--verify', ref]);
     return ref;

@@ -40,11 +40,10 @@ Use este checklist antes de:
 - o comando abaixo passa antes do primeiro push:
 
 ```bash
-npm run validate:branch -- "$(git branch --show-current)" develop
+npm run validate:branch -- "$(git branch --show-current)" main
 ```
 
-Substitua `develop` por `main` somente em uma promocao, hotfix ou release
-permitida. `feat/*` nao e valido; para funcionalidades, use `feature/*`.
+Use `develop` como base somente enquanto a transicao trunk-based exigir. `feat/*` nao e valido; para funcionalidades, use `feature/*`.
 
 ### 4. Validacao
 
