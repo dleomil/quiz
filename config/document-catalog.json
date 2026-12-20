@@ -72,11 +72,11 @@
       "path": "AGENTS.md",
       "kind": "instructions",
       "owner": "architecture",
-      "revision": 10,
-      "version": "1.1.7",
+      "revision": 11,
+      "version": "1.1.8",
       "normative": true,
       "status": "draft",
-      "sha256": "50990cce2e314681b0beec3cd556132525b67ef7bcdbbeb6d7a0a243bc6e85aa"
+      "sha256": "85bc7fb93f603b75e11278fb6342c35ac87bdfad23212408dc159058772fec19"
     },
     {
       "id": "claude",
