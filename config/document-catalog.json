@@ -94,11 +94,11 @@
       "path": "README.md",
       "kind": "readme",
       "owner": "architecture",
-      "revision": 2,
+      "revision": 3,
       "version": null,
       "normative": false,
       "status": "informative",
-      "sha256": "8827c4db3fadefd057088bcaff5d13cb520782e99002987bb4447426f61412f4"
+      "sha256": "7401562cb86857fa0094170aaa5745df43202f1d48213ab6456079c26ff1fd63"
     },
     {
       "id": "docs--readme",
@@ -743,11 +743,11 @@
       "path": "docs/specs/agent-workflow-evolution.md",
       "kind": "specification",
       "owner": "architecture",
-      "revision": 10,
-      "version": "1.0.9",
+      "revision": 11,
+      "version": "1.0.10",
       "normative": true,
       "status": "draft",
-      "sha256": "a5cc842194c069f52070e7e535ef6c6ccbe011c2e85bdd3cf211e0ea1862973d"
+      "sha256": "ad051202154a41767a1368f28f5192442a49cb41d9c457fea5656e3c40aabe63"
     },
     {
       "id": "docs--specs--brace-expansion-security-patch",

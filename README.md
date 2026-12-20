@@ -63,7 +63,7 @@ Sem essa variavel, os testes usam o navegador padrao do Playwright. No CI, o wor
 
 ## Testes e validacoes
 
-`npm run verify:local` executa `npm test`, ESLint, Prettier e `git diff --check`. A suite abrange validacao de conteudo e cobertura, regressao pedagogica, contratos dos agentes, seguranca de renderizacao e testes Playwright para as experiencias de interface.
+`npm run verify:local` seleciona verificacoes conforme os arquivos alterados e confere o diff. Mudancas desconhecidas usam a suite ampla com `npm test`, ESLint e Prettier. Os perfis direcionados executam as verificacoes pertinentes ao escopo.
 
 Comandos uteis:
 

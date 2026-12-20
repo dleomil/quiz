@@ -120,9 +120,10 @@ até o primeiro quiz utilizável. Registre medições indisponíveis como tal.
 
 O checkpoint de operação está no AGENTS.md. As entregas 1, 2 e 3A/3B foram
 integradas pelos PRs #471, #472, #473 e #475 e publicadas pelo PR #480.
-As etapas 4 e 5 continuam pendentes. A retomada está na issue #484, com
-correções pequenas, fontes sintéticas e CLI simulada; não autoriza chamadas
-editoriais reais enquanto o manifesto de 2027 estiver em rascunho.
+O preparo de texto e a homologação técnica com fontes sintéticas e CLI simulada
+foram entregues nos PRs #485 e #486. A issue #484 permanece aberta para avaliar
+o material escolar real e medir o processo. O manifesto de 2027 em rascunho
+não autoriza chamadas editoriais reais.
 
 ## Divisão da etapa 3
 
