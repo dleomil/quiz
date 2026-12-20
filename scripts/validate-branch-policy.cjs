@@ -1,13 +1,17 @@
+const WORK_BRANCHES = [
+  'feature/*',
+  'fix/*',
+  'chore/*',
+  'docs/*',
+  'refactor/*',
+  'hotfix/*',
+];
+
+// Fluxo trunk-based: branches temporarias abrem PR direto para main.
+// `develop` e `release/*` permanecem aceitas somente durante a transicao.
 const BRANCH_POLICIES = {
-  develop: [
-    'feature/*',
-    'fix/*',
-    'chore/*',
-    'docs/*',
-    'refactor/*',
-    'hotfix/*',
-  ],
-  main: ['develop', 'hotfix/*', 'release/*'],
+  develop: WORK_BRANCHES,
+  main: [...WORK_BRANCHES, 'release/*', 'develop'],
 };
 
 function matchesPattern(branchName, pattern) {
@@ -57,6 +61,7 @@ if (require.main === module) {
 
 module.exports = {
   BRANCH_POLICIES,
+  WORK_BRANCHES,
   matchesPattern,
   validateBranchPolicy,
 };

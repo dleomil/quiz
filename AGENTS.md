@@ -24,6 +24,14 @@ editoriais, permissões e gates de publicação aplicáveis continuam obrigatór
   `npm run verify:local` antes do PR e acompanhe os checks obrigatórios.
   Atualize o board conforme as evidências, se houver item correspondente.
 
+## Roteamento de agentes
+
+O projeto usa Codex por padrão. Escale para Claude Code quando o trabalho
+exigir refatoração arquitetural, investigação de bug complexo ou revisão
+crítica. Preserve as configurações de modelos e permissões existentes; ajuste
+perfis somente quando a tarefa justificar e o plano estiver aprovado.
+`CLAUDE.md` importa estas instruções para o Claude Code.
+
 ## Skills do projeto
 
 As skills versionadas em `.agents/skills/` são selecionadas conforme a tarefa:
@@ -43,8 +51,11 @@ e `npm run quiz:prepare` localmente. Sem manifesto, fontes aprovadas ou suporte
 ao ciclo, interrompa antes de chamar modelos.
 
 A atualização homologada usa `npm run quiz:update` em checkout limpo da
-develop com CLI Codex e GitHub autenticados. Cada tema ainda exige fonte
+main com CLI Codex e GitHub autenticados; a rotina recusa iniciar enquanto
+`develop` existir no remoto. Cada tema ainda exige fonte
 UTF-8 local fora do repositório com caminho absoluto, versão e SHA-256.
+Configure o diretório por `QUIZ_SOURCE_DIR` e nomeie cada trecho
+`<sha256>.txt`; mantenha caminhos locais fora do manifesto versionado.
 Retome no mesmo clone para reaproveitar resultados válidos. Tentativas sem
 conclusão confirmada bloqueiam nova chamada automática. A rotina carrega as
 skills editoriais diretamente, identifica a versão por SHA-256 e inclui esse
@@ -68,7 +79,35 @@ de release vinculada ao candidato final. Preserve conferência em produção,
 rollback e reconciliação de main com develop. Passagem em testes, automação
 ou parecer editorial não substitui aprovação humana.
 
+Transição trunk-based em curso: após a aplicação autorizada das proteções de
+main, cada branch temporária abre PR direto para main, com commits assinados
+por SSH e sem merge commits. A aprovação de release vale só para o SHA final;
+um novo head exige nova aprovação. A integração usa
+`npm run integrate:main -- <pr> --confirm <sha>`, por fast-forward. A remoção
+de develop, da promoção e da reconciliação exige autorização específica.
+
 ## Checkpoint
+
+- O ciclo 2026 está encerrado e seu acervo deve ser preservado. O manifesto
+  de 2027 permanece em rascunho, aguardando currículo e fontes aprovados.
+- A simplificação técnica foi publicada. O preparo e a retomada foram
+  verificados com dados sintéticos e CLI simulada. A issue #484 aguarda
+  material real; qualidade editorial e economia efetiva ainda não foram
+  demonstradas. Não usar OCR nem exigir formato específico da escola.
+- A configuração compartilhada do Claude Code foi integrada pelo PR #479.
+  As configurações de modelos, skills e permissões permanecem as vigentes.
+- O alerta de segurança #4 foi marcado como corrigido pelo CodeQL após o
+  PR #504. A issue #499 foi concluída. A publicação foi conferida em produção
+  e main e develop foram reconciliadas pelo PR #505.
+- Próxima ação: ao receber currículo e fontes de 2027, avaliar o documento
+  original, conferir a extração de texto e preparar o manifesto para aprovação.
+  Preserve as alterações locais existentes e use checkout limpo atualizado
+  para a rotina curricular.
+
+## Checkpoints históricos
+
+Os registros abaixo preservam decisões e evidências anteriores. Para o estado
+atual e a próxima ação, use o checkpoint acima.
 
 - Ciclo 2027: PR [#470](https://github.com/dleomil/quiz/pull/470) integrado em
   develop no commit `c016ffd` em 14/12/2026 (horário de Brasília). Manifesto em
@@ -96,3 +135,9 @@ ou parecer editorial não substitui aprovação humana.
   `Status = In Progress`, confirmados pelo comando após aplicação.
   Próxima ação: validar o candidato de publicação na tarefa #476.
   Estados terminais somente em fixtures; sem merge, release ou deploy.
+
+- Configuração Claude Code: PR [#479](https://github.com/dleomil/quiz/pull/479)
+  para develop, branch `chore/config-claude-code`. `CLAUDE.md` importa este
+  arquivo e o Claude Code executa `scripts/codex-safe-git.cjs` sem prompt.
+  Evidências: `npm run verify:local` e checks do PR aprovados.
+  Próxima ação: merge humano do #479.

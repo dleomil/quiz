@@ -572,84 +572,242 @@ assert.deepEqual(
 );
 
 async function publicationFixture() {
-  const common = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-release-'));
+  const release = require('../../scripts/curriculum-release.cjs');
   const sha = 'a'.repeat(40),
+    other = 'b'.repeat(40),
     prefix = plan.contentSetId + '--' + plan.nextSubject;
   const files = [
     'index.html',
     'curriculum/releases/' + prefix + '.json',
     'js/data/curriculum/' + prefix + '.js',
   ];
-  const oldFetch = global.fetch;
-  let merges = 0;
-  const run = (bin, args) => {
-    const s = args.join(' ');
-    if (bin === 'git') {
-      if (s.includes('--git-common-dir')) return common;
-      if (s.startsWith('merge-base')) return sha;
-      if (s.startsWith('rev-parse')) return sha;
-      if (s.startsWith('diff')) return files.join('\n');
-      if (s.startsWith('show')) return 'teste';
-      if (s.startsWith('fetch')) return '';
-    }
-    if (s.startsWith('pr list'))
-      return s.includes('--base develop')
-        ? JSON.stringify([{ state: 'MERGED', number: 1 }])
-        : '[]';
-    if (s.includes('--json mergeCommit'))
-      return JSON.stringify({ mergeCommit: { oid: sha } });
-    if (s.startsWith('pr create'))
-      return 'https://github.com/dleomil/quiz/pull/999';
-    if (s.includes('headRefOid,reviews'))
-      return JSON.stringify({ state: 'OPEN', headRefOid: sha, reviews: [] });
-    if (s.includes('--json comments'))
-      return JSON.stringify({
-        comments: [
-          { author: { login: 'dleomil' }, body: 'Aprovo publicar ' + sha },
-        ],
-      });
-    if (s.startsWith('pr checks')) return '';
-    if (s.startsWith('pr merge')) {
-      assert.ok(args.includes(sha));
-      merges++;
-      return '';
-    }
-    throw new Error('Chamada inesperada ' + s);
+  const branch = 'feature/' + plan.contentSetId + '-' + plan.nextSubject;
+  const noModel = () => {
+    throw new Error('inferência indevida');
   };
-  try {
-    const requests = [];
-    global.fetch = async (url, options) => {
-      requests.push(url);
-      assert.equal(options.redirect, 'error');
-      const index = url === 'https://quiz-lilac-theta.vercel.app/index.html';
-      assert.ok(
-        index || url === 'https://quiz-lilac-theta.vercel.app/' + files[2],
-      );
-      return {
-        ok: true,
-        text: async () =>
-          index ? '<script defer src="' + files[2] + '"></script>' : 'teste',
-      };
+  // Cada cenario descreve o estado remoto; a rotina nunca chama modelos.
+  async function scenario(o = {}) {
+    const common = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-release-'));
+    const calls = [];
+    let views = 0;
+    const states = o.states || [
+      { state: 'OPEN', headRefOid: sha, reviews: [], comments: [approve(sha)] },
+    ];
+    const run = (bin, args) => {
+      const s = args.join(' ');
+      calls.push(bin + ' ' + s);
+      if (bin === 'git') {
+        if (s.includes('--git-common-dir')) return common;
+        if (s.startsWith('ls-remote'))
+          return o.develop ? 'x refs/heads/develop' : '';
+        if (s.startsWith('status')) return o.dirty || '';
+        if (s.startsWith('branch --show-current')) return 'main';
+        if (s === 'rev-parse HEAD') return o.localHead || sha;
+        if (s.startsWith('rev-parse')) return o.branchHead || sha;
+        if (s.startsWith('merge-base')) return '';
+        if (s.startsWith('diff')) return (o.delta || files).join('\n');
+        if (s.startsWith('show')) return 'teste';
+        if (s.startsWith('fetch')) return '';
+        if (s.startsWith('ls-tree')) return '';
+      }
+      if (bin === 'node' && s.includes('integrate-main.cjs')) return '';
+      if (s.startsWith('pr list'))
+        return JSON.stringify(
+          o.prs || [
+            {
+              number: 9,
+              state: 'OPEN',
+              headRefOid: sha,
+              url: 'https://github.com/dleomil/quiz/pull/9',
+            },
+          ],
+        );
+      if (s.startsWith('pr view'))
+        return JSON.stringify(states[Math.min(views++, states.length - 1)]);
+      if (s.startsWith('pr checks')) return '';
+      throw new Error('Chamada inesperada ' + bin + ' ' + s);
     };
-    await require('../../scripts/curriculum-release.cjs').execute({
-      root: common,
-      plan,
-      run,
-      build: () => {
-        throw new Error('inferência indevida');
-      },
+    const oldFetch = global.fetch;
+    global.fetch = async (url) => ({
+      ok: true,
+      text: async () =>
+        url.endsWith('index.html')
+          ? '<script defer src="' + files[2] + '"></script>'
+          : 'teste',
     });
-    assert.equal(merges, 1);
-    assert.equal(requests.length, 2);
-    assert.ok(requests.every((url) => !url.includes(sha)));
-    assert.equal(
-      fs.existsSync(path.join(common, 'quiz-pending-deploy.json')),
-      false,
-    );
-  } finally {
-    global.fetch = oldFetch;
-    fs.rmSync(common, { recursive: true, force: true });
+    const pending = path.join(common, 'quiz-pending-deploy.json');
+    if (o.pendingBefore)
+      fs.writeFileSync(
+        pending,
+        JSON.stringify({ file: files[2], headSha: sha, prefix }),
+      );
+    try {
+      let error = null;
+      try {
+        await release.execute({
+          root: common,
+          plan,
+          run,
+          build: noModel,
+          pause: async () => {},
+        });
+      } catch (e) {
+        error = e;
+      }
+      return {
+        calls,
+        error,
+        pending: fs.existsSync(pending),
+        integrations: calls.filter((c) => c.includes('integrate-main.cjs')),
+      };
+    } finally {
+      global.fetch = oldFetch;
+      fs.rmSync(common, { recursive: true, force: true });
+    }
   }
+  const approve = (target) => ({
+    author: { login: 'dleomil' },
+    body: 'Aprovo publicar ' + target,
+  });
+  const merged = {
+    state: 'MERGED',
+    headRefOid: sha,
+    reviews: [],
+    comments: [],
+  };
+
+  // Aprovacao para o SHA final: integra por fast-forward e confirma o deploy.
+  let r = await scenario();
+  assert.equal(r.error, null);
+  assert.equal(r.integrations.length, 1);
+  assert.ok(
+    r.integrations[0].endsWith('integrate-main.cjs 9 --confirm ' + sha),
+  );
+  assert.ok(r.calls.some((c) => c.startsWith('gh pr checks 9 --required')));
+  assert.ok(!r.calls.some((c) => c.includes('pr merge')));
+  assert.ok(
+    !r.calls.some(
+      (c) => c.includes('develop') && !c.startsWith('git ls-remote'),
+    ),
+  );
+  assert.equal(r.pending, false);
+
+  // Aprovacao pendente: aguarda sem integrar e segue quando o aceite chega.
+  r = await scenario({
+    states: [
+      { state: 'OPEN', headRefOid: sha, reviews: [], comments: [] },
+      { state: 'OPEN', headRefOid: sha, reviews: [], comments: [approve(sha)] },
+    ],
+  });
+  assert.equal(r.error, null);
+  assert.equal(r.integrations.length, 1);
+
+  // Aceite de um SHA anterior nao vale; o novo head exige nova aprovacao.
+  r = await scenario({
+    states: [
+      {
+        state: 'OPEN',
+        headRefOid: sha,
+        reviews: [],
+        comments: [approve(other)],
+      },
+      {
+        state: 'OPEN',
+        headRefOid: other,
+        reviews: [],
+        comments: [approve(sha)],
+      },
+    ],
+  });
+  assert.match(r.error.message, /candidato mudou.*nova aprovação/);
+  assert.equal(r.integrations.length, 0);
+
+  // Manifesto ainda dependente de develop: bloqueia antes de qualquer chamada.
+  r = await scenario({ develop: true });
+  assert.match(r.error.message, /develop ainda existe/);
+  assert.ok(!r.calls.some((c) => c.startsWith('gh ')));
+
+  // Checkout alterado ou fora da main: bloqueia antes de gastar tokens.
+  r = await scenario({ prs: [], dirty: ' M index.html' });
+  assert.match(r.error.message, /Checkout alterado/);
+  r = await scenario({ prs: [], localHead: other });
+  assert.match(r.error.message, /cópia atualizada da main/);
+  assert.ok(!r.calls.some((c) => c.includes('switch')));
+
+  // Alteracoes incidentais e PR encerrado sao recusados.
+  r = await scenario({ delta: [...files, 'README.md'] });
+  assert.match(r.error.message, /alterações incidentais/);
+  assert.equal(r.pending, false);
+  r = await scenario({
+    states: [{ state: 'CLOSED', headRefOid: sha, reviews: [], comments: [] }],
+  });
+  assert.match(r.error.message, /encerrado/);
+  assert.equal(r.integrations.length, 0);
+
+  // Falha parcial: integrado, deploy pendente; a retomada confirma sem integrar de novo.
+  r = await scenario({
+    prs: [{ number: 9, state: 'MERGED', headRefOid: sha, url: 'u' }],
+    pendingBefore: true,
+  });
+  assert.equal(r.error, null);
+  assert.equal(r.integrations.length, 0);
+  assert.equal(r.pending, false);
+  r = await scenario({
+    prs: [{ number: 9, state: 'MERGED', headRefOid: sha, url: 'u' }],
+  });
+  assert.match(r.error.message, /sem checkpoint/);
+  r = await scenario({
+    states: [{ ...merged, headRefOid: other }],
+  });
+  assert.match(r.error.message, /SHA diferente do aprovado/);
+
+  // Regras da aprovacao por SHA.
+  const base = { state: 'OPEN', headRefOid: sha, reviews: [], comments: [] };
+  const review = (state, oid, login = 'dleomil') => ({
+    author: { login },
+    state,
+    commit: { oid },
+  });
+  assert.equal(release.approvalFor(base, sha), 'pending');
+  assert.equal(release.approvalFor(base, other), 'changed');
+  assert.equal(
+    release.approvalFor({ ...base, reviews: [review('APPROVED', sha)] }, sha),
+    'approved',
+  );
+  assert.equal(
+    release.approvalFor({ ...base, reviews: [review('APPROVED', other)] }, sha),
+    'pending',
+  );
+  assert.equal(
+    release.approvalFor(
+      { ...base, reviews: [review('APPROVED', sha, 'outra-pessoa')] },
+      sha,
+    ),
+    'pending',
+  );
+  assert.equal(
+    release.approvalFor(
+      {
+        ...base,
+        reviews: [review('APPROVED', sha), review('CHANGES_REQUESTED', sha)],
+      },
+      sha,
+    ),
+    'changes-requested',
+  );
+  assert.equal(
+    release.approvalFor(
+      {
+        ...base,
+        comments: [
+          { author: { login: 'outra-pessoa' }, body: 'Aprovo publicar ' + sha },
+        ],
+      },
+      sha,
+    ),
+    'pending',
+  );
+  assert.equal(branch.startsWith('feature/'), true);
 }
 async function deploymentFixture() {
   const { isDeployed } = require('../../scripts/curriculum-release.cjs');

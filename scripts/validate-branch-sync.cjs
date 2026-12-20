@@ -1,10 +1,8 @@
 const { spawnSync } = require('node:child_process');
 
 function resolveSyncRequirement(headRef, baseRef, headRevision) {
-  if (
-    baseRef === 'main' &&
-    (headRef === 'develop' || /^(?:hotfix|release)\/.+/.test(headRef))
-  ) {
+  // Toda integracao em main ocorre por fast-forward do commit do PR.
+  if (baseRef === 'main') {
     return {
       ancestor: 'origin/main',
       descendant: headRevision,

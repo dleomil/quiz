@@ -61,6 +61,19 @@ function run() {
     )[0].includes('integracao hotfix/quiz -> main bloqueada'),
   );
   assert.deepStrictEqual(
+    resolveSyncRequirement('feature/quiz', 'main', 'feature-sha'),
+    {
+      ancestor: 'origin/main',
+      descendant: 'feature-sha',
+      operation: 'integracao feature/quiz -> main',
+    },
+  );
+  assert.ok(
+    validateBranchSync('fix/quiz', 'main', 'fix-sha', () => false)[0].includes(
+      'integracao fix/quiz -> main bloqueada',
+    ),
+  );
+  assert.deepStrictEqual(
     validateBranchSync('feature/quiz', 'develop', 'feature-sha', () => false),
     [],
   );

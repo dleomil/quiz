@@ -161,7 +161,7 @@ function profileFor(files) {
 }
 function run(args = process.argv.slice(2)) {
   const root = path.resolve(__dirname, '..');
-  const options = { '--base-ref': 'origin/develop', '--head-ref': 'WORKTREE' };
+  const options = { '--base-ref': 'origin/main', '--head-ref': 'WORKTREE' };
   for (let i = 0; i < args.length; i += 2) {
     if (
       !Object.hasOwn(options, args[i]) ||
