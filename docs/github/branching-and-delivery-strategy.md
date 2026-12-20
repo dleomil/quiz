@@ -41,6 +41,40 @@ decisoes humanas rastreaveis.
 - `refactor/*`
   - reorganizacao estrutural sem mudanca funcional planejada
 
+## Fluxo trunk-based com assinatura SSH (em transicao)
+
+O destino aprovado e `main` como unica branch permanente. Cada mudanca segue
+por uma branch temporaria (`feature/*`, `fix/*`, `chore/*`, `docs/*`,
+`refactor/*` ou `hotfix/*`) e um PR direto para `main`. Cada PR para `main` e um
+candidato de producao.
+
+- Todos os commits do PR devem ser assinados com a chave SSH registrada em
+  `config/ssh-allowed-signers`, sem merge commits. O `pr-governance` verifica
+  cada assinatura com `npm run validate:commit-signatures`; assinatura
+  verificada pelo GitHub, mas nao SSH, e rejeitada.
+- A branch deve conter o `main` atual (`validate:branch-sync`). Se `main`
+  avancar, faca rebase local, assine novamente e aguarde os checks.
+- A integracao e feita por fast-forward do commit do PR:
+  `npm run integrate:main -- <pr>` confere PR aberto, base, politica de branch,
+  ancestralidade, assinaturas e checks obrigatorios. Com a autorizacao
+  explicita de release para o SHA final, o mantenedor executa
+  `npm run integrate:main -- <pr> --confirm <sha>`. O GitHub marca o PR como
+  integrado e o commit final mantem a assinatura SSH.
+- O estado-alvo das protecoes esta em
+  `config/github-repository-rulesets/trunk-main.json` (PR obrigatorio, somente
+  rebase, sem bypass) e `config/github-branch-protection/main-trunk.json`
+  (checks estritos, administradores incluidos, historico linear e assinatura
+  obrigatoria). Somente rebase fica permitido porque o GitHub nao assina
+  rebases: com assinatura obrigatoria, os botoes de merge ficam bloqueados e
+  resta o fast-forward do commit SSH. Squash ou merge commit pelo GitHub gerariam
+  assinatura PGP do proprio GitHub.
+
+Transicao: ate a aplicacao dessas protecoes, com autorizacao especifica, o
+fluxo `develop` descrito abaixo continua vigente. A promocao `develop -> main`
+fica fora da verificacao SSH porque ainda carrega commits do GitHub. A remocao
+de `develop`, da promocao e da reconciliacao exige autorizacao propria, depois
+que nenhum PR, automacao ou regra depender delas.
+
 ## Fluxo recomendado
 
 1. Criar branch a partir de `develop` para trabalho normal.

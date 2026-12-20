@@ -47,6 +47,7 @@ jobs:
           git fetch --no-tags origin "$(node -p 'require("./config/agent-evaluation-plan.json").sourceSpec.commit')"
           npm run validate:branch -- "$HEAD_REF" "$BASE_REF"
           npm run validate:branch-sync -- "$HEAD_REF" "$BASE_REF" origin/pr-head
+          npm run validate:commit-signatures -- "$HEAD_REF" "$BASE_REF" origin/main origin/pr-head
           npm run test:branch-policy
 
       - name: Validate merge message in Portuguese

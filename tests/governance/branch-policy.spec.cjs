@@ -23,12 +23,21 @@ function run() {
     'hotfix/correcao-urgente',
   ].forEach((headRef) => expectValid(headRef, 'develop'));
 
-  ['develop', 'hotfix/correcao-urgente', 'release/promocao-controlada'].forEach(
-    (headRef) => expectValid(headRef, 'main'),
-  );
+  [
+    'feature/nova-funcionalidade',
+    'fix/corrigir-fluxo',
+    'chore/ajustar-ferramenta',
+    'docs/atualizar-guia',
+    'refactor/separar-modulo',
+    'hotfix/correcao-urgente',
+    'release/promocao-controlada',
+    'develop',
+  ].forEach((headRef) => expectValid(headRef, 'main'));
 
   expectInvalid('feat/atalho-invalido', 'develop', 'feature/*');
-  expectInvalid('feature/direto-producao', 'main', 'develop');
+  expectInvalid('feat/atalho-invalido', 'main', 'feature/*');
+  expectInvalid('main', 'main', 'feature/*');
+  expectInvalid('feature/', 'main', 'feature/*');
   expectInvalid('release/destino-incorreto', 'develop', 'feature/*');
   expectInvalid('feature/teste', 'staging', 'Destino invalido');
   expectInvalid('', 'develop', 'obrigatorios');
