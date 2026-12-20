@@ -73,10 +73,7 @@ function execute({ root, plan, run, build }) {
   const git = (...args) => run('git', args);
   const gh = (...args) => run('gh', [...args, '--repo', repo]);
   const safe = (...args) =>
-    run('node', [
-      path.join(os.homedir(), '.codex/bin/codex-safe-git.cjs'),
-      ...args,
-    ]);
+    run('node', [path.join(root, 'scripts/codex-safe-git.cjs'), ...args]);
   const common = git('rev-parse', '--path-format=absolute', '--git-common-dir');
   const pending = path.join(common, 'quiz-pending-deploy.json');
   const branch = 'feature/' + plan.contentSetId + '-' + plan.nextSubject;
@@ -97,7 +94,7 @@ function execute({ root, plan, run, build }) {
         '100',
       ),
     );
-  const reconcile = (headSha) => {
+  const reconcile = () => {
     git('fetch', 'origin', 'main', 'develop');
     if (
       git('merge-base', 'origin/main', 'origin/develop') ===
@@ -108,7 +105,9 @@ function execute({ root, plan, run, build }) {
       !git('diff', '--name-only', 'origin/main', 'origin/develop'),
       'Reconciliação com mudanças concorrentes exige revisão.',
     );
-    const sync = 'chore/sincroniza-' + headSha.slice(0, 12);
+    const sync = JSON.parse(
+      git('show', 'origin/main:.github/reconciliation-merge-message.json'),
+    ).head;
     let pr = find(sync, 'develop').find((p) => p.state === 'OPEN');
     if (!pr) {
       const remote = git('ls-remote', '--heads', 'origin', sync);
@@ -116,10 +115,7 @@ function execute({ root, plan, run, build }) {
         const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-sync-'));
         git('worktree', 'add', '--detach', tmp, 'origin/main');
         try {
-          const helper = path.join(
-            os.homedir(),
-            '.codex/bin/codex-safe-git.cjs',
-          );
+          const helper = path.join(tmp, 'scripts/codex-safe-git.cjs');
           if (git('branch', '--list', sync).trim()) {
             check(
               git('rev-parse', sync) === git('rev-parse', 'origin/main'),
@@ -145,9 +141,9 @@ function execute({ root, plan, run, build }) {
         '--head',
         sync,
         '--title',
-        'Sincroniza historico apos publicacao',
+        TEMPLATES.reconciliation.subject,
         '--body',
-        'Integra o commit publicado mantendo identicos os arquivos de main e develop.',
+        TEMPLATES.reconciliation.body,
       );
       pr = find(sync, 'develop').find((p) => p.state === 'OPEN');
     }
@@ -171,6 +167,10 @@ function execute({ root, plan, run, build }) {
       '--merge',
       '--match-head-commit',
       pr.headRefOid,
+      '--subject',
+      TEMPLATES.reconciliation.subject,
+      '--body',
+      TEMPLATES.reconciliation.body,
     );
   };
   const confirmDeploy = async () => {
