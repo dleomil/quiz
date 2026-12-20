@@ -51,7 +51,8 @@ e `npm run quiz:prepare` localmente. Sem manifesto, fontes aprovadas ou suporte
 ao ciclo, interrompa antes de chamar modelos.
 
 A atualização homologada usa `npm run quiz:update` em checkout limpo da
-develop com CLI Codex e GitHub autenticados. Cada tema ainda exige fonte
+main com CLI Codex e GitHub autenticados; a rotina recusa iniciar enquanto
+`develop` existir no remoto. Cada tema ainda exige fonte
 UTF-8 local fora do repositório com caminho absoluto, versão e SHA-256.
 Configure o diretório por `QUIZ_SOURCE_DIR` e nomeie cada trecho
 `<sha256>.txt`; mantenha caminhos locais fora do manifesto versionado.
@@ -77,6 +78,13 @@ Mudanças para main exigem PR, checks obrigatórios e autorização explícita
 de release vinculada ao candidato final. Preserve conferência em produção,
 rollback e reconciliação de main com develop. Passagem em testes, automação
 ou parecer editorial não substitui aprovação humana.
+
+Transição trunk-based em curso: após a aplicação autorizada das proteções de
+main, cada branch temporária abre PR direto para main, com commits assinados
+por SSH e sem merge commits. A aprovação de release vale só para o SHA final;
+um novo head exige nova aprovação. A integração usa
+`npm run integrate:main -- <pr> --confirm <sha>`, por fast-forward. A remoção
+de develop, da promoção e da reconciliação exige autorização específica.
 
 ## Checkpoint
 

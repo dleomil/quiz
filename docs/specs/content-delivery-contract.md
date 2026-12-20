@@ -17,10 +17,10 @@ conhecidos. Elas complementam a revisao semantica; nao certificam qualquer
 traducao. Instrucao equivalente pode se repetir em questoes diferentes.
 
 `npm run validate:delivery` compara o workspace completo (incluindo alteracoes
-nao commitadas) com `origin/develop` (ou `origin/main` em branches de release/hotfix). Sem referencia remota, usa o commit de ativacao como fallback. Para uma entrega, usar:
+nao commitadas) com `origin/main`. Sem referencia remota, usa o commit de ativacao como fallback. Para uma entrega, usar:
 
 ```sh
-npm run validate:delivery -- --base-ref origin/develop --head-ref WORKTREE
+npm run validate:delivery -- --base-ref origin/main --head-ref WORKTREE
 node scripts/content-delivery.cjs --base-ref origin/main --head-ref HEAD
 ```
 

@@ -1,13 +1,11 @@
 const fs = require('node:fs'),
-  path = require('node:path'),
-  os = require('node:os');
+  path = require('node:path');
 const {
   check,
   hash,
   processPlan,
   render,
 } = require('./curriculum-delivery.cjs');
-const { TEMPLATES } = require('./merge-message-policy.cjs');
 const repo = 'dleomil/quiz';
 function verify(root, files, base, show, list) {
   const evidence = files.filter((f) =>
@@ -69,15 +67,50 @@ async function isDeployed(expectedFile, expectedBytes) {
   }
   return false;
 }
-function execute({ root, plan, run, build }) {
+const MAINTAINER = 'dleomil';
+// A aprovacao de release vale somente para o SHA exato do candidato. Se o head
+// mudar, aprovacoes anteriores deixam de valer e uma nova e exigida.
+function approvalFor(state, headSha) {
+  if (state.headRefOid !== headSha) return 'changed';
+  const review = (state.reviews || [])
+    .filter((r) => r.author?.login === MAINTAINER && r.state !== 'COMMENTED')
+    .at(-1);
+  if (review?.state === 'CHANGES_REQUESTED') return 'changes-requested';
+  if (review?.state === 'APPROVED' && review.commit?.oid === headSha)
+    return 'approved';
+  // O GitHub impede a autoaprovacao do proprio PR. Um comentario exato do
+  // responsavel sobre o SHA tambem expressa o aceite de release.
+  if (
+    (state.comments || []).some(
+      (c) =>
+        c.author?.login === MAINTAINER &&
+        c.body.trim() === 'Aprovo publicar ' + headSha,
+    )
+  )
+    return 'approved';
+  return 'pending';
+}
+function execute({
+  root,
+  plan,
+  run,
+  build,
+  pause = () => new Promise((resolve) => setTimeout(resolve, 15000)),
+}) {
   const git = (...args) => run('git', args);
   const gh = (...args) => run('gh', [...args, '--repo', repo]);
   const safe = (...args) =>
     run('node', [path.join(root, 'scripts/codex-safe-git.cjs'), ...args]);
   const common = git('rev-parse', '--path-format=absolute', '--git-common-dir');
   const pending = path.join(common, 'quiz-pending-deploy.json');
+  const prefix = plan.contentSetId + '--' + plan.nextSubject;
   const branch = 'feature/' + plan.contentSetId + '-' + plan.nextSubject;
-  const find = (head, base) =>
+  const expected = [
+    'index.html',
+    'curriculum/releases/' + prefix + '.json',
+    'js/data/curriculum/' + prefix + '.js',
+  ];
+  const find = () =>
     JSON.parse(
       gh(
         'pr',
@@ -85,161 +118,20 @@ function execute({ root, plan, run, build }) {
         '--state',
         'all',
         '--head',
-        head,
+        branch,
         '--base',
-        base,
+        'main',
         '--json',
         'number,state,headRefOid,url',
         '--limit',
         '100',
       ),
     );
-  const reconcile = () => {
-    git('fetch', 'origin', 'main', 'develop');
-    if (
-      git('merge-base', 'origin/main', 'origin/develop') ===
-      git('rev-parse', 'origin/main')
-    )
-      return;
-    check(
-      !git('diff', '--name-only', 'origin/main', 'origin/develop'),
-      'Reconciliação com mudanças concorrentes exige revisão.',
-    );
-    const sync = JSON.parse(
-      git('show', 'origin/main:.github/reconciliation-merge-message.json'),
-    ).head;
-    let pr = find(sync, 'develop').find((p) => p.state === 'OPEN');
-    if (!pr) {
-      const remote = git('ls-remote', '--heads', 'origin', sync);
-      if (!remote) {
-        const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-sync-'));
-        git('worktree', 'add', '--detach', tmp, 'origin/main');
-        try {
-          const helper = path.join(tmp, 'scripts/codex-safe-git.cjs');
-          if (git('branch', '--list', sync).trim()) {
-            check(
-              git('rev-parse', sync) === git('rev-parse', 'origin/main'),
-              'Branch local de sincronização divergente.',
-            );
-            run('node', [helper, 'switch', sync], { cwd: tmp });
-          } else
-            run('node', [helper, 'switch', '--create', sync], { cwd: tmp });
-          run('node', [helper, 'push-quiz'], { cwd: tmp });
-        } finally {
-          git('worktree', 'remove', tmp);
-        }
-      } else
-        check(
-          remote.split(/\s+/)[0] === git('rev-parse', 'origin/main'),
-          'Branch de sincronização divergente.',
-        );
-      gh(
-        'pr',
-        'create',
-        '--base',
-        'develop',
-        '--head',
-        sync,
-        '--title',
-        TEMPLATES.reconciliation.subject,
-        '--body',
-        TEMPLATES.reconciliation.body,
-      );
-      pr = find(sync, 'develop').find((p) => p.state === 'OPEN');
-    }
-    check(
-      pr && pr.headRefOid === git('rev-parse', 'origin/main'),
-      'PR de sincronização divergente.',
-    );
-    gh(
-      'pr',
-      'checks',
-      String(pr.number),
-      '--required',
-      '--watch',
-      '--interval',
-      '10',
-    );
-    gh(
-      'pr',
-      'merge',
-      String(pr.number),
-      '--merge',
-      '--match-head-commit',
-      pr.headRefOid,
-      '--subject',
-      TEMPLATES.reconciliation.subject,
-      '--body',
-      TEMPLATES.reconciliation.body,
-    );
-  };
-  const confirmDeploy = async () => {
-    const { file, headSha, prefix } = JSON.parse(
-      fs.readFileSync(pending, 'utf8'),
-    );
-    check(
-      prefix === plan.contentSetId + '--' + plan.nextSubject &&
-        file === 'js/data/curriculum/' + prefix + '.js' &&
-        /^[a-f0-9]{40}$/.test(headSha),
-      'Checkpoint de publicação inválido.',
-    );
-    const pause = () => new Promise((resolve) => setTimeout(resolve, 15000));
-    git('merge-base', '--is-ancestor', headSha, 'origin/main');
-    const deployedBytes = git('show', headSha + ':' + file);
-    check(
-      git('show', 'origin/main:' + file) === deployedBytes,
-      'Main diverge do pacote aprovado.',
-    );
-    for (let attempt = 0; attempt < 40; attempt++) {
-      if (await isDeployed(file, deployedBytes).catch(() => false)) {
-        reconcile(headSha);
-        console.log('Publicação confirmada em produção: ' + prefix);
-        return;
-      }
-      await pause();
-    }
-    throw new Error('Merge concluído, deploy ainda sem confirmação.');
-  };
-  const promote = async (headSha) => {
-    git('fetch', 'origin', 'main', 'develop');
-    check(
-      git('rev-parse', 'origin/develop') === headSha,
-      'Develop mudou antes da promoção.',
-    );
-    const delta = git(
-      'diff',
-      '--name-only',
-      'origin/main',
-      'origin/develop',
-    ).split('\n');
-    const prefix = plan.contentSetId + '--' + plan.nextSubject;
-    const expected = [
-      'index.html',
-      'curriculum/releases/' + prefix + '.json',
-      'js/data/curriculum/' + prefix + '.js',
-    ];
-    check(
-      delta.length === 3 && expected.every((f) => delta.includes(f)),
-      'Promoção contém alterações incidentais.',
-    );
-    const prior = find('develop', 'main').find(
-      (p) => p.state === 'OPEN' && p.headRefOid === headSha,
-    );
-    const t = TEMPLATES.promotion;
-    const url =
-      prior?.url ||
-      gh(
-        'pr',
-        'create',
-        '--head',
-        'develop',
-        '--base',
-        'main',
-        '--title',
-        t.subject,
-        '--body',
-        t.body,
-      );
+  check(
+    !git('ls-remote', '--heads', 'origin', 'develop'),
+    'Rotina exige a virada trunk-based concluida: develop ainda existe. Nenhuma chamada editorial iniciada.',
+  );
+  const writePending = (headSha) => {
     fs.writeFileSync(
       pending + '.tmp',
       JSON.stringify({
@@ -251,79 +143,110 @@ function execute({ root, plan, run, build }) {
       }),
     );
     fs.renameSync(pending + '.tmp', pending);
+  };
+  const confirmDeploy = async () => {
+    const {
+      file,
+      headSha,
+      prefix: saved,
+    } = JSON.parse(fs.readFileSync(pending, 'utf8'));
+    check(
+      saved === prefix &&
+        file === 'js/data/curriculum/' + prefix + '.js' &&
+        /^[a-f0-9]{40}$/.test(headSha),
+      'Checkpoint de publicação inválido.',
+    );
+    git('fetch', 'origin', 'main');
+    git('merge-base', '--is-ancestor', headSha, 'origin/main');
+    const deployedBytes = git('show', headSha + ':' + file);
+    check(
+      git('show', 'origin/main:' + file) === deployedBytes,
+      'Main diverge do pacote aprovado.',
+    );
+    for (let attempt = 0; attempt < 40; attempt++) {
+      if (await isDeployed(file, deployedBytes).catch(() => false)) {
+        console.log('Publicação confirmada em produção: ' + prefix);
+        fs.unlinkSync(pending);
+        return;
+      }
+      await pause();
+    }
+    throw new Error('Integração concluída, deploy ainda sem confirmação.');
+  };
+  const publish = async (pr) => {
+    const headSha = pr.headRefOid;
+    check(/^[a-f0-9]{40}$/.test(headSha || ''), 'Head do PR inválido.');
+    git('fetch', 'origin', 'main', branch);
+    check(
+      git('rev-parse', 'origin/' + branch) === headSha,
+      'Branch local diverge do PR.',
+    );
+    const delta = git('diff', '--name-only', 'origin/main', headSha)
+      .split('\n')
+      .filter(Boolean);
+    check(
+      delta.length === expected.length &&
+        expected.every((f) => delta.includes(f)),
+      'Candidato contém alterações incidentais.',
+    );
+    writePending(headSha);
     console.log(
-      'Aprove o PR final ' +
-        url +
-        ' no GitHub. Aguardando a revisão de dleomil sobre ' +
+      'Revise o PR ' +
+        pr.url +
+        ' no GitHub. A publicação exige aprovação de ' +
+        MAINTAINER +
+        ' para o SHA ' +
         headSha +
         '. Se o GitHub impedir autoaprovação, comente: Aprovo publicar ' +
         headSha,
     );
-    const pause = () => new Promise((resolve) => setTimeout(resolve, 15000));
     for (;;) {
       const state = JSON.parse(
-        gh('pr', 'view', url, '--json', 'state,headRefOid,reviews'),
-      );
-      check(
-        state.headRefOid === headSha,
-        'O candidato mudou. Promoção interrompida.',
-      );
-      if (state.state === 'MERGED') break;
-      check(state.state === 'OPEN', 'PR final encerrado.');
-      const review = state.reviews
-        .filter((r) => r.author?.login === 'dleomil' && r.state !== 'COMMENTED')
-        .at(-1);
-      if (review?.state === 'APPROVED' && review.commit?.oid === headSha) {
-        gh('pr', 'checks', url, '--required', '--watch', '--interval', '10');
         gh(
           'pr',
-          'merge',
-          url,
-          '--merge',
-          '--match-head-commit',
-          headSha,
-          '--subject',
-          t.subject,
-          '--body',
-          t.body,
+          'view',
+          String(pr.number),
+          '--json',
+          'state,headRefOid,reviews,comments',
+        ),
+      );
+      if (state.state === 'MERGED') {
+        check(
+          state.headRefOid === headSha,
+          'PR integrado com SHA diferente do aprovado.',
         );
         break;
       }
-      // O GitHub pode impedir autoaprovação do próprio PR. Um comentário exato
-      // do responsável sobre o commit também expressa o aceite de release.
-      const comments = JSON.parse(
-        gh('pr', 'view', url, '--json', 'comments'),
-      ).comments;
-      if (
-        comments.some(
-          (c) =>
-            c.author?.login === 'dleomil' &&
-            c.body.trim() === 'Aprovo publicar ' + headSha,
-        )
-      ) {
-        check(
-          review?.state !== 'CHANGES_REQUESTED',
-          'Há mudanças solicitadas.',
-        );
-        gh('pr', 'checks', url, '--required', '--watch', '--interval', '10');
+      check(state.state === 'OPEN', 'PR de publicação encerrado.');
+      const approval = approvalFor(state, headSha);
+      check(
+        approval !== 'changed',
+        'O candidato mudou para ' +
+          state.headRefOid +
+          '. A aprovação anterior não vale; execute novamente para pedir nova aprovação.',
+      );
+      check(approval !== 'changes-requested', 'Há mudanças solicitadas.');
+      if (approval === 'approved') {
         gh(
           'pr',
-          'merge',
-          url,
-          '--merge',
-          '--match-head-commit',
-          headSha,
-          '--subject',
-          t.subject,
-          '--body',
-          t.body,
+          'checks',
+          String(pr.number),
+          '--required',
+          '--watch',
+          '--interval',
+          '10',
         );
+        run('node', [
+          path.join(root, 'scripts/integrate-main.cjs'),
+          String(pr.number),
+          '--confirm',
+          headSha,
+        ]);
         break;
       }
       await pause();
     }
     await confirmDeploy();
-    fs.unlinkSync(pending);
   };
   if (
     fs.existsSync(pending) &&
@@ -331,17 +254,20 @@ function execute({ root, plan, run, build }) {
       'ls-tree',
       '--name-only',
       'origin/main',
-      'curriculum/releases/' +
-        plan.contentSetId +
-        '--' +
-        plan.nextSubject +
-        '.json',
+      'curriculum/releases/' + prefix + '.json',
     )
   ) {
-    return confirmDeploy().then(() => fs.unlinkSync(pending));
+    return confirmDeploy();
   }
-  const deliveryPrs = find(branch, 'develop');
+  const deliveryPrs = find();
   let pr = deliveryPrs.find((p) => p.state === 'OPEN' || p.state === 'MERGED');
+  if (pr?.state === 'MERGED') {
+    check(
+      fs.existsSync(pending),
+      'PR já integrado sem checkpoint de publicação. Confira a produção manualmente.',
+    );
+    return confirmDeploy();
+  }
   if (!pr) {
     check(
       !deliveryPrs.length,
@@ -352,22 +278,16 @@ function execute({ root, plan, run, build }) {
       !dirty,
       'Checkout alterado. Preserve as mudanças e retome numa cópia limpa antes de gastar tokens.',
     );
-    git('fetch', 'origin', 'develop');
-    check(
-      git('diff', '--name-only', 'origin/main', 'origin/develop') === '',
-      'Promova primeiro as alterações independentes de develop. Nenhuma chamada editorial iniciada.',
-    );
-    git('merge-base', '--is-ancestor', 'origin/main', 'origin/develop');
+    git('fetch', 'origin', 'main');
     const current = git('branch', '--show-current');
     if (current !== branch) {
-      check(!dirty, 'Use um checkout limpo dedicado à entrega.');
       check(
-        git('rev-parse', 'HEAD') === git('rev-parse', 'origin/develop'),
-        'Inicie em uma cópia atualizada da develop.',
+        git('rev-parse', 'HEAD') === git('rev-parse', 'origin/main'),
+        'Inicie em uma cópia atualizada da main.',
       );
       safe('switch', '--create', branch);
-    }
-    const changes = git('diff', '--name-only', 'origin/develop', 'HEAD');
+    } else git('merge-base', '--is-ancestor', 'origin/main', 'HEAD');
+    const changes = git('diff', '--name-only', 'origin/main', 'HEAD');
     if (!changes) {
       const output = build();
       for (const [name, bytes] of Object.entries(output)) {
@@ -399,41 +319,15 @@ function execute({ root, plan, run, build }) {
       '--head',
       branch,
       '--base',
-      'develop',
+      'main',
       '--title',
       'Atualiza materia ' + plan.nextSubject,
       '--body',
       'Pacote curricular com curadoria e duas revisoes independentes.',
     );
-    pr = find(branch, 'develop').find((p) => p.state === 'OPEN');
+    pr = find().find((p) => p.state === 'OPEN');
     check(pr, 'PR de entrega ausente.');
   }
-  if (pr.state === 'OPEN') {
-    gh(
-      'pr',
-      'checks',
-      String(pr.number),
-      '--required',
-      '--watch',
-      '--interval',
-      '10',
-    );
-    gh(
-      'pr',
-      'merge',
-      String(pr.number),
-      '--merge',
-      '--match-head-commit',
-      pr.headRefOid,
-    );
-  }
-  const sha = JSON.parse(
-    gh('pr', 'view', String(pr.number), '--json', 'mergeCommit'),
-  ).mergeCommit?.oid;
-  check(
-    sha,
-    'Merge em develop pendente. Execute o mesmo comando para retomar.',
-  );
-  return promote(sha);
+  return publish(pr);
 }
-module.exports = { verify, execute, isDeployed };
+module.exports = { verify, execute, isDeployed, approvalFor };

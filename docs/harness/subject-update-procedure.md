@@ -57,9 +57,9 @@ O pacote deve conter todos os temas, revisoes validas, runtime e visibilidade.
 Confirmar a materia no candidato antes de promover. Conferir a revisao do
 deploy e somente a materia nova em producao. Preparar rollback previamente.
 
-Manter branch temporaria para develop, promocao para main e reconciliacao.
-Nao promover mudancas incidentais. Concluir o board depois da conferencia em
-producao e da reconciliacao. Preservar trabalho local existente.
+Manter uma branch temporaria criada a partir de `main` e um unico PR para
+`main`. Nao publicar mudancas incidentais. Concluir o board depois da
+conferencia em producao. Preservar trabalho local existente.
 
 ## Orcamento de tempo
 
@@ -101,12 +101,19 @@ CONTENT_DELIVERY_RESULT e test:ui:content-delivery -- --preview. Apos anexar as
 evidencias, npm run verify:local exige todos os gates e repete a conferencia do
 candidato final. Um preview nao representa aprovacao do pacote.
 
-Abra um unico PR de entrega para develop apos a verificacao. Aguarde os checks
-obrigatorios, confira o SHA e execute merge pelo metodo documentado. Abra PR de
-promocao para main apenas se o diff integral contiver somente essa materia e
-os manifestos operacionais ja aprovados; qualquer trabalho incidental bloqueia
-a promocao. Confirme o deploy pelo SHA e rode a mesma verificacao visual com
-BASE_URL apontando para producao e o JSON aprovado. Reconcilie main em develop.
+Abra um unico PR de entrega para `main` apos a verificacao. O diff integral deve
+conter somente essa materia; qualquer trabalho incidental bloqueia a
+publicacao. A aprovacao do responsavel vale apenas para o SHA final do PR, por
+revisao aprovada nesse commit ou pelo comentario exato `Aprovo publicar <sha>`;
+se o head mudar, a aprovacao anterior deixa de valer e uma nova e exigida.
+Aprovado o SHA, aguarde os checks obrigatorios e integre por fast-forward com
+`npm run integrate:main -- <pr> --confirm <sha>`, que confere assinaturas SSH,
+ancestralidade e checks. Confirme o deploy pelo SHA e rode a mesma verificacao
+visual com BASE_URL apontando para producao e o JSON aprovado.
+
+`npm run quiz:update` recusa iniciar enquanto `develop` existir no remoto: a
+rotina so opera depois da virada trunk-based, sem chamadas editoriais antes
+disso.
 
 O coordenador usa as ferramentas autenticadas existentes do GitHub. O runner
 antigo e opcional; autenticacao do GitHub nao deve ser confundida com a sessao
