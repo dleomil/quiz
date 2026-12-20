@@ -307,8 +307,8 @@ try {
 const cliDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-skill-cli-'));
 const originalPath = process.env.PATH;
 try {
-  const sourceText = 'Fonte sintética autorizada.';
-  const sourceFile = path.join(cliDir, 'fonte.txt');
+  const sourceText = '# Tema sintético\n\nFonte sintética autorizada.';
+  const sourceFile = path.join(cliDir, 'fonte.md');
   fs.writeFileSync(sourceFile, sourceText);
   const source = prepareSource(sourceFile).source;
   const cliManifest = {

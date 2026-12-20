@@ -37,7 +37,7 @@ function readSource(file, projectRoot = path.resolve(__dirname, '..')) {
 function prepareSource(file, version, projectRoot) {
   if (!/\.(?:txt|md|text|utf8)$/i.test(file))
     throw new Error(
-      'Este preparo aceita somente arquivo de texto UTF-8; PDF e foto ainda exigem extração conferida.',
+      'Use Markdown (.md) ou TXT em texto UTF-8; PDF, foto e OCR estão fora do escopo.',
     );
   const { path: sourcePath, sha256 } = readSource(file, projectRoot);
   if (version !== undefined && (typeof version !== 'string' || !version.trim()))
@@ -100,7 +100,7 @@ if (require.main === module) {
         ![2, 4].includes(args.length) ||
         (args.length === 4 && args[2] !== '--version')
       )
-        throw new Error('Use --source /caminho/fonte.txt [--version versao].');
+        throw new Error('Use --source /caminho/fonte.md [--version versao].');
       console.log(
         JSON.stringify(prepareSource(args[1], args[3], root), null, 2),
       );
