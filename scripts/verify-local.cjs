@@ -120,6 +120,7 @@ const BOARD_FILES = new Set([
   'config/document-catalog.json',
 ]);
 function profileFor(files) {
+  if (!files.length) return 'unchanged';
   if (
     files.some(
       (f) =>
@@ -236,6 +237,15 @@ function run(args = process.argv.slice(2)) {
     if (result.error || result.status !== 0)
       throw new Error(`verificacao falhou: ${bin} ${values.join(' ')}`);
   };
+  if (profile === 'unchanged') {
+    command('git', [
+      'diff',
+      '--check',
+      base,
+      ...(head === 'WORKTREE' ? [] : [head]),
+    ]);
+    return;
+  }
   if (profile === 'publication') {
     require('./curriculum-release.cjs').verify(
       root,
