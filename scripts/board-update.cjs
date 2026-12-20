@@ -201,7 +201,8 @@ function snapshot(options, api) {
       pr?.id &&
         pr.state === 'MERGED' &&
         pr.mergedAt &&
-        pr.baseRefName === 'develop' &&
+        // develop permanece aceita ate sua remocao na virada trunk-based.
+        ['main', 'develop'].includes(pr.baseRefName) &&
         pr.repository?.nameWithOwner === 'dleomil/quiz',
       'PR inelegivel',
     );

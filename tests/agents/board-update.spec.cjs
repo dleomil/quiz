@@ -147,9 +147,15 @@ if (require.main === module) {
     );
     assert.equal(f.config.writes, writes);
   }
+  {
+    const f = fixture();
+    f.config.base = 'main';
+    assert.equal(execute([...args('Done'), '--apply'], f.api).errors.length, 0);
+    assert.deepEqual(f.state, { Status: MAPPING.Done, Workflow: 'Done' });
+  }
   for (const overrides of [
     { prState: 'OPEN' },
-    { base: 'main' },
+    { base: 'release/t3' },
     { repo: 'other/quiz' },
     { linked: false },
     { reason: 'NOT_PLANNED' },
