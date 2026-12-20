@@ -99,7 +99,7 @@ será avaliada na etapa 3, com preservação das evidências existentes.
 | 1     | Consolidar a revisão           | As nove funções têm destino, referência principal e precedência definidas, qualidade e release preservados e verificação documental por escopo. |
 | 2     | Converter os agentes           | Skills efetivamente utilizadas no fluxo, com critérios editoriais independentes.                                                                |
 | 3     | Simplificar automações         | Rotina sem dependência da infraestrutura experimental, com checks e rastreabilidade preservados.                                                |
-| 4     | Facilitar o ingresso de fontes | Fotos e PDFs recebidos sem preparação manual de arquivos e hashes.                                                                              |
+| 4     | Facilitar o ingresso de fontes | Original recebido sem formato imposto; preparo de texto UTF-8 reutilizável com metadados automáticos, sem OCR.                                  |
 | 5     | Homologar o processo           | Quiz fictício completo, revisado e pronto para publicação, com evidências dos gates.                                                            |
 
 Cada etapa é entregue em passos pequenos, com checkpoint de retomada.
@@ -164,3 +164,46 @@ do board preserva IDs de opção como texto, inclusive quando contêm apenas
 dígitos; números de issue e PR continuam inteiros. A medição inicial limita-se
 ao tempo do comando e às verificações evitadas; economia financeira real
 permanece desconhecida.
+
+O preparo reaproveita `npm run quiz:prepare -- --source /caminho/trecho.txt`
+para produzir caminho real, SHA-256 e versão baseada no conteúdo; a opção
+`--version` permite informar uma versão documental explícita. O comando só
+aceita texto UTF-8 fora do repositório, com até 48 KB, sem modificar o arquivo,
+o manifesto ou o acervo. A saída contém metadados locais e indica
+`awaiting_source_approval`; não contém o texto escolar e não concede aprovação.
+O preparo normal, sem argumentos, mantém seu comportamento. A atualização
+usa a mesma leitura validada e continua conferindo o hash aprovado antes das
+chamadas. Esse comando prepara texto já disponível; não importa DOCX ou PDF.
+
+O formato de chegada não é imposto: preserve o documento original recebido e
+sua referência. DOCX nativo e PDF com texto selecionável podem ser avaliados
+quando houver um exemplar real autorizado. Se a extração for necessária,
+faça-a uma vez, confira fidelidade e referências e reutilize o texto. Não crie
+importadores ou conversores antes de conhecer a estrutura do material.
+OCR permanece fora do escopo; documento apenas escaneado não atende ao fluxo.
+
+Internamente, TXT ou Markdown em UTF-8 são suficientes. Markdown é opcional
+para organizar títulos e listas, sem parser adicional ou conversão obrigatória
+de texto existente. Os 48 KB e a seleção por tema se aplicam ao trecho textual
+preparado, não ao original completo recebido. Série, matéria e objetivo
+continuam no manifesto, sem novo formulário. Estrutura interna opcional:
+
+```markdown
+# Nome do tema
+
+Referência: original autorizado, versão, páginas ou seção.
+
+## Conteúdo
+
+Texto original autorizado, com títulos, parágrafos e listas quando úteis.
+```
+
+O conteúdo necessário deve estar no texto; links e imagens não são extraídos.
+O formato não comprova fidelidade ou aprovação da fonte, que continuam humanas.
+
+O teste de entrega existente conecta esse preparo de fonte sintética ao
+manifesto de fixture, às três passagens da CLI simulada e à geração e
+verificação do pacote. A retomada conserva três chamadas simuladas no total;
+uma tentativa inconclusa continua bloqueada. Isso homologa tecnicamente o
+caminho de texto e reaproveitamento, sem comprovar qualidade editorial real
+ou economia financeira. Nenhum manifesto ativo ou acervo é alterado.
