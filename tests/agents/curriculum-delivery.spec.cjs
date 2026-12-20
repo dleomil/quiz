@@ -44,7 +44,6 @@ const manifest = {
           objective: 'objetivo',
           sourceRef: 'ref',
           source: {
-            path: '/fonte-local.txt',
             version: 'fixture-v1',
             sha256: 'a'.repeat(64),
           },
@@ -168,7 +167,8 @@ try {
   const proposed = prepareSource(sourceFile);
   const source = proposed.source;
   assert.equal(proposed.status, 'awaiting_source_approval');
-  assert.equal(source.path, fs.realpathSync(sourceFile));
+  assert.equal(source.path, undefined);
+  fs.copyFileSync(sourceFile, path.join(sourceDir, source.sha256 + '.txt'));
   assert.equal(
     source.sha256,
     crypto
@@ -264,7 +264,7 @@ try {
   };
   const scopedPlan = select(scopedManifest, []);
   assert.equal(
-    sourcesFor(scopedPlan, scopedManifest).get('tema'),
+    sourcesFor(scopedPlan, scopedManifest, undefined, sourceDir).get('tema'),
     'Trecho escolar sintético.',
   );
   assert.notEqual(
@@ -273,13 +273,14 @@ try {
   );
   assert.ok(!JSON.stringify(scopedPlan).includes(sourceFile));
   assert.throws(
-    () => sourcesFor(scopedPlan, scopedManifest, sourceDir),
+    () => sourcesFor(scopedPlan, scopedManifest, sourceDir, sourceDir),
     /fora do repositório/,
   );
   fs.writeFileSync(sourceFile, 'Fonte alterada.');
+  fs.copyFileSync(sourceFile, path.join(sourceDir, source.sha256 + '.txt'));
   assert.notEqual(prepareSource(sourceFile).source.version, source.version);
   assert.throws(
-    () => sourcesFor(scopedPlan, scopedManifest),
+    () => sourcesFor(scopedPlan, scopedManifest, undefined, sourceDir),
     /alterada após aprovação/,
   );
   const withoutSource = {
@@ -311,6 +312,7 @@ try {
   const sourceFile = path.join(cliDir, 'fonte.md');
   fs.writeFileSync(sourceFile, sourceText);
   const source = prepareSource(sourceFile).source;
+  fs.copyFileSync(sourceFile, path.join(cliDir, source.sha256 + '.txt'));
   const cliManifest = {
     ...manifest,
     subjects: [
@@ -321,7 +323,10 @@ try {
     ],
   };
   const cliPlan = select(cliManifest, []);
-  assert.equal(sourcesFor(cliPlan, cliManifest).get('tema'), sourceText);
+  assert.equal(
+    sourcesFor(cliPlan, cliManifest, undefined, cliDir).get('tema'),
+    sourceText,
+  );
   const cache = path.join(cliDir, 'cache');
   const log = path.join(cliDir, 'calls.jsonl');
   const binary = path.join(cliDir, 'codex');

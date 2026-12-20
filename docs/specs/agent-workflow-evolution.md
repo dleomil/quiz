@@ -166,7 +166,7 @@ ao tempo do comando e às verificações evitadas; economia financeira real
 permanece desconhecida.
 
 O preparo reaproveita `npm run quiz:prepare -- --source /caminho/trecho.txt`
-para produzir caminho real, SHA-256 e versão baseada no conteúdo; a opção
+para produzir SHA-256 e versão baseada no conteúdo; a opção
 `--version` permite informar uma versão documental explícita. O comando só
 aceita texto UTF-8 fora do repositório, com até 48 KB, sem modificar o arquivo,
 o manifesto ou o acervo. A saída contém metadados locais e indica
@@ -174,6 +174,9 @@ o manifesto ou o acervo. A saída contém metadados locais e indica
 O preparo normal, sem argumentos, mantém seu comportamento. A atualização
 usa a mesma leitura validada e continua conferindo o hash aprovado antes das
 chamadas. Esse comando prepara texto já disponível; não importa DOCX ou PDF.
+Para atualizar o acervo, mantenha cada trecho em um diretório externo indicado
+por `QUIZ_SOURCE_DIR`, com nome `<sha256>.txt`. O manifesto registra somente
+versão e hash, sem caminho local. A rotina verifica o conteúdo antes de usar.
 
 O formato de chegada não é imposto: preserve o documento original recebido e
 sua referência. DOCX nativo e PDF com texto selecionável podem ser avaliados
