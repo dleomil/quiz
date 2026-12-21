@@ -26,14 +26,15 @@ assert.equal(
 );
 
 const protection = read('github-branch-protection/main-trunk.json');
+// Checks presos ao GitHub Actions (app 15368): outro app nao satisfaz o gate.
 assert.deepEqual(protection.required_status_checks, {
   strict: true,
-  contexts: [
+  checks: [
     'pr-governance',
     'dependency-review',
     'codeql-javascript',
     'codeql-actions',
-  ],
+  ].map((context) => ({ context, app_id: 15368 })),
 });
 assert.equal(protection.enforce_admins, true);
 assert.equal(protection.required_linear_history, true);
