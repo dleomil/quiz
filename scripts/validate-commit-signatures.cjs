@@ -8,10 +8,9 @@ const NAMESPACE = 'git';
 const SSH_HEADER = '-----BEGIN SSH SIGNATURE-----';
 const SIGNERS_PATH = 'config/ssh-allowed-signers';
 
-// Durante a transicao, a promocao develop -> main ainda carrega commits
-// assinados pelo GitHub. As demais origens exigem SSH em todos os commits.
+// Todo PR para main exige SSH em todos os commits.
 function requiresSshSignatures(headRef, baseRef) {
-  return baseRef === 'main' && headRef !== 'develop';
+  return baseRef === 'main' && Boolean(headRef);
 }
 
 function parseCommit(raw) {

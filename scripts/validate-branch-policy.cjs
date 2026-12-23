@@ -7,11 +7,10 @@ const WORK_BRANCHES = [
   'hotfix/*',
 ];
 
-// Fluxo trunk-based: branches temporarias abrem PR direto para main.
-// `develop` e `release/*` permanecem aceitas somente durante a transicao.
+// Fluxo trunk-based: main e a unica branch permanente; branches temporarias
+// abrem PR direto para main.
 const BRANCH_POLICIES = {
-  develop: WORK_BRANCHES,
-  main: [...WORK_BRANCHES, 'release/*', 'develop'],
+  main: WORK_BRANCHES,
 };
 
 function matchesPattern(branchName, pattern) {

@@ -22,8 +22,7 @@ Consolidar os erros operacionais encontrados nas execucoes dos agentes em regras
 ### 1. Validar politica de branch antes de criar PR
 
 - executar `npm run validate:branch -- "$(git branch --show-current)" main`
-  antes do primeiro push; use `develop` como base somente enquanto a transicao
-  trunk-based exigir
+  antes do primeiro push
 - usar apenas os prefixos aceitos por `scripts/validate-branch-policy.cjs`
 - usar `feature/*`, nunca `feat/*`, para funcionalidades
 - evitar criar branches sem referencia ao tipo de trabalho

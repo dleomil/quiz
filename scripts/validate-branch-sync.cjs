@@ -10,17 +10,6 @@ function resolveSyncRequirement(headRef, baseRef, headRevision) {
     };
   }
 
-  if (
-    baseRef === 'develop' &&
-    /^chore\/reconcile-main-develop(?:$|[-/])/.test(headRef)
-  ) {
-    return {
-      ancestor: 'origin/main',
-      descendant: headRevision,
-      operation: 'reconciliacao main -> develop',
-    };
-  }
-
   return null;
 }
 

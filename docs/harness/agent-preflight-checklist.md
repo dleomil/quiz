@@ -43,7 +43,7 @@ Use este checklist antes de:
 npm run validate:branch -- "$(git branch --show-current)" main
 ```
 
-Use `develop` como base somente enquanto a transicao trunk-based exigir. `feat/*` nao e valido; para funcionalidades, use `feature/*`.
+`feat/*` nao e valido; para funcionalidades, use `feature/*`.
 
 ### 4. Validacao
 

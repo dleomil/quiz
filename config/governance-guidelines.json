@@ -3,12 +3,12 @@
   "guidelines": [
     {
       "id": "agent-preflight",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "status": "active",
       "type": "policy",
       "owner": "architecture",
       "sourcePath": "docs/harness/agent-preflight-checklist.md",
-      "sha256": "b2c543367b56d1c874eb30c659efeff13f77271b42709c42b5af30f4a86afc2b",
+      "sha256": "9936749943974def1ffa0ebfda62b75cbb3a115555ccb4ccf9d6f4df22cfb56d",
       "appliesTo": ["agent-workflows", "repository-mutations"],
       "enforcement": "manual-blocking",
       "evidence": ["preflight checklist completed before mutation"]
@@ -56,25 +56,20 @@
     },
     {
       "id": "branching-and-delivery",
-      "version": "1.3.2",
+      "version": "1.3.3",
       "status": "active",
       "type": "policy",
       "owner": "architecture",
       "sourcePath": "docs/github/branching-and-delivery-strategy.md",
-      "sha256": "5d1b59fbde67ea672a130bcce67a07ceb1380a35d84b2dc9249137b83aaa8875",
-      "appliesTo": [
-        "pull-requests",
-        "releases",
-        "repository-mutations",
-        "merge-message-audit"
-      ],
+      "sha256": "2c08ec44411c79fde634de835c62bae4ce7ec740a537c3b0cd18fbb3c2dd3968",
+      "appliesTo": ["pull-requests", "releases", "repository-mutations"],
       "enforcement": "automated-blocking",
       "evidence": [
         "required checks",
         "branch sync validation",
         "merge authorization",
-        "merge message manifest",
-        "post-merge message audit",
+        "ssh commit signature validation",
+        "fast-forward integration helper",
         "restricted local git helper"
       ]
     },
@@ -201,12 +196,12 @@
     },
     {
       "id": "document-versioning",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "status": "active",
       "type": "contract",
       "owner": "architecture",
       "sourcePath": "docs/specs/document-versioning.md",
-      "sha256": "f6ce36cc69ecdb3a2e91311797ff981686fc3535629be83c62a3b5b308626f7d",
+      "sha256": "3e8f9e47c9a40920afe1040e5acf06df26b7d47cdf994751006d1b7c09551f90",
       "appliesTo": ["documentation", "agent-workflows", "pull-requests"],
       "enforcement": "automated-blocking",
       "evidence": [

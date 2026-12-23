@@ -21,26 +21,17 @@ function run() {
     'docs/atualizar-guia',
     'refactor/separar-modulo',
     'hotfix/correcao-urgente',
-  ].forEach((headRef) => expectValid(headRef, 'develop'));
-
-  [
-    'feature/nova-funcionalidade',
-    'fix/corrigir-fluxo',
-    'chore/ajustar-ferramenta',
-    'docs/atualizar-guia',
-    'refactor/separar-modulo',
-    'hotfix/correcao-urgente',
-    'release/promocao-controlada',
-    'develop',
   ].forEach((headRef) => expectValid(headRef, 'main'));
 
-  expectInvalid('feat/atalho-invalido', 'develop', 'feature/*');
+  // main e a unica base; develop e release/* deixaram de existir no fluxo.
+  expectInvalid('develop', 'main', 'feature/*');
+  expectInvalid('release/promocao', 'main', 'feature/*');
   expectInvalid('feat/atalho-invalido', 'main', 'feature/*');
   expectInvalid('main', 'main', 'feature/*');
   expectInvalid('feature/', 'main', 'feature/*');
-  expectInvalid('release/destino-incorreto', 'develop', 'feature/*');
+  expectInvalid('feature/teste', 'develop', 'Destino invalido');
   expectInvalid('feature/teste', 'staging', 'Destino invalido');
-  expectInvalid('', 'develop', 'obrigatorios');
+  expectInvalid('', 'main', 'obrigatorios');
 
   process.stdout.write('branch-policy-validator: ok\n');
 }

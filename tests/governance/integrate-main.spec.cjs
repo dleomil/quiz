@@ -78,7 +78,7 @@ rejects({}, /diverge do head/, 'b'.repeat(40));
 rejects({ pr: { state: 'CLOSED' } }, /nao esta aberto/);
 rejects({ pr: { isDraft: true } }, /rascunho/);
 rejects({ pr: { baseRefName: 'develop' } }, /base main/);
-rejects({ pr: { headRefName: 'develop' } }, /fluxo de transicao/);
+rejects({ pr: { headRefName: 'develop' } }, /nao pode abrir PR/);
 rejects({ pr: { headRefName: 'feat/x' } }, /nao pode abrir PR/);
 rejects({ localHead: 'c'.repeat(40) }, /head local diverge/);
 rejects({ ancestor: false }, /atualize a branch com main/);

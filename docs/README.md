@@ -60,4 +60,4 @@ O catalogo registra identidade, versao e hash; ele nao representa aceite humano.
 - Requisitos de produto devem permanecer ligados ao escopo e as especificacoes pertinentes.
 - Decisoes arquiteturais relevantes devem atualizar `architecture/` e os contratos afetados.
 - O backlog documentado e o Project organizam a execucao; preservar o vinculo entre issue, PR, validacao e evidencia.
-- `develop` e integracao. `main` e producao e so recebe promocao em PR separado, com checks e autorizacao de release.
+- `main` e a unica branch permanente e a producao. Recebe PRs diretos de branches temporarias, com commits SSH, checks e autorizacao de release por SHA.

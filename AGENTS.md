@@ -72,19 +72,16 @@ hash nos recibos.
 
 ## Integração e publicação
 
-Abra PR para develop com a verificação proporcional à mudança. Use uma branch
-e um pacote por matéria; mudanças compartilhadas seguem em PR próprio.
-Mudanças para main exigem PR, checks obrigatórios e autorização explícita
-de release vinculada ao candidato final. Preserve conferência em produção,
-rollback e reconciliação de main com develop. Passagem em testes, automação
-ou parecer editorial não substitui aprovação humana.
-
-Transição trunk-based em curso: após a aplicação autorizada das proteções de
-main, cada branch temporária abre PR direto para main, com commits assinados
-por SSH e sem merge commits. A aprovação de release vale só para o SHA final;
-um novo head exige nova aprovação. A integração usa
-`npm run integrate:main -- <pr> --confirm <sha>`, por fast-forward. A remoção
-de develop, da promoção e da reconciliação exige autorização específica.
+`main` é a única branch permanente. Cada branch temporária parte de main e
+abre PR direto para main, com a verificação proporcional à mudança, commits
+assinados por SSH e sem merge commits. Use uma branch e um pacote por matéria;
+mudanças compartilhadas seguem em PR próprio. Todo PR para main é candidato de
+produção: exige checks obrigatórios e autorização explícita de release para o
+SHA final; um novo head exige nova aprovação. Integre por fast-forward com
+`npm run integrate:main -- <pr> --confirm <sha>`. Preserve conferência em
+produção e rollback por PR de reversão. Passagem em testes, automação ou
+parecer editorial não substitui aprovação humana. `develop` está congelada e
+sua remoção exige autorização específica.
 
 ## Checkpoint
 
@@ -99,6 +96,11 @@ de develop, da promoção e da reconciliação exige autorização específica.
 - O alerta de segurança #4 foi marcado como corrigido pelo CodeQL após o
   PR #504. A issue #499 foi concluída. A publicação foi conferida em produção
   e main e develop foram reconciliadas pelo PR #505.
+- A virada trunk-based foi aplicada em main: ruleset só rebase, histórico
+  linear, assinatura obrigatória e checks presos ao GitHub Actions. A primeira
+  integração por fast-forward foi o PR #511. Promoção, reconciliação e
+  auditoria de mensagem foram retiradas; `develop` segue congelada até a
+  remoção autorizada.
 - Próxima ação: ao receber currículo e fontes de 2027, avaliar o documento
   original, conferir a extração de texto e preparar o manifesto para aprovação.
   Preserve as alterações locais existentes e use checkout limpo atualizado

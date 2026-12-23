@@ -115,8 +115,8 @@ obrigatorio porque o historico local nao passa pelo gate curricular.
 
 ## Rollout e Rollback
 
-Cada fase entra primeiro em `develop` e preview. Mudancas funcionais ou de headers
-so podem seguir para `main` depois da aprovacao humana. O rollback e feito pela
+Cada fase segue em PR para `main`, com preview. Mudancas funcionais ou de headers
+so podem ser integradas em `main` depois da aprovacao humana. O rollback e feito pela
 reversao do PR da fase; nao ha migracao destrutiva prevista.
 
 ## Decisoes

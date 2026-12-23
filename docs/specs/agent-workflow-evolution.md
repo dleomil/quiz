@@ -38,8 +38,8 @@ existentes permanecem disponíveis conforme seus contratos.
    pareceres. Scripts verificam estrutura, cobertura, duplicidades, integração
    e evidências. Corrija apenas o necessário e revalide os itens alterados.
 5. Registre o resultado, PR, testes, pendências e próxima ação. O PR para
-   develop passa pelos checks obrigatórios. O release para main exige
-   autorização explícita do candidato, verificação da publicação e reconciliação.
+   main passa pelos checks obrigatórios. A integração exige autorização
+   explícita de release para o SHA final e verificação da publicação.
 
 ## Destino das nove funções
 

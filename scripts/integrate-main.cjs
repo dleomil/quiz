@@ -59,10 +59,6 @@ function integrate({
   check(data.state === 'OPEN', `PR #${pr} nao esta aberto`);
   check(!data.isDraft, `PR #${pr} esta em rascunho`);
   check(data.baseRefName === 'main', `PR #${pr} nao tem base main`);
-  check(
-    data.headRefName !== 'develop',
-    'promocao de develop segue o fluxo de transicao com merge commit',
-  );
   check(SHA.test(data.headRefOid || ''), 'head do PR invalido');
   const policy = validateBranchPolicy(data.headRefName, 'main');
   check(!policy.length, policy.join('\n'));

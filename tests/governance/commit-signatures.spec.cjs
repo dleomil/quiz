@@ -145,9 +145,9 @@ try {
   );
 
   assert.equal(requiresSshSignatures('feature/x', 'main'), true);
-  assert.equal(requiresSshSignatures('develop', 'main'), false);
-  assert.equal(requiresSshSignatures('feature/x', 'develop'), false);
-  assert.deepEqual(
+  assert.equal(requiresSshSignatures('develop', 'main'), true);
+  assert.equal(requiresSshSignatures('', 'main'), false);
+  assert.match(
     validateCommitSignatures({
       headRef: 'develop',
       baseRef: 'main',
@@ -155,8 +155,8 @@ try {
       headRevision: unsigned,
       cwd: repo,
       signersFile: signers,
-    }),
-    { applies: false, errors: [] },
+    }).errors.join('\n'),
+    /commit sem assinatura/,
   );
 
   const allowed = fs

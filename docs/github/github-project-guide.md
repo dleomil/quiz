@@ -166,8 +166,8 @@ deve existir no Project. O comando altera somente campos divergentes e não
 fecha issues. Backlog e Ready mapeiam para Todo; In Progress, In Review e
 Blocked para In Progress; Done e Cancelado para Done.
 
-Done exige `--pr <numero>`, PR integrado em `main` (ou em `develop`, até sua
-remoção) no mesmo repositório,
+Done exige `--pr <numero>`, PR integrado em `main` (ou PR histórico integrado
+em `develop` antes da virada) no mesmo repositório,
 vínculo por closingIssuesReferences e issue fechada como COMPLETED. Cancelado
 exige issue fechada como NOT_PLANNED. Não há criação implícita de itens.
 

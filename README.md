@@ -87,7 +87,7 @@ Geradores e validadores ajudam a controlar o formato e as evidencias, mas nao su
 
 ## Branches e publicacao
 
-`develop` e a branch de integracao e validacao; seu conteudo nao representa por si so uma publicacao em producao. `main` e a branch de producao. Mudancas chegam a `main` por PR separado, com os checks exigidos e autorizacao explicita de release. O deploy configurado usa Vercel; um preview de PR nao e a promocao para producao.
+`main` e a unica branch permanente e a branch de producao. Cada mudanca segue por uma branch temporaria e um PR direto para `main`, com commits assinados por SSH, os checks exigidos e autorizacao explicita de release para o SHA final; a integracao e feita por fast-forward. O deploy configurado usa Vercel; um preview de PR nao e publicacao em producao.
 
 Consulte a [estrategia de branching e entrega](docs/github/branching-and-delivery-strategy.md) e a [avaliacao de limites da Vercel](docs/platform/vercel-limits-assessment.md).
 
