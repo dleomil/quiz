@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { performance } = require('node:perf_hooks');
 const { execFileSync, spawnSync } = require('node:child_process');
 
 const TESTS = [
@@ -87,7 +88,15 @@ const CURRICULUM_TOOLS = new Set([
   'docs/specs/agent-workflow-evolution.md',
   ...CURRICULUM_TESTS.map((name) => `tests/agents/${name}.spec.cjs`),
 ]);
+const GOVERNANCE_FILES = new Set([
+  'config/ssh-allowed-signers',
+  'config/github-branch-protection/main-trunk.json',
+  'config/github-repository-rulesets/trunk-main.json',
+  'tests/governance/commit-signatures.spec.cjs',
+  'tests/governance/github-trunk-protection.spec.cjs',
+]);
 const DOCUMENTATION_SUPPORT = new Set([
+  'config/governance-guidelines.json',
   'config/document-catalog.json',
   'scripts/verify-local.cjs',
   'tests/agents/verify-selection.spec.cjs',
@@ -111,6 +120,14 @@ function checkDocumentationScope(files, before, after) {
   if (JSON.stringify(unchanged(before)) !== JSON.stringify(unchanged(after)))
     throw new Error('alteracao fora do escopo documental');
 }
+function checkGovernanceProjection(catalog, before, after) {
+  const expected = require('./document-catalog.cjs').projectGovernance(
+    catalog,
+    before,
+  );
+  if (!require('node:util').isDeepStrictEqual(expected, after))
+    throw new Error('alteracao independente nas diretrizes de governanca');
+}
 const BOARD_FILES = new Set([
   'scripts/board-update.cjs',
   'tests/agents/board-update.spec.cjs',
@@ -121,6 +138,7 @@ const BOARD_FILES = new Set([
 ]);
 function profileFor(files) {
   if (!files.length) return 'unchanged';
+  if (files.every((file) => GOVERNANCE_FILES.has(file))) return 'governance';
   if (
     files.some(
       (f) =>
@@ -159,7 +177,7 @@ function profileFor(files) {
     return 'infrastructure';
   return 'legacy';
 }
-function run(args = process.argv.slice(2)) {
+function execute(args) {
   const root = path.resolve(__dirname, '..');
   const options = { '--base-ref': 'origin/main', '--head-ref': 'WORKTREE' };
   for (let i = 0; i < args.length; i += 2) {
@@ -186,6 +204,7 @@ function run(args = process.argv.slice(2)) {
         ...git([
           'diff',
           '--name-only',
+          '--no-renames',
           base,
           ...(head === 'WORKTREE' ? [] : [head]),
         ])
@@ -227,13 +246,21 @@ function run(args = process.argv.slice(2)) {
     });
   const profile = scoped ? 'infrastructure' : profileFor(files);
   console.log(`verify:local: ${profile} (${files.length} arquivos)`);
+  if (profile === 'legacy')
+    console.log(
+      'verify:local: escopo desconhecido ou combinacao sem perfil homologado',
+    );
   const command = (bin, values, env = {}) => {
+    const started = performance.now();
     const result = spawnSync(bin, values, {
       cwd: root,
       stdio: 'inherit',
       env: { ...process.env, ...env },
       shell: false,
     });
+    console.log(
+      `verify:local: ${path.basename(bin)} ${values.join(' ')} — ${Math.round(performance.now() - started)}ms — ${result.error || result.status !== 0 ? 'falhou' : 'ok'}`,
+    );
     if (result.error || result.status !== 0)
       throw new Error(`verificacao falhou: ${bin} ${values.join(' ')}`);
   };
@@ -265,6 +292,12 @@ function run(args = process.argv.slice(2)) {
     command('npm', ['run', 'lint']);
     command('npm', ['run', 'format:check']);
   } else {
+    if (profile === 'governance') {
+      command('npm', ['run', 'test:branch-policy']);
+      command('npm', ['run', 'test:github-pr-ruleset']);
+      command('npm', ['run', 'test:codex-safe-git']);
+      command(process.execPath, ['tests/agents/verify-selection.spec.cjs']);
+    }
     if (files.includes('curriculum/active.json') && profile !== 'subject') {
       command(process.execPath, ['scripts/curriculum-status.cjs']);
     }
@@ -277,6 +310,27 @@ function run(args = process.argv.slice(2)) {
         fs.readFileSync(path.join(root, catalogPath), 'utf8'),
       );
       checkDocumentationScope(files, before, after);
+      if (files.includes('config/governance-guidelines.json')) {
+        checkGovernanceProjection(
+          after,
+          JSON.parse(
+            git(['show', base + ':config/governance-guidelines.json']),
+          ),
+          JSON.parse(
+            fs.readFileSync(
+              path.join(root, 'config/governance-guidelines.json'),
+              'utf8',
+            ),
+          ),
+        );
+        command(process.execPath, [
+          'scripts/governance-guidelines.cjs',
+          'validate',
+        ]);
+        command(process.execPath, [
+          'tests/governance/governance-guidelines.spec.cjs',
+        ]);
+      }
       command('git', [
         'diff',
         '--check',
@@ -428,6 +482,18 @@ function run(args = process.argv.slice(2)) {
   }
   command('git', ['diff', '--check']);
 }
+function run(args = process.argv.slice(2)) {
+  const started = performance.now();
+  let result = 'falhou';
+  try {
+    execute(args);
+    result = 'ok';
+  } finally {
+    console.log(
+      `verify:local: total ${Math.round(performance.now() - started)}ms — ${result}`,
+    );
+  }
+}
 if (require.main === module) {
   try {
     run();
@@ -436,4 +502,9 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-module.exports = { profileFor, checkDocumentationScope, run };
+module.exports = {
+  profileFor,
+  checkDocumentationScope,
+  checkGovernanceProjection,
+  run,
+};
