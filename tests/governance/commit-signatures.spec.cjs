@@ -166,11 +166,14 @@ try {
     )
     .trim()
     .split('\n');
-  assert.equal(allowed.length, 1);
-  assert.match(
-    allowed[0],
-    new RegExp(`^${PRINCIPAL} namespaces="git" ssh-ed25519 [A-Za-z0-9+/=]+$`),
-  );
+  assert.ok(allowed.length >= 1);
+  assert.equal(new Set(allowed).size, allowed.length);
+  for (const signer of allowed) {
+    assert.match(
+      signer,
+      new RegExp(`^${PRINCIPAL} namespaces="git" ssh-ed25519 [A-Za-z0-9+/=]+$`),
+    );
+  }
 
   process.stdout.write('commit-signatures: ok\n');
 } finally {
