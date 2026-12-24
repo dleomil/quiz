@@ -80,8 +80,8 @@ produção: exige checks obrigatórios e autorização explícita de release par
 SHA final; um novo head exige nova aprovação. Integre por fast-forward com
 `npm run integrate:main -- <pr> --confirm <sha>`. Preserve conferência em
 produção e rollback por PR de reversão. Passagem em testes, automação ou
-parecer editorial não substitui aprovação humana. `develop` está congelada e
-sua remoção exige autorização específica.
+parecer editorial não substitui aprovação humana. `develop` foi removida em
+24/12/2026; não recrie branches permanentes.
 
 ## Checkpoint
 
@@ -99,8 +99,9 @@ sua remoção exige autorização específica.
 - A virada trunk-based foi aplicada em main: ruleset só rebase, histórico
   linear, assinatura obrigatória e checks presos ao GitHub Actions. A primeira
   integração por fast-forward foi o PR #511. Promoção, reconciliação e
-  auditoria de mensagem foram retiradas; `develop` segue congelada até a
-  remoção autorizada.
+  auditoria de mensagem foram retiradas pelo PR #512. `develop` foi removida
+  em 24/12/2026, com proteção e ruleset próprios; main é a única branch
+  permanente e o guard do `quiz:update` está liberado.
 - Próxima ação: ao receber currículo e fontes de 2027, avaliar o documento
   original, conferir a extração de texto e preparar o manifesto para aprovação.
   Preserve as alterações locais existentes e use checkout limpo atualizado

@@ -56,12 +56,12 @@
     },
     {
       "id": "branching-and-delivery",
-      "version": "1.3.3",
+      "version": "1.3.4",
       "status": "active",
       "type": "policy",
       "owner": "architecture",
       "sourcePath": "docs/github/branching-and-delivery-strategy.md",
-      "sha256": "2c08ec44411c79fde634de835c62bae4ce7ec740a537c3b0cd18fbb3c2dd3968",
+      "sha256": "50157c23a99254a16bb5f4a2aa034b9e1514ad2cecf8317b076d2bd2e79ff33c",
       "appliesTo": ["pull-requests", "releases", "repository-mutations"],
       "enforcement": "automated-blocking",
       "evidence": [

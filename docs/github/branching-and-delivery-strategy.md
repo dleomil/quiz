@@ -73,8 +73,9 @@ Ate dezembro de 2026, o fluxo usava `develop` como branch de integracao,
 promocao para `main` com merge commit, reconciliacao posterior e auditoria da
 mensagem de merge. Esses mecanismos foram retirados na virada trunk-based. As
 auditorias das ultimas promocao e reconciliacao (#509 e #510) registraram
-desvio de titulo, documentado nos proprios PRs. `develop` permanece congelada
-ate sua remocao, que exige autorizacao especifica.
+desvio de titulo, documentado nos proprios PRs. Os mecanismos foram retirados
+pelo PR #512, e `develop` foi removida em 24/12/2026, junto com sua protecao
+e seu ruleset.
 
 ### Modo permanente de mantenedor unico
 

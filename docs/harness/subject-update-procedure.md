@@ -111,9 +111,9 @@ Aprovado o SHA, aguarde os checks obrigatorios e integre por fast-forward com
 ancestralidade e checks. Confirme o deploy pelo SHA e rode a mesma verificacao
 visual com BASE_URL apontando para producao e o JSON aprovado.
 
-`npm run quiz:update` recusa iniciar enquanto `develop` existir no remoto: a
-rotina so opera depois da virada trunk-based, sem chamadas editoriais antes
-disso.
+`npm run quiz:update` recusa iniciar se `develop` existir no remoto. A branch
+foi removida em 24/12/2026; o guard permanece como protecao contra sua
+recriacao, sem chamadas editoriais nesse caso.
 
 O coordenador usa as ferramentas autenticadas existentes do GitHub. O runner
 antigo e opcional; autenticacao do GitHub nao deve ser confundida com a sessao
