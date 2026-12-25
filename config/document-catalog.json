@@ -886,11 +886,11 @@
       "path": "docs/specs/isolated-agent-executor.md",
       "kind": "specification",
       "owner": "architecture",
-      "revision": 2,
-      "version": "1.0.1",
+      "revision": 3,
+      "version": "1.0.2",
       "normative": true,
       "status": "draft",
-      "sha256": "97a06f157086df1ed455038aebb475ca21e03c105e22bdb54659bf5885c98d13"
+      "sha256": "3e8efbcf2706aabf0ef740398e4dbed633bbfadbb991eccf54df52c41948fc76"
     },
     {
       "id": "docs--specs--local-first-agent-record-ledger",

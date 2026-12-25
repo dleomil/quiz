@@ -36,8 +36,9 @@ diretorios ancestrais necessarios sao preparados pelo coordenador.
 ## Copia e limites do sistema operacional
 
 Exporta somente blobs regulares do commit aprovado. Nao copia `.git`, `.codex`,
-`.agents`, `.aws`, `.ssh`, `.gnupg`, `.env*`, `.npmrc`, `auth.json`, certificados
-privados, `node_modules` ou `SchoolContent`; nao copia arquivos nao versionados.
+`.agents`, `.claude`, `.aws`, `.ssh`, `.gnupg`, `.env*`, `.npmrc`, `auth.json`,
+certificados privados, `node_modules` ou `SchoolContent`; nao copia arquivos nao
+versionados.
 Symlinks e submodulos no material exportavel bloqueiam antes da execucao. O
 limite de copia e resultado e 64 MiB. Arquivos binarios usam Base64 no artefato.
 

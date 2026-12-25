@@ -230,6 +230,28 @@ try {
     () => copy.validateArtifact(forged, artifact.sha256, work, context),
     /hash/,
   );
+  fs.mkdirSync(path.join(root, '.claude/skills'), { recursive: true });
+  fs.symlinkSync(
+    '../../.agents/skills/ficticia',
+    path.join(root, '.claude/skills/ficticia'),
+  );
+  git('add', '.claude/skills/ficticia');
+  git(
+    '-c',
+    'user.name=Fixture',
+    '-c',
+    'user.email=fixture@example.invalid',
+    'commit',
+    '--quiet',
+    '-m',
+    'Inclui link de skill ficticio',
+  );
+  assert.equal(
+    copy
+      .sourceFiles(root, git('rev-parse', 'HEAD').toString().trim())
+      .has('.claude/skills/ficticia'),
+    false,
+  );
   fs.symlinkSync('/private/tmp', path.join(root, 'link'));
   assert.throws(() => copy.state(root, 'link'), /symlink/);
   assert.throws(() => copy.state(root, 'link/file.txt'), /symlink/);

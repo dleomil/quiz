@@ -23,7 +23,7 @@ function excluded(name) {
     .split('/')
     .some(
       (part) =>
-        /^(?:\.git|\.codex|\.agents|\.aws|\.ssh|\.gnupg|\.env.*|\.npmrc|auth\.json|SchoolContent|node_modules)$/i.test(
+        /^(?:\.git|\.codex|\.agents|\.claude|\.aws|\.ssh|\.gnupg|\.env.*|\.npmrc|auth\.json|SchoolContent|node_modules)$/i.test(
           part,
         ) || /\.(?:pem|key|p12|pfx)$/i.test(part),
     );
