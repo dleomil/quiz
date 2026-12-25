@@ -72,11 +72,11 @@
       "path": "AGENTS.md",
       "kind": "instructions",
       "owner": "architecture",
-      "revision": 14,
-      "version": "1.1.11",
+      "revision": 15,
+      "version": "1.1.12",
       "normative": true,
       "status": "draft",
-      "sha256": "c7867f76bebd36ef173e70cb233748e7c9db15ecfd1b3e7dabed119e45238b5b"
+      "sha256": "8d72a712a40c3bdabee2a8b3f15abe478e0ab6cf6256392d7dfac40b0beaf455"
     },
     {
       "id": "claude",
@@ -605,6 +605,17 @@
       "normative": false,
       "status": "unclassified",
       "sha256": "af84083e81706a9e6a3df439f770eb21209af78e4048938394f63bb7dd661e37"
+    },
+    {
+      "id": "docs--harness--workflow-checkpoint-history",
+      "path": "docs/harness/workflow-checkpoint-history.md",
+      "kind": "guide",
+      "owner": "architecture",
+      "revision": 1,
+      "version": null,
+      "normative": false,
+      "status": "unclassified",
+      "sha256": "a7bb9cfa7985cf2a8feb91922b5e77949fbcecc2266670fe41da733d95d73284"
     },
     {
       "id": "docs--platform--vercel-limits-assessment",

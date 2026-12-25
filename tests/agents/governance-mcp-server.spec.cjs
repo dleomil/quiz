@@ -137,10 +137,14 @@ function repositoryFingerprint() {
     .split('\0')
     .filter((file) => file && fs.existsSync(path.join(ROOT, file)))
     .sort();
-  return files.map((file) => [
-    file,
-    sha256(fs.readFileSync(path.join(ROOT, file))),
-  ]);
+  return files.map((file) => {
+    const fullPath = path.join(ROOT, file);
+    // Como no Git, o conteudo de um link simbolico e o seu destino.
+    const content = fs.lstatSync(fullPath).isSymbolicLink()
+      ? fs.readlinkSync(fullPath)
+      : fs.readFileSync(fullPath);
+    return [file, sha256(content)];
+  });
 }
 
 assert.deepEqual(
